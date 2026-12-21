@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/jpeg" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/favicon.jpg">
+<link rel="preload" as="image" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/Dayinthelife.jpg">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CP6NQR8V2M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CP6NQR8V2M');
+</script>
+<title>Primary Practices & Core Principles — Living Yoga Wisdom School</title>
+<style>
+
+/* ===================== RESET & BASE ===================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  line-height: 1.7;
+  color: #1e2240;
+  background: #e8ecf5;
+  min-height: 100vh;
+}
+
+/* ===================== TOPO BACKGROUND ===================== */
+#topo-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/topomap.jpg");
+  background-size: cover;
+  background-position: center top;
+}
+
+#topo-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 20%,
+    rgba(232, 236, 245, 0.55) 60%,
+    rgba(232, 236, 245, 0.92) 100%
+  );
+  transition: opacity 1.2s ease;
+}
+
+#topo-bg.revealed::after {
+  opacity: 0;
+}
+
+/* ===================== LAYOUT ===================== */
+.container {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===================== SIDEBAR ===================== */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(8px);
+  border-right: 1px solid rgba(91,124,255,0.18);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  box-shadow: 2px 0 20px rgba(61,80,150,0.08);
+}
+
+.logo {
+  padding: 24px 20px 18px;
+  border-bottom: 1px solid rgba(91,124,255,0.12);
+  text-align: center;
+}
+
+.logo img {
+  width: 200px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ===================== NAV ===================== */
+.nav-label {
+  padding: 14px 20px 6px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8892b8;
+  font-family: Arial, sans-serif;
+  font-weight: 600;
+}
+
+.module-list {
+  flex: 1;
+  padding: 6px 12px 20px;
+}
+
+.module-list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(91,124,255,0.12);
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 10px 14px;
+  margin-top: 0;
+  margin-bottom: 2px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: Georgia, serif;
+  line-height: 1.4;
+  color: #3a4570;
+  transition: background 0.15s, color 0.15s, padding-left 0.15s;
+  position: relative;
+}
+
+.module-list button:hover {
+  background: rgba(91,124,255,0.08);
+  color: #2a3260;
+  padding-left: 18px;
+  transform: none;
+  box-shadow: none;
+}
+
+.module-list button.active {
+  background: linear-gradient(to right, rgba(91,124,255,0.14), rgba(91,124,255,0.05));
+  color: #2040cc;
+  font-weight: 600;
+  padding-left: 18px;
+}
+
+.module-list button.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 3px;
+  background: #5b7cff;
+  border-radius: 0 3px 3px 0;
+}
+
+/* ===================== MAIN CONTENT ===================== */
+.content {
+  flex: 1;
+  padding: 48px 48px 80px;
+  min-height: 100vh;
+}
+
+.content-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.97);
+  padding: 56px 60px;
+  border-radius: 16px;
+  box-shadow:
+    0 2px 6px rgba(61,80,150,0.08),
+    0 12px 40px rgba(61,80,150,0.16),
+    0 40px 80px rgba(61,80,150,0.14),
+    0 80px 120px rgba(61,80,150,0.08);
+}
+
+/* ===================== SECTIONS ===================== */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ===================== TYPOGRAPHY ===================== */
+h1 {
+  font-size: 2em;
+  color: #1a2060;
+  margin: 0 0 4px;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 1.55em;
+  color: #1a2060;
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: 1.1em;
+  color: #2a3580;
+  margin: 36px 0 16px;
+  font-weight: bold;
+}
+
+h2 + p, h2 + ul, h1 + p { margin-top: 18px; }
+
+p { margin: 0 0 18px; color: #2c3256; }
+
+em { color: #5b6490; }
+
+ul {
+  padding-left: 22px;
+  margin: 0 0 18px;
+}
+
+ul li {
+  margin-bottom: 12px;
+  line-height: 1.65;
+  color: #2c3256;
+}
+
+img.hero {
+  width: 100%;
+  border-radius: 10px;
+  margin: 42px 0 22px;
+  display: block;
+}
+
+/* ===================== DIVIDER ===================== */
+.module-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(91,124,255,0.2), transparent);
+  margin: 28px 0;
+}
+
+/* ===================== BOXES ===================== */
+.reflection-box,
+.knowledge-box,
+.takeaways-box,
+.upnext-box,
+.discussion-box {
+  padding: 20px 24px;
+  margin: 24px 0;
+  border-radius: 10px;
+  font-size: 19px;
+}
+
+.reflection-box {
+  background: #eef2ff;
+  border-left: 4px solid #5b7cff;
+}
+
+.knowledge-box {
+  background: #fdf8e8;
+  border-left: 4px solid #e8b830;
+}
+
+.takeaways-box {
+  background: #fff8f0;
+  border-left: 4px solid #d4813a;
+}
+
+.upnext-box {
+  background: #edfaf3;
+  border-left: 4px solid #2eb870;
+}
+
+.discussion-box {
+  background: #f5eeff;
+  border-left: 4px solid #9060e8;
+}
+
+.reflection-box strong,
+.knowledge-box strong,
+.takeaways-box strong,
+.upnext-box strong,
+.discussion-box strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+}
+
+.reflection-box strong { color: #4060cc; }
+.knowledge-box strong  { color: #9a7010; }
+.takeaways-box strong  { color: #a05c20; }
+.upnext-box strong     { color: #1a8a50; }
+.discussion-box strong { color: #6030b0; }
+
+/* ===================== QUOTE BOX ===================== */
+.quote-box {
+  background: #fff8f0;
+  border-left: 4px solid #d4813a;
+  padding: 20px 24px;
+  margin: 24px 0;
+  border-radius: 10px;
+  font-size: 19px;
+}
+.quote-box strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+  color: #a05c20;
+}
+
+/* ===================== BUTTON ===================== */
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 11px 20px;
+  font-size: 14.5px;
+  font-family: Georgia, serif;
+  color: white;
+  background: #3a5ee8;
+  border: 1.5px solid #1a3ab8;
+  border-radius: 8px;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.15) inset,
+    0 4px 14px rgba(58,94,232,0.30);
+  transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+}
+
+button:hover {
+  background: #2d4ed4;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(58,94,232,0.35);
+}
+
+/* ===================== LMS BUTTON ===================== */
+.lms-btn {
+  display: block;
+  width: calc(100% - 24px);
+  margin: 0 12px 4px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-family: Georgia, serif;
+  color: #3a5ee8;
+  background: transparent;
+  border: 1.5px solid rgba(58,94,232,0.35);
+  border-radius: 8px;
+  box-shadow: none;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: background 0.15s, border-color 0.15s;
+  margin-top: 0;
+}
+.lms-btn:hover {
+  background: rgba(58,94,232,0.07);
+  border-color: rgba(58,94,232,0.6);
+  transform: none;
+  box-shadow: none;
+}
+
+.lms-btn-large {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 11px 20px;
+  font-size: 14.5px;
+  font-family: Georgia, serif;
+  color: #3a5ee8;
+  background: transparent;
+  border: 1.5px solid rgba(58,94,232,0.5);
+  border-radius: 8px;
+  box-shadow: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.lms-btn-large:hover {
+  background: rgba(58,94,232,0.07);
+  border-color: rgba(58,94,232,0.8);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===================== MATCHING ACTIVITY ===================== */
+.matching-activity { margin: 24px 0; }
+
+.matching-instructions {
+  font-size: 19px;
+  color: #2c3256;
+  font-family: Georgia, serif;
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+.matching-workspace {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.matching-descriptions {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.matching-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.matching-description {
+  flex: 1;
+  padding: 10px 14px;
+  background: #f4f6ff;
+  border: 1.5px solid rgba(91,124,255,0.2);
+  border-radius: 8px;
+  font-size: 19px;
+  color: #2c3256;
+  line-height: 1.7;
+}
+
+.matching-drop-zone {
+  width: 160px;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.8);
+  border: 2px dashed rgba(91,124,255,0.3);
+  border-radius: 8px;
+  font-size: 19px;
+  font-family: Georgia, serif;
+  color: #8892b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+  position: relative;
+}
+
+.matching-drop-zone.drag-over {
+  border-color: #5b7cff;
+  background: #eef2ff;
+}
+
+.matching-drop-zone.filled {
+  border-style: solid;
+  border-color: rgba(91,124,255,0.35);
+  color: #2040cc;
+  font-weight: 600;
+  background: #eef2ff;
+}
+
+.matching-drop-zone.correct {
+  border-color: #2eb870;
+  background: #edfaf3;
+  color: #1a7a40;
+}
+
+.matching-drop-zone.incorrect {
+  border-color: #e05050;
+  background: #fff0f0;
+  color: #b03030;
+}
+
+.matching-drop-zone .remove-match {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 18px;
+  height: 18px;
+  background: #e05050;
+  color: white;
+  border-radius: 50%;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  margin: 0;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  transition: background 0.15s;
+}
+.matching-drop-zone .remove-match:hover {
+  background: #c03030;
+  transform: none;
+  box-shadow: none;
+}
+
+.matching-bank {
+  width: 160px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: sticky;
+  top: 20px;
+}
+
+.matching-bank-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8892b8;
+  font-family: Arial, sans-serif;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.match-chip {
+  padding: 9px 12px;
+  background: #fff8f0;
+  border: 1.5px solid #d4813a;
+  border-radius: 8px;
+  font-size: 19px;
+  font-family: Georgia, serif;
+  color: #a05c20;
+  font-weight: 600;
+  cursor: grab;
+  text-align: center;
+  transition: background 0.15s, transform 0.12s, box-shadow 0.12s;
+  user-select: none;
+}
+.match-chip:hover {
+  background: #fff0e0;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(212,129,58,0.2);
+}
+.match-chip:active { cursor: grabbing; }
+
+.matching-feedback {
+  margin-top: 20px;
+  padding: 18px 22px;
+  border-radius: 10px;
+  font-size: 19px;
+  line-height: 1.7;
+  display: none;
+}
+.matching-feedback.general {
+  background: #fdf8e8;
+  border-left: 4px solid #e8b830;
+  color: #2c3256;
+}
+.matching-feedback.detailed {
+  background: #fdf8e8;
+  border-left: 4px solid #e8b830;
+  color: #2c3256;
+}
+.matching-feedback strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+  color: #9a7010;
+}
+.matching-feedback.detailed strong { color: #9a7010; }
+
+.feedback-item {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(91,124,255,0.12);
+}
+.feedback-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.feedback-item-desc { font-weight: bold; color: #1a2060; margin-bottom: 4px; font-size: 19px; }
+.feedback-item-answer { font-size: 19px; color: #2c3256; font-family: Georgia, serif; margin-bottom: 6px; }
+
+.btn-secondary {
+  background: transparent;
+  color: #3a5ee8;
+  border: 1.5px solid rgba(58,94,232,0.5);
+  box-shadow: none;
+}
+.btn-secondary:hover {
+  background: rgba(58,94,232,0.07);
+  border-color: rgba(58,94,232,0.8);
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-reset {
+  background: transparent;
+  color: #888;
+  border: 1.5px solid rgba(0,0,0,0.15);
+  box-shadow: none;
+  font-size: 13.5px;
+  padding: 9px 16px;
+}
+.btn-reset:hover {
+  background: rgba(0,0,0,0.04);
+  border-color: rgba(0,0,0,0.25);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===================== MOBILE NAV HEADER ===================== */
+.mobile-header { display: none; }
+.mobile-nav { display: none; }
+
+@media (max-width: 900px) {
+  .sidebar { width: 240px; }
+  .content { padding: 32px 28px 60px; }
+  .content-inner { padding: 40px 36px; }
+}
+
+@media (max-width: 700px) {
+  .matching-workspace { flex-direction: column; }
+  .matching-bank { width: 100%; flex-direction: row; flex-wrap: wrap; position: static; }
+  .match-chip { flex: 1; min-width: 120px; }
+  .matching-drop-zone { width: 130px; }
+}
+
+@media (max-width: 600px) {
+  .sidebar { display: none; }
+  .container { flex-direction: column; }
+
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,255,255,0.97);
+    border-bottom: 1px solid rgba(91,124,255,0.18);
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(61,80,150,0.10);
+  }
+
+  .mobile-header img { height: 36px; width: auto; }
+
+  .mobile-menu-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    background: none;
+    border: none;
+    box-shadow: none;
+    margin-top: 0;
+  }
+  .mobile-menu-btn:hover { background: rgba(91,124,255,0.08); transform: none; box-shadow: none; }
+  .mobile-menu-btn span { display: block; width: 22px; height: 2px; background: #3a4570; border-radius: 2px; }
+
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 61px;
+    left: 0; right: 0;
+    background: rgba(255,255,255,0.98);
+    border-bottom: 1px solid rgba(91,124,255,0.18);
+    box-shadow: 0 8px 24px rgba(61,80,150,0.14);
+    z-index: 99;
+    max-height: calc(100vh - 61px);
+    overflow-y: auto;
+    padding: 8px 12px 16px;
+  }
+  .mobile-nav.open { display: block; }
+
+  .mobile-nav-label {
+    padding: 12px 14px 4px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8892b8;
+    font-family: Arial, sans-serif;
+    font-weight: 600;
+  }
+
+  .mobile-nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    border-bottom: 1px solid rgba(91,124,255,0.10);
+    border-radius: 8px;
+    box-shadow: none;
+    padding: 11px 14px;
+    margin-top: 0;
+    margin-bottom: 2px;
+    cursor: pointer;
+    font-size: 15px;
+    font-family: Georgia, serif;
+    line-height: 1.4;
+    color: #3a4570;
+    transition: background 0.15s;
+  }
+  .mobile-nav button:hover { background: rgba(91,124,255,0.08); transform: none; box-shadow: none; }
+  .mobile-nav button.active {
+    background: linear-gradient(to right, rgba(91,124,255,0.14), rgba(91,124,255,0.05));
+    color: #2040cc;
+    font-weight: 600;
+    border-left: 3px solid #5b7cff;
+    padding-left: 11px;
+  }
+
+  .content { padding: 20px 14px 60px; }
+  .content-inner { padding: 28px 22px; border-radius: 12px; }
+  h1 { font-size: 1.55em; }
+  h2 { font-size: 1.3em; }
+
+  .reflection-box, .knowledge-box, .takeaways-box,
+  .upnext-box, .discussion-box, .quote-box { padding: 16px 18px; }
+
+  button { width: 100%; justify-content: center; font-size: 15px; padding: 13px 20px; }
+}
+
+/* ===================== ASK THE TEACHER ===================== */
+.ask-teacher-btn {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 22px;
+  background: #3a5ee8;
+  color: white;
+  border: 1.5px solid #1a3ab8;
+  border-radius: 50px;
+  font-size: 14.5px;
+  font-family: Georgia, serif;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(58,94,232,0.38), 0 1px 0 rgba(255,255,255,0.15) inset;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+  margin-top: 0;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.ask-teacher-btn:hover {
+  background: #2d4ed4;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(58,94,232,0.45);
+}
+.ask-teacher-btn svg { flex-shrink: 0; }
+
+.ask-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,15,40,0.52);
+  z-index: 300;
+  display: none;
+  backdrop-filter: blur(3px);
+}
+.ask-backdrop.open { display: block; }
+
+.ask-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%) scale(0.97);
+  z-index: 400;
+  width: 92%;
+  max-width: 520px;
+  background: rgba(255,255,255,0.99);
+  border-radius: 16px;
+  padding: 40px 44px 36px;
+  box-shadow: 0 8px 48px rgba(30,34,64,0.20), 0 2px 8px rgba(30,34,64,0.10);
+  display: none;
+  opacity: 0;
+  transition: opacity 0.17s, transform 0.17s;
+}
+.ask-modal.open {
+  display: block;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.ask-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: #8892b8;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin: 0;
+  transition: background 0.15s, color 0.15s;
+}
+.ask-modal-close:hover {
+  background: rgba(91,124,255,0.10);
+  color: #3a4570;
+  transform: none;
+  box-shadow: none;
+}
+
+.ask-modal h3 {
+  margin: 0 0 6px;
+  font-size: 1.28em;
+  color: #1a2060;
+  font-family: Georgia, serif;
+  font-weight: bold;
+}
+.ask-modal .ask-subtitle {
+  margin: 0 0 26px;
+  color: #5b6490;
+  font-size: 15px;
+  line-height: 1.6;
+  font-family: Georgia, serif;
+}
+
+.ask-field { margin-bottom: 18px; }
+.ask-field label {
+  display: block;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+  color: #5b6490;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+.ask-field input,
+.ask-field textarea {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 16px;
+  font-family: Georgia, serif;
+  color: #2c3256;
+  background: #f4f6ff;
+  border: 1.5px solid rgba(91,124,255,0.22);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.ask-field input:focus,
+.ask-field textarea:focus {
+  border-color: #5b7cff;
+  background: #fff;
+}
+.ask-field-error {
+  color: #b03030;
+  font-size: 13px;
+  font-family: Arial, sans-serif;
+  margin-top: 5px;
+  display: none;
+}
+
+.ask-success-wrap { text-align: center; padding: 16px 0 4px; }
+.ask-success-circle {
+  width: 58px;
+  height: 58px;
+  background: #edfaf3;
+  border: 2px solid #2eb870;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #1a7a40;
+  margin: 0 auto 18px;
+}
+.ask-success-wrap h4 {
+  margin: 0 0 8px;
+  font-size: 1.15em;
+  color: #1a2060;
+  font-family: Georgia, serif;
+}
+.ask-success-wrap p {
+  color: #5b6490;
+  font-size: 15px;
+  margin: 0 0 26px;
+  font-family: Georgia, serif;
+}
+
+@media (max-width: 600px) {
+  .ask-teacher-btn {
+    bottom: 20px;
+    right: 16px;
+    padding: 11px 18px;
+    font-size: 14px;
+  }
+  .ask-modal { padding: 32px 24px 28px; width: 95%; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOPO BACKGROUND -->
+<div id="topo-bg"></div>
+
+<!-- MOBILE HEADER (phone only) -->
+<div class="mobile-header">
+  <img src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/logo.png" alt="Living Yoga Wisdom School">
+  <button class="mobile-menu-btn" onclick="toggleNav()" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
+<!-- MOBILE DROPDOWN NAV (phone only) -->
+<nav class="mobile-nav" id="mobile-nav" aria-label="Course modules" aria-hidden="true">
+  <div class="mobile-nav-label">Course Modules</div>
+  <a class="lms-btn" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/courses.html" target="_blank" style="margin: 6px 0 10px;">← Back to Courses</a>
+  <button class="active" onclick="show(0)" aria-current="page">Welcome</button>
+  <button onclick="show(1)">Module 1 &#8212; Spiritualizing Daily Life</button>
+  <button onclick="show(2)">Module 2 &#8212; Morning</button>
+  <button onclick="show(3)">Module 3 &#8212; Daily Anchors</button>
+  <button onclick="show(4)">Module 4 &#8212; Work and Family</button>
+  <button onclick="show(5)">Module 5 &#8212; Care of the Body</button>
+  <button onclick="show(6)">Module 6 &#8212; Food and Offering</button>
+  <button onclick="show(7)">Module 7 &#8212; Deity Worship</button>
+  <button onclick="show(8)">Module 8 &#8212; Seva</button>
+  <button onclick="show(9)">Module 9 &#8212; Association and Intensives</button>
+  <button onclick="show(10)">Module 10 &#8212; Summary</button>
+  <button onclick="show(11)">Discussion</button>
+  <button onclick="show(12)">Up Next</button>
+</nav>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo">
+    <img src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/logo.png" alt="Living Yoga Wisdom School">
+  </div>
+  <a class="lms-btn" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/courses.html" target="_blank" aria-label="Back to Courses">← Back to Courses</a>
+  <div class="nav-label" id="sidebar-nav-label">Course Modules</div>
+  <nav class="module-list" aria-labelledby="sidebar-nav-label">
+    <button class="active" onclick="show(0)" aria-current="page">Welcome</button>
+    <button onclick="show(1)">Module 1 &#8212; Spiritualizing Daily Life</button>
+    <button onclick="show(2)">Module 2 &#8212; Morning</button>
+    <button onclick="show(3)">Module 3 &#8212; Daily Anchors</button>
+    <button onclick="show(4)">Module 4 &#8212; Work and Family</button>
+    <button onclick="show(5)">Module 5 &#8212; Care of the Body</button>
+    <button onclick="show(6)">Module 6 &#8212; Food and Offering</button>
+    <button onclick="show(7)">Module 7 &#8212; Deity Worship</button>
+    <button onclick="show(8)">Module 8 &#8212; Seva</button>
+    <button onclick="show(9)">Module 9 &#8212; Association and Intensives</button>
+    <button onclick="show(10)">Module 10 &#8212; Summary</button>
+    <button onclick="show(11)">Discussion</button>
+    <button onclick="show(12)">Up Next</button>
+  </nav>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="content" id="main-content">
+<div class="content-inner" aria-live="polite" aria-atomic="false">
+
+<!-- ============================================================
+     WELCOME
+     ============================================================ -->
+
+<div class="section active">
+<h1>Primary Practices &amp; Core Principles</h1>
+<p><em>A Day in the Life of a Bhakta</em></p>
+<div class="module-divider"></div>
+<h3>Essential Questions</h3>
+<ul>
+<li>What does a day in the life of a practitioner of bhakti yoga actually look like?</li>
+<li>What anchors a day in remembrance?</li>
+<li>How can career, food, and family responsibilities become offerings?</li>
+<li>What practices shape consciousness most consistently?</li>
+<li>What does steady progress look like?</li>
+</ul>
+<img class="hero"
+     src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/Dayinthelife.jpg"
+     alt="A kirtan gathering in a living room, with people seated around musicians"
+     fetchpriority="high"
+     decoding="async">
+<button onclick="show(1)">Begin Course</button>
+</div>
+
+<!-- ============================================================
+     MODULE 1 &#8212; THE ART OF SPIRITUALIZING OUR DAY TO DAY LIVES
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 1 &#8212; The Art of Spiritualizing Our Day to Day Lives</h2>
+
+<p>Bhakti is lived within ordinary life, and its practices are woven through the course of a day. They shape how the morning begins and what anchors the hours that follow. Bhakti also influences how work, family, and meals are approached. Service commitments, the home altar, and community are integral aspects of the practice as well.</p>
+
+<p>Spiritualizing daily life begins with steady practices, such as hearing, chanting, and reflection, that regularly recalibrate perception. These moments interrupt the ordinary momentum of conditioned life and restore spiritual perspective.</p>
+
+<p>That perspective carries into the rest of the day. Remembering that we are more than the body and its circumstances makes it easier to pause before reacting. A sharp email, a delayed plan, or a tense conversation at home might normally provoke anger or anxiety. With a little more spiritual awareness, the same moment can be handled with a clearer head and better judgment.</p>
+
+<p>The lifestyle described in this course is one that many practitioners grow into over years. Devotional life usually begins with small practices added to an already full schedule: some time for studying the philosophy, a period of chanting, or a weekly class. As these become steady, they tend to expand on their own and shape larger portions of the day. In order to support clarity in spiritual practice, most practitioners strive to give up certain habits, such as meat-eating, intoxication, gambling, and sexual relationships outside a committed partnership. These changes are typically made gradually as well. The idea is to begin where you are, experiment with the practice, and let devotional rhythms deepen at a sustainable pace.</p>
+
+<h3>Consciousness Shaping, Not Box Checking</h3>
+
+<p>Bhakti involves recognizable practices, including daily activities like chanting and reading as well as certain things to avoid. Without the right orientation, these practices can begin to feel like a list of obligations rather than expressions of devotion.</p>
+
+<p>These various practices function together as a coherent system in which each one reinforces the others. Hearing wisdom literature shapes how reality is understood and inspires the practitioner to chant. Chanting brings one into direct association with the Divine, which in turn deepens the desire to hear more. Hearing and chanting naturally lead to service, as understanding and connection seek expression in action. Service, in turn, strengthens the desire to hear and chant. In this way the practices work together, steadily shaping how the practitioner understands the world and their place within it.</p>
+
+<p>When these practices are treated merely as tasks to complete, they remain external. Bhakti does include lifestyle recommendations, and following them is often how devotion begins. Their purpose, though, is to support a relationship. When the &#8220;rule&#8221; itself becomes the point, the practice stays confined to the time set aside for it and doesn&#8217;t necessarily become part of the person. In the bhakti tradition, these practices are understood as acts of service, expressions of love offered without expectation of reward. In that spirit, chanting and hearing become ways of giving one&#8217;s time and attention to the Divine, and the motivation shifts from a sense of duty to spontaneous acts of loving exchange.</p>
+
+<p>Up to this point, we have largely described the logic of these practices in plain language. From here forward, we will begin grounding these ideas in the foundational texts of the tradition. Bhakti is not a self-invented system; its principles are articulated in classical works that have guided practitioners for centuries.</p>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>For example, <em>Bhagavad Gita</em> (5.12) explains:</p>
+
+<p>&#8220;The steadily devoted soul attains unadulterated peace because he offers the result of all activities to Me; whereas one who is attached to the fruits of work becomes entangled.&#8221;</p>
+</div>
+
+<p>The verse describes two people performing similar actions but operating from entirely different frameworks. One lives in a paradigm of offering and alignment. The other lives in a paradigm of acquisition and self-centered outcome. Externally, both may work, speak, and act. Internally, their orientation differs, and therefore the results of those actions differ.</p>
+
+<p>We can observe this in everyday life as well. For example, someone might do something kind for us&#8212;helping with a task, offering support, or giving a gift. At first the gesture feels generous and meaningful. But if we later discover that the action was done with some ulterior motive, our understanding of the situation changes completely. The outward action is the same, but the intention behind it reshapes its meaning.</p>
+
+<p>We can apply this principle to our daily practice. The verse speaks of offering the result of all activities, so this extends to work, meals, family life, etc. Treated as a checklist, these practices remain tasks to get through. Done as offerings, the same activities become a means of connection, and according to the <em>Gita</em>, that is what leads from entanglement toward peace.</p>
+
+<img class="hero"
+     src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/Transformation.jpg"
+     alt="A woman wearing chanting beads, backlit by the setting sun"
+     loading="lazy"
+     decoding="async">
+
+<button onclick="show(2)">Continue &#8594; Module 2</button>
+</div>
+
+<!-- ============================================================
+     MODULE 2 &#8212; MORNING: ORIENTATION BEFORE ACCELERATION
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 2 &#8212; Morning: Orientation Before Acceleration</h2>
+
+<p>Among experienced practitioners, it is common to begin the day with some form of spiritual practice before entering work and other responsibilities.</p>
+
+<p>The morning hours are often quieter and less interrupted. Attention is typically clearer before messages, conversations, and tasks accumulate. For that reason, many practitioners use this period for chanting, reading, or reflection. Some rise quite early in order to have extended time without distraction.</p>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>The <em>Bhagavad Gita</em> notes a contrast in orientation:</p>
+
+<p>&#8220;What is night for all beings is the time of awakening for the self-controlled; and the time of awakening for all beings is night for the introspective sage.&#8221; (BG 2.69)</p>
+</div>
+
+<p>The verse works on two levels. Broadly, it describes two very different ways of living: one centered on external pursuits and stimulation, the other on inner cultivation. What one treats as meaningful, the other largely rejects. The verse can also be read quite literally. Many practitioners go to bed earlier so they can rise early and give the first hours of the day to practice, while much of modern life runs on late nights and late mornings. Everyone has the same twenty-four hours. How we arrange them says a lot about what we value, and over time, inner priorities begin to show up in outward habits, even in when we sleep and when we wake.</p>
+
+<p>For someone beginning the practice, there is no need for a dramatic restructuring overnight. It can start with something small and repeatable:</p>
+
+<ul>
+<li>a brief prayer upon waking</li>
+<li>a short period of chanting</li>
+<li>a few minutes of reading</li>
+</ul>
+
+<p>The purpose is to establish orientation before the day&#8217;s demands take over. The idea is not to complete a ritual and then move on, but to carry that awareness throughout the day. As the mind repeatedly returns to Krishna through hearing and chanting, ordinary responsibilities are approached from a different inner posture. Over time, experienced practitioners often develop a palpable sense of connection to the Divine, and that deep spirituality quietly influences the people and environments around them. In this way, spiritual practice becomes less about reacting to the world&#8217;s problems and more about becoming the change one hopes to see.</p>
+
+<div class="reflection-box">
+<strong>Application</strong>
+<p>Choose one brief practice to do before engaging your phone or beginning work. Keep it modest. The goal is consistency&#8212;we aim for sustainability, and if we&#8217;re inspired and able to do more on some days, great!</p>
+</div>
+
+<button onclick="show(3)">Continue &#8594; Module 3</button>
+</div>
+
+<!-- ============================================================
+     MODULE 3 &#8212; DAILY ANCHORS: CHANTING AND HEARING
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 3 &#8212; Daily Anchors: Chanting and Hearing</h2>
+
+<p>In Sanskrit, daily spiritual practice is referred to as sadhana&#8212;disciplined, repeatable practices undertaken to shape consciousness over time. By this point it is likely becoming clear that bhakti sadhana centers on two primary commitments: chanting the Hare Krishna maha-mantra and hearing from the yoga wisdom literatures.</p>
+
+<h3>Chanting: A Daily Commitment</h3>
+
+<p>Chanting (japa) involves the soft repetition of the Hare Krishna mantra, traditionally on beads. Rather than chanting occasionally or according to mood, many practitioners commit to chanting a fixed number of repetitions each day. Prabhupada asked his committed students to chant at least sixteen rounds daily. One round consists of 108 mantras, so sixteen rounds amounts to 1,728 repetitions. This usually takes about two hours.</p>
+
+<p>This firm commitment serves a practical purpose. It removes negotiation. Instead of deciding each day whether to chant or how long to chant, the decision has already been made. The mind may cooperate or resist, but the practice continues. Over time, this consistency builds steadiness and reduces dependence on inspiration.</p>
+
+<p>Some people expect chanting to produce a dramatic experience, like a rush of emotion or a flash of white light, or assume that every distraction must be cleared away before the practice &#8220;counts.&#8221; Neither is required. What matters most is showing up consistently, and depth develops through repetition. Many devotees begin with one or two rounds a day and gradually increase over time. It is not unusual for this progression to take years before reaching sixteen rounds daily.</p>
+
+<h3>Hearing: Daily Contact with Wisdom Texts</h3>
+
+<p>Alongside chanting, many practitioners make it a priority to hear from foundational texts such as the <em>Bhagavad Gita</em> and the <em>Srimad-Bhagavatam</em>.</p>
+
+<p>Hearing may include reading directly, listening to structured explanations, or participating in discussion of the texts. Hearing serves two purposes: it brings conceptual clarity, and it brings spiritual contact. In the bhakti tradition, these texts are understood as sacred sound&#8212;sometimes described as the literary incarnation of the Divine within the material world. Just as chanting the maha-mantra is an opportunity for direct contact with a higher power, hearing the yoga wisdom literatures is understood in the same way.</p>
+
+<p>Without hearing, chanting can become mechanical or disconnected from understanding. Without chanting, hearing can remain theoretical and not shape daily awareness. Together, they form the core of sadhana.</p>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>The <em>Bhagavatam</em> states:</p>
+
+<p>&#8220;By regular attendance in classes on the Bh&#257;gavatam and by rendering of service to the pure devotee, all that is troublesome to the heart is almost completely destroyed, and loving service unto the Personality of Godhead, who is praised with transcendental songs, is established as an irrevocable fact.&#8221; (SB 1.2.18)</p>
+</div>
+
+<p>The emphasis on regular engagement is deliberate. Transformation is described as cumulative.</p>
+
+<p>This module introduces the structure of daily sadhana in overview. Later courses will examine chanting and hearing in greater depth, including practical guidance and common obstacles. For now, the principle is straightforward: a steady daily commitment to chanting and consistent engagement with the wisdom texts form the foundation of personal practice.</p>
+
+<button onclick="show(4)">Continue &#8594; Module 4</button>
+</div>
+
+<!-- ============================================================
+     MODULE 4 &#8212; WORK AND FAMILY
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 4 &#8212; Work and Family</h2>
+
+<p>For most practitioners, work and family account for the largest share of the day. Bhakti brings these responsibilities into the practice by changing the criteria for how they&#8217;re approached.</p>
+
+<p>At work, this might mean refusing to cut ethical corners, even when doing so would help one get ahead. It might mean turning down a promotion that comes with constant travel or eighty-hour weeks if it would strain family life or leave no time for practice. It might also mean judging a career less by salary and title and more by whether the work can be done honestly.</p>
+
+<p>Work also becomes a place to practice. Offering one&#8217;s work to the Divine changes why one works: earning becomes a way to support a life centered on devotion, including a household where spiritual practice can flourish, instead of an end in itself. It changes how the results are used, since some portion of one&#8217;s income is directed toward devotional purposes, such as supporting a temple or outreach efforts. It shapes the choices one makes along the way, because work that requires dishonesty or harm cannot be meaningfully offered. It also changes one&#8217;s relationship to outcomes. A practitioner still works hard and cares how things turn out, but success and setbacks are received with more equanimity, since the work was never only about personal gain.</p>
+
+<p>Because the work is offered, doing it well matters. Diligence, honesty, and attention to detail become part of the devotion. Throughout the day, small points of remembrance help keep that orientation alive: a few mantras between tasks, a recorded class during the commute or lunch break, or a picture on the desk that draws the mind back for a moment. None of this requires a specific job. A nurse, an accountant, a teacher, or a warehouse worker can each approach the day in this spirit.</p>
+
+<p>In family life, this may mean modeling a life oriented toward something beyond consumption or constant stimulation. Experienced practitioners sometimes structure the household in ways that create space for regular spiritual practice, though this tends to develop in time rather than by immediate overhaul. It can also involve giving deliberate, undistracted attention to loved ones and protecting time for meaningful interaction, recognizing how easily shared life can be thinned out by constant busyness or digital distraction. Essentially, the atmosphere of a home reflects what is consistently prioritized, whether intentionally or not.</p>
+
+<p>Devotion at home can be shared in small ways. Some households chant together for a few minutes in the morning or evening, read a short passage aloud after dinner, or offer their meals together before eating, a practice explored further in Module 6. Children often take to kirtan naturally, and these brief shared moments do much to shape the atmosphere of a home. Not everyone lives with people who share their interest in bhakti, however. In that case, the most helpful approach is to keep one&#8217;s own practice steady without pressuring anyone else. Patience, kindness, and reliability at home are themselves part of the practice, and they often speak more clearly than any explanation.</p>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>The <em>Bhagavad Gita</em> recommends purposefully putting God at the center:</p>
+
+<p>&#8220;Whatever you do, whatever you eat, whatever you offer or give away, and whatever austerities you perform&#8212;do that, O son of Kunt&#299;, as an offering to Me.&#8221; (BG 9.27)</p>
+</div>
+
+<p><em>Isopanisad</em> speaks of pursuing material and spiritual knowledge &#8220;side by side.&#8221; When we approach our careers and family roles as devotional service, we tend to become better employees, spouses, and parents. At the same time, we strive to grow spiritually while meeting these responsibilities. Later courses explore career, money, marriage, and parenting in greater depth.</p>
+
+<div class="reflection-box">
+<strong>Application</strong>
+<p>Before beginning work, pause briefly and dedicate the effort and its outcome. Periodically review whether major commitments support the steadiness you are trying to cultivate.</p>
+</div>
+
+<button onclick="show(5)">Continue &#8594; Module 5</button>
+</div>
+
+<!-- ============================================================
+     MODULE 5 &#8212; CARE OF THE BODY
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 5 &#8212; Care of the Body</h2>
+
+<p>Spiritual practice is carried out through a physical body. Although the body is not the self, its condition directly affects attention, stability, and consistency. Anyone who has tried to chant after a sleepless night, or to read philosophy while running on caffeine and stress, knows how quickly physical strain becomes mental strain.</p>
+
+<p>Neglect and excess both take a toll. Chronic exhaustion, poor diet, lack of movement, and unmanaged stress tend to cloud the mind and make regular practice more difficult. Overindulgence creates its own instability, leaving the mind dull or restless. For that reason, the tradition treats basic care of the body as practical support for spiritual life.</p>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>The <em>Bhagavad Gita</em> warns against extremes in both directions:</p>
+
+<p>&#8220;There is no possibility of one&#8217;s becoming a yog&#299;, O Arjuna, if one eats too much or eats too little, sleeps too much or does not sleep enough.&#8221; (BG 6.16)</p>
+</div>
+
+<p>This is a helpful corrective for new practitioners, who sometimes try to take on too much change too fast. Austerity has its place, but practice built on exhaustion rarely lasts. The next verse describes the alternative:</p>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>&#8220;He who is regulated in his habits of eating, sleeping, recreation and work can mitigate all material pains by practicing the yoga system.&#8221; (BG 6.17)</p>
+</div>
+
+<p>In practical terms, this means attending to ordinary habits: getting enough sleep, eating reasonably, moving the body regularly, setting realistic limits on work, managing stress, and allowing time for recreation. Each of these makes it easier to show up for practice day after day. The emphasis is balance. Sustainable practice depends less on intensity and more on consistency.</p>
+
+<img class="hero"
+     src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/Yoga.jpg"
+     alt="A group practicing yoga outdoors in a park"
+     loading="lazy"
+     decoding="async">
+
+<p style="font-size:14px;color:#8892b8;margin-top:-14px;">Photo by <a href="https://unsplash.com/@silverkblack?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" style="color:#8892b8;">Vitaly Gariev</a> on <a href="https://unsplash.com/photos/people-practicing-yoga-in-a-park-at-sunset-CAMTvmtpuCE?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" style="color:#8892b8;">Unsplash</a></p>
+
+<button onclick="show(6)">Continue &#8594; Module 6</button>
+</div>
+
+<!-- ============================================================
+     MODULE 6 &#8212; FOOD, OFFERING, AND GRATITUDE
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 6 &#8212; Food, Offering, and Gratitude</h2>
+
+<p>In bhakti, preparing and offering food is understood as an expression of relationship. The aim of practice is to reawaken a loving relationship with the Divine. Love is expressed through service. Cooking for someone is a basic and recognizable act of care. Offering food functions in that spirit.</p>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>The <em>Bhagavad Gita</em> states:</p>
+
+<p>&#8220;If one offers Me with love and devotion a leaf, a flower, fruit or water, I will accept it.&#8221; (BG 9.26)</p>
+</div>
+
+<p>The point is not that the Divine requires food. The tradition teaches that everything already belongs to the Divine. The offering is a matter of the heart. A common analogy is that of a child offering to pay for groceries with money that originally came from the parent. The parent does not need the child&#8217;s handful of loose change and crumpled dollar bills, but the gesture expresses affection and is warmly accepted on that basis.</p>
+
+<p>Experienced practitioners may maintain home altars and follow specific procedures when preparing and offering food. There are traditional mantras, standards of cleanliness, and guidelines about ingredients. In temple settings, offerings can be elaborate and carefully regulated.</p>
+
+<p>For someone beginning, it is not necessary to master these details immediately. It is recommended to offer vegetarian foods. Cooking is not required; offering something simple&#8212;such as fruit, water, or a prepared vegetarian dish&#8212;is greatly appreciated when offered with love. The essential element is sincerity and respect.</p>
+
+<img class="hero"
+     src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/Prasadam.jpg"
+     alt="A smiling practitioner giving a thumbs-up over a table of vegetarian dishes"
+     loading="lazy"
+     decoding="async">
+
+<div class="reflection-box">
+<strong>Application</strong>
+<p>Before eating, pause briefly and make the offering consciously. See if you feel reciprocation in the heart. Over time, if one chooses, the practice can be learned in greater detail.</p>
+</div>
+
+<button onclick="show(7)">Continue &#8594; Module 7</button>
+</div>
+
+<!-- ============================================================
+     MODULE 7 &#8212; DEITY WORSHIP: MAKING SPACE FOR PRESENCE
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 7 &#8212; Deity Worship: Making Space for Presence</h2>
+
+<p>Bhakti is not only an internal meditation. It also takes visible form in daily life.</p>
+
+<p>In many bhakti traditions, practitioners keep a Deity form, sacred image, or small altar in their home. This is not an attempt to &#8220;turn matter into God,&#8221; nor is it the projection of imagination onto an object. Rather, it is a deliberate practice rooted in the understanding that the Divine can be personally approached and honored through an authorized form.</p>
+
+<p>The Vedic tradition also describes many empowered beings who oversee aspects of material nature, referred to in Sanskrit as <em>devas</em> (sometimes translated as &#8220;demigods&#8221;). These beings are understood as conscious administrators within the cosmos. While they are respected, bhakti directs worship toward the Supreme source from whom all such powers originate, rather than the middle managers. The focus of devotional practice is the ultimate object of love, not the intermediaries.</p>
+
+<p>The theological foundations of Deity worship, along with practical guidance for establishing a home altar, are explored in more detail in a later course. For now, it is enough to understand that this practice expresses a personal relationship with the Supreme through physical acts of devotion. Just as the Divine can be approached through sacred sound in chanting and hearing, the Deity form provides a way to approach that same presence through reverential physical interaction.</p>
+
+<p>Human beings naturally express relationship in physical ways. When we feel gratitude or affection toward someone, we do not keep those feelings purely internal; we show them through gestures. A home altar creates a space where that same instinct can be directed toward the Divine. Practitioners bow in respect&#8212;often referred to as offering obeisances. Meals can be physically prepared and offered rather than only acknowledged mentally or verbally. When there is a visible Deity form, one can sing or chant directly in that presence. Love also naturally includes the desire to see the beloved, and the Deity form allows that kind of personal exchange as well.</p>
+
+<p>The way people arrange and decorate their homes also reflects what they value. Certain objects are placed where they will be seen regularly, and spaces are set aside for activities that matter most. Creating a dedicated altar functions in the same way. It establishes a visible reminder of spiritual priorities and sets apart a place where hearing, chanting, and offering can take place consistently.</p>
+
+<p>For someone just starting out, a home altar can be quite modest:</p>
+
+<ul>
+<li>a clean shelf or small table set aside for the altar</li>
+<li>a sacred picture or Deity form</li>
+<li>a small daily offering, such as a glass of water, a piece of fruit, a flower, or a moment of gratitude</li>
+<li>a brief bow or pause of acknowledgment when passing by</li>
+</ul>
+
+<p>What matters most at this stage is attentiveness. Technical details can be learned gradually, and from the start the altar gives devotion a physical form.</p>
+
+<img class="hero"
+     src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/Deities.jpg"
+     alt="Two small Deity forms on a home altar with flowers"
+     loading="lazy"
+     decoding="async">
+
+<button onclick="show(8)">Continue &#8594; Module 8</button>
+</div>
+
+<!-- ============================================================
+     MODULE 8 &#8212; SEVA: SERVICE AS PRACTICE
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 8 &#8212; Seva: Service as Practice</h2>
+
+<p>Service is a central component of devotional life. While practices like hearing and chanting cultivate inner awareness, bhakti also emphasizes expressing that devotion through acts of service. This outward dimension of practice is known as seva.</p>
+
+<p>Seva and sadhana support one another. When we chant the divine names, we are not simply repeating sounds. We are calling out&#8212;asking to be engaged in the service of the Divine, asking for help becoming a little less self-centered and a little more aligned with our deeper purpose. Seva provides a way for that prayer to take practical form.</p>
+
+<p>In the bhakti tradition, the most valuable form of service is helping others come into contact with authentic spiritual life. Material help meets real needs, and practitioners often provide it, but the tradition regards spiritual help as the deepest kind of welfare because it addresses the self beyond the body. Much of this service is unglamorous: chopping vegetables for a community meal, cleaning before a program, doing yardwork for the temple, etc. Engaging in menial labor for a higher purpose gradually counteracts the &#8220;me, mine, more&#8221; mentality.</p>
+
+<p>This is one reason practitioners often describe service as joyful rather than burdensome. When actions are directed toward something larger than personal gain, they tend to bring a different kind of satisfaction. Many spiritual traditions have observed this dynamic. As one well-known prayer attributed to Saint Francis expresses it, &#8220;It is in giving that we receive.&#8221; Bhakti teaches a similar insight: when the impulse to serve becomes stronger than the impulse to acquire, the heart experiences a form of fulfillment not easily found through ordinary pursuits of pleasure or recognition.</p>
+
+<p>Experienced practitioners often take on substantial service commitments. These may include:</p>
+
+<ul>
+<li>organizing or assisting at programs</li>
+<li>teaching or facilitating study groups</li>
+<li>cooking and distributing sanctified food</li>
+<li>maintaining temples or community spaces</li>
+<li>mentoring newer practitioners</li>
+<li>contributing professional skills (administration, media, accounting, design, logistics)</li>
+</ul>
+
+<p>In time, service responsibilities can become significant. They require planning, cooperation, and reliability. In that sense, seva develops competence and accountability alongside devotion.</p>
+
+<p>For someone beginning the practice, service does not need to be large-scale or institutional. It can begin with accessible actions:</p>
+
+<ul>
+<li>preparing a simple meal, offering it, and sharing the food with others</li>
+<li>sharing wisdom literature respectfully with a friend who has expressed interest</li>
+<li>supporting a temple or organization financially, even in small amounts</li>
+<li>assisting online projects that publish or explain the teachings</li>
+<li>offering one&#8217;s existing skills to a spiritual organization, including remotely</li>
+</ul>
+
+<p>Our daily practice and association with like-minded practitioners fills our cup. Adding service commitments allows us to tip that cup and share with others what has been freely given to us. As long as we keep up our personal practice, the cup stays full, and sharing with others gives our life a deep sense of purpose and fulfillment.</p>
+
+<button onclick="show(9)">Continue &#8594; Module 9</button>
+</div>
+
+<!-- ============================================================
+     MODULE 9 &#8212; ASSOCIATION AND INTENSIVES: THE SOCIAL SHAPE OF BHAKTI
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 9 &#8212; Association and Intensives: The Social Shape of Bhakti</h2>
+
+<p>Devotional life unfolds most naturally within a network of relationships that reinforce its values and practices. For that reason, association with other practitioners is considered an essential part of spiritual development.</p>
+
+<p>Human beings are deeply shaped by association. The people we spend time with, the conversations we return to, and even the media we regularly consume strongly influence how we think, what we value, and how we interpret the world. For this reason, bhakti places strong emphasis on <em>sadhu-sanga</em>&#8212;keeping company with those who are sincerely cultivating devotion. Who we open our hearts to, whose advice we trust, and whose example we follow has a profound effect on the direction of our lives.</p>
+
+<p>As spiritual priorities deepen, practitioners tend to spend more and more time with others who share them. Among experienced devotees, this often develops into a strong sense of community. Time together may include shared meals, kirtan, study, collaborative service, and also ordinary recreation.</p>
+
+<p>This does not mean that new practitioners are encouraged to abruptly cut ties with friends, family, or colleagues. Social relationships can continue, but practitioners often become more intentional about where they seek guidance and whose values inform their decisions. Instead of opening their hearts to voices shaped by material priorities, they begin seeking counsel from trusted mentors and friends who are sincerely cultivating spiritual life.</p>
+
+<p>In addition to regular association, many practitioners also participate in immersive experiences like retreats, festivals, and pilgrimages. These extended gatherings provide opportunities for deeper absorption that can be difficult to sustain within ordinary routines. Many practitioners find that these intensives help clarify priorities, deepen friendships, and renew their commitment to spiritual life.</p>
+
+<p>For someone beginning the practice, association can start simply. It may mean attending a weekly gathering, participating in a kirtan, joining a study group, or spending time with a small circle of people who are also exploring devotional life. It can also involve being thoughtful about what types of media we consume. Over time, these choices shape what feels normal and what direction one&#8217;s life takes.</p>
+
+<p>The principle is straightforward: the environments we inhabit regularly influence the consciousness we cultivate. Association is therefore one of the primary conditions that allows devotion to grow steadily. Many practitioners find that spiritual conversations, shared practice, and mutual encouragement gradually become one of the most nourishing aspects of devotional life.</p>
+
+<img class="hero"
+     src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/Vantrip.jpg"
+     alt="A group of friends posing in front of a white van on a sunny day"
+     loading="lazy"
+     decoding="async">
+
+<button onclick="show(10)">Continue &#8594; Module 10</button>
+</div>
+
+<!-- ============================================================
+     MODULE 10 &#8212; SUMMARY
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 10 &#8212; Summary</h2>
+
+<p>Many practitioners, or devotees, rise early to open their altar, chant the Hare Krishna maha-mantra on beads, and read from the wisdom literature before beginning their daily responsibilities. Devotees strive to remember God throughout the day and offer their work as an act of devotion. Meals are prepared in a devotional mood and offered before being eaten. Weekends are often spent with other devotees doing devotional activities. Practitioners often have regular service commitments that are built into their weekly routines as well.</p>
+
+<p>One time on a retreat, a friend said to me something like, &#8220;If you told me two years ago that this would be my idea of a good time, I would have thought you were crazy.&#8221; It&#8217;s hard to describe the joy of devotional service without sounding like a salesman, so I&#8217;ll say it like this: I wouldn&#8217;t have poured countless hours of my free time into this curriculum if this practice hadn&#8217;t drastically improved my life.</p>
+
+<div class="takeaways-box">
+<strong>Key Takeaways</strong>
+<ul>
+<li>Bhakti is practiced within ordinary life and gradually re-patterns our consciousness.</li>
+<li>A sustainable rhythm usually begins modestly: small, repeatable daily practices introduced into an already full schedule.</li>
+<li>Morning practice provides orientation before external demands take over.</li>
+<li>Sadhana&#8212;daily spiritual practice&#8212;forms the core of devotional life. In the bhakti tradition, this typically centers on chanting the maha-mantra and regularly hearing from the yoga wisdom texts.</li>
+<li>Fixed commitments (such as a daily chanting commitment) remove the need to decide each day whether to practice and help establish reliable habits.</li>
+<li>Career and family life can become part of one&#8217;s spiritual practice rather than something separate from it.</li>
+<li>Care of the body&#8212;including sleep, nutrition, recreation, and mental health&#8212;is also understood as part of spiritual practice, because a well-maintained body allows us to serve more steadily.</li>
+<li>Offering food is an expression of gratitude, and this act of loving exchange helps us to remember our eternal relationship with the Divine.</li>
+<li>Sacred space in the home makes spiritual orientation visible and shapes the atmosphere over time.</li>
+<li>Service (seva) extends spiritual practice beyond oneself through meaningful contribution.</li>
+<li>Association and periodic retreats reinforce practice by placing it in a shared environment.</li>
+</ul>
+</div>
+
+<p>These practices do more than structure a day; they gradually transform how life itself is lived. As hearing, chanting, service, and association become steady, the practitioner&#8217;s relationship with the Divine begins to feel increasingly present and personal. Even while living within ordinary responsibilities, one can experience growing joy and fulfillment through loving exchanges with God. One begins to see that spiritual life is not something separate from ordinary living, but the deepest dimension of it.</p>
+
+<h3>Optional Extension</h3>
+
+<p>If you want to go deeper, the dedicated practice courses expand each core pillar:</p>
+
+<ul>
+<li>Japa</li>
+<li>Kirtan</li>
+<li>Hearing scripture</li>
+<li>Association</li>
+<li>Home altar / worship</li>
+</ul>
+
+<button onclick="show(11)">Continue &#8594;</button>
+</div>
+
+<!-- ============================================================
+     DISCUSSION
+     ============================================================ -->
+
+<div class="section">
+<h2>Discussion</h2>
+
+<div class="discussion-box">
+<strong>Discussion</strong>
+<p>Please reflect on one or two key insights from the course&#8212;something that challenged or clarified your understanding&#8212;and briefly explain why it stood out. Post your response in the discussion box below, then read a few peers&#8217; reflections and respond thoughtfully to at least one.</p>
+</div>
+
+<script src="https://giscus.app/client.js"
+        data-repo="Nimai-Delaware/Living-Yoga-Wisdom-School"
+        data-repo-id="R_kgDOSJ4pig"
+        data-category="General"
+        data-category-id="DIC_kwDOSJ4pis4C99qn"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        crossorigin="anonymous"
+        async>
+</script>
+
+<button onclick="show(12)">Continue &#8594;</button>
+</div>
+
+<!-- ============================================================
+     UP NEXT
+     ============================================================ -->
+
+<div class="section">
+<h2>Up Next</h2>
+
+<div class="upnext-box">
+<strong>In <em>Ultimate Reality</em></strong>
+<p>Having explored the practices of bhakti, we now turn to the One toward whom those practices are directed. The next course explores the nature of ultimate reality and examines how the Vedic tradition understands the source of all existence.</p>
+</div>
+
+<div style="background:#f4f4f6;border-left:4px solid #aaaabb;padding:20px 24px;margin:24px 0;border-radius:10px;font-size:19px;">
+<strong style="display:block;margin-bottom:8px;font-size:12.5px;letter-spacing:0.1em;text-transform:uppercase;font-family:Arial,sans-serif;color:#666680;">Works Cited</strong>
+<p>Bhaktivedanta Swami Prabhup&#257;da, A.C. <em>Bhagavad-g&#299;t&#257; As It Is</em>. Los Angeles: Bhaktivedanta Book Trust, 1983.</p>
+<p>Bhaktivedanta Swami Prabhup&#257;da, A.C. <em>&#346;r&#299; &#298;&#347;opani&#7779;ad</em>. Los Angeles: Bhaktivedanta Book Trust, 1974.</p>
+<p>Bhaktivedanta Swami Prabhup&#257;da, A.C. <em>&#346;r&#299;mad-Bh&#257;gavatam</em>. Los Angeles: Bhaktivedanta Book Trust, 1987.</p>
+</div>
+
+<a class="lms-btn-large" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/courses.html" target="_blank">&#8592; Back to Courses</a>
+</div>
+
+
+</div>
+</main>
+</div>
+
+<script>
+
+/* ============================================================
+   MATCHING ACTIVITY DATA
+   To populate a matching activity, edit the object below.
+   - descriptions: array of description strings (left column)
+   - options: array of answer strings shown in the bank (right column)
+   - correct: array of accepted answer strings for each description
+              (can be multiple per description)
+   - generalFeedback: shown after Check Answers
+   - detailedFeedback: array of {desc, accepted, explanation} for each row
+   ============================================================ */
+const MATCHING_DATA = {};
+
+/* ============================================================
+   MATCHING ENGINE — do not edit below this line
+   ============================================================ */
+const matchingState = {};
+
+function initMatching(id) {
+  const data = MATCHING_DATA[id];
+  if (!data) return;
+  matchingState[id] = { answers: new Array(data.descriptions.length).fill(null), dragValue: null, selectedRow: null };
+
+  const rowsEl = document.getElementById(id + '-rows');
+  if (!rowsEl) return;
+  const bankEl = rowsEl.closest('.matching-workspace').querySelector('.matching-bank');
+
+  // Clear any previously injected content (for reset)
+  rowsEl.innerHTML = '';
+  // Remove chips but keep label
+  Array.from(bankEl.children).forEach(c => { if (!c.classList.contains('matching-bank-label')) c.remove(); });
+
+  // Build description rows
+  data.descriptions.forEach((desc, i) => {
+    const row = document.createElement('div');
+    row.className = 'matching-row';
+
+    const descEl = document.createElement('div');
+    descEl.className = 'matching-description';
+    descEl.textContent = desc;
+
+    const drop = document.createElement('div');
+    drop.className = 'matching-drop-zone';
+    drop.dataset.index = i;
+    drop.textContent = 'Drop here';
+    drop.setAttribute('aria-label', 'Drop zone for: ' + desc);
+
+    // Drag-and-drop events
+    drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('drag-over'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('drag-over'));
+    drop.addEventListener('drop', e => {
+      e.preventDefault();
+      drop.classList.remove('drag-over');
+      const val = matchingState[id].dragValue;
+      if (val) setAnswer(id, i, val);
+    });
+
+    // Click-to-select flow
+    drop.addEventListener('click', () => {
+      const sel = matchingState[id].selectedRow;
+      if (sel !== null && sel !== i) {
+        // clicking a different drop zone while one is selected: deselect
+        clearRowSelection(id);
+      } else if (matchingState[id].answers[i]) {
+        clearAnswer(id, i);
+      }
+    });
+
+    row.appendChild(descEl);
+    row.appendChild(drop);
+    rowsEl.appendChild(row);
+  });
+
+  // Build answer chips
+  data.options.forEach(opt => {
+    const chip = document.createElement('div');
+    chip.className = 'match-chip';
+    chip.textContent = opt;
+    chip.draggable = true;
+    chip.addEventListener('dragstart', () => { matchingState[id].dragValue = opt; });
+    chip.addEventListener('dragend', () => { matchingState[id].dragValue = null; });
+    chip.addEventListener('click', () => {
+      const sel = matchingState[id].selectedRow;
+      if (sel !== null) {
+        setAnswer(id, sel, opt);
+        clearRowSelection(id);
+      } else {
+        // Select this chip and highlight rows
+        clearChipSelection(id);
+        chip.style.outline = '2px solid #3a5ee8';
+        matchingState[id].selectedChip = opt;
+      }
+    });
+    bankEl.appendChild(chip);
+  });
+
+  // Click on description selects the row
+  rowsEl.querySelectorAll('.matching-description').forEach((el, i) => {
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', () => {
+      const chipSel = matchingState[id].selectedChip;
+      if (chipSel) {
+        setAnswer(id, i, chipSel);
+        clearChipSelection(id);
+      } else {
+        clearRowSelection(id);
+        matchingState[id].selectedRow = i;
+        el.style.outline = '2px solid #3a5ee8';
+      }
+    });
+  });
+}
+
+function clearRowSelection(id) {
+  matchingState[id].selectedRow = null;
+  const rowsEl = document.getElementById(id + '-rows');
+  rowsEl.querySelectorAll('.matching-description').forEach(el => el.style.outline = '');
+}
+
+function clearChipSelection(id) {
+  matchingState[id].selectedChip = null;
+  const bankEl = document.getElementById(id + '-rows').closest('.matching-workspace').querySelector('.matching-bank');
+  bankEl.querySelectorAll('.match-chip').forEach(c => c.style.outline = '');
+}
+
+function setAnswer(id, index, value) {
+  matchingState[id].answers[index] = value;
+  renderDropZone(id, index);
+  // Clear any checked state
+  resetCheckedState(id);
+}
+
+function clearAnswer(id, index) {
+  matchingState[id].answers[index] = null;
+  renderDropZone(id, index);
+  resetCheckedState(id);
+}
+
+function renderDropZone(id, index) {
+  const rowsEl = document.getElementById(id + '-rows');
+  const drop = rowsEl.querySelectorAll('.matching-drop-zone')[index];
+  const val = matchingState[id].answers[index];
+
+  drop.classList.remove('filled', 'correct', 'incorrect', 'drag-over');
+  drop.innerHTML = '';
+
+  if (val) {
+    drop.classList.add('filled');
+    drop.textContent = val;
+    const removeBtn = document.createElement('button');
+    removeBtn.className = 'remove-match';
+    removeBtn.textContent = '✕';
+    removeBtn.setAttribute('aria-label', 'Remove match');
+    removeBtn.addEventListener('click', e => { e.stopPropagation(); clearAnswer(id, index); });
+    drop.appendChild(removeBtn);
+  } else {
+    drop.textContent = 'Drop here';
+  }
+}
+
+function resetCheckedState(id) {
+  const rowsEl = document.getElementById(id + '-rows');
+  rowsEl.querySelectorAll('.matching-drop-zone').forEach(d => d.classList.remove('correct', 'incorrect'));
+  document.getElementById(id + '-general-feedback').style.display = 'none';
+  document.getElementById(id + '-detailed-feedback').style.display = 'none';
+  const afterGeneral = document.getElementById(id + '-after-general');
+  if (afterGeneral) afterGeneral.style.display = 'none';
+  const afterDetailed = document.getElementById(id + '-after-detailed');
+  if (afterDetailed) afterDetailed.style.display = 'none';
+}
+
+function checkMatching(id) {
+  const data = MATCHING_DATA[id];
+  const state = matchingState[id];
+  const rowsEl = document.getElementById(id + '-rows');
+  const drops = rowsEl.querySelectorAll('.matching-drop-zone');
+
+  let anyAnswered = false;
+  drops.forEach((drop, i) => {
+    const answer = state.answers[i];
+    drop.classList.remove('correct', 'incorrect');
+    if (answer) {
+      anyAnswered = true;
+      const accepted = data.correct[i];
+      if (accepted.includes(answer)) {
+        drop.classList.add('correct');
+      } else {
+        drop.classList.add('incorrect');
+      }
+    }
+  });
+
+  if (!anyAnswered) {
+    const fb = document.getElementById(id + '-general-feedback');
+    fb.style.display = 'block';
+    fb.innerHTML = '<strong>Nothing to check</strong>Drag at least one answer before checking.';
+    return;
+  }
+
+  const fb = document.getElementById(id + '-general-feedback');
+  fb.style.display = 'block';
+  fb.innerHTML = '<strong>Feedback</strong>' + data.generalFeedback;
+
+  const afterGeneral = document.getElementById(id + '-after-general');
+  if (afterGeneral) afterGeneral.style.display = 'flex';
+}
+
+function showDetailedFeedback(id) {
+  const data = MATCHING_DATA[id];
+  const fb = document.getElementById(id + '-detailed-feedback');
+  fb.style.display = 'block';
+  fb.innerHTML = '<strong>Detailed Feedback</strong>' +
+    data.detailedFeedback.map(item =>
+      `<div class="feedback-item">
+        <div class="feedback-item-desc">${item.desc}</div>
+        <div class="feedback-item-answer">✓ ${item.accepted}</div>
+        <div>${item.explanation}</div>
+      </div>`
+    ).join('');
+
+  const afterDetailed = document.getElementById(id + '-after-detailed');
+  if (afterDetailed) afterDetailed.style.display = 'block';
+}
+
+function resetMatching(id) {
+  matchingState[id] = { answers: new Array(MATCHING_DATA[id].descriptions.length).fill(null), dragValue: null, selectedRow: null, selectedChip: null };
+  initMatching(id);
+  document.getElementById(id + '-general-feedback').style.display = 'none';
+  document.getElementById(id + '-detailed-feedback').style.display = 'none';
+  const afterGeneral = document.getElementById(id + '-after-general');
+  if (afterGeneral) afterGeneral.style.display = 'none';
+  const afterDetailed = document.getElementById(id + '-after-detailed');
+  if (afterDetailed) afterDetailed.style.display = 'none';
+}
+
+/* ============================================================
+   NAV & SECTION CONTROL
+   ============================================================ */
+function show(i) {
+  document.querySelectorAll('.section').forEach((s,idx) => s.classList.toggle('active', idx===i));
+
+  document.querySelectorAll('.module-list button').forEach((n,idx) => {
+    n.classList.toggle('active', idx===i);
+    n.setAttribute('aria-current', idx===i ? 'page' : 'false');
+  });
+
+  document.querySelectorAll('#mobile-nav button').forEach((n,idx) => {
+    n.classList.toggle('active', idx===i);
+    n.setAttribute('aria-current', idx===i ? 'page' : 'false');
+  });
+
+  // Reveal topo map on final screen
+  document.getElementById('topo-bg').classList.toggle('revealed', i === 12);
+
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  const mobileNav = document.getElementById('mobile-nav');
+  mobileNav.classList.remove('open');
+  mobileNav.setAttribute('aria-hidden', 'true');
+  document.querySelector('.mobile-menu-btn').setAttribute('aria-label', 'Open menu');
+  document.querySelector('.mobile-menu-btn').setAttribute('aria-expanded', 'false');
+
+  const activeSection = document.querySelectorAll('.section')[i];
+  const heading = activeSection.querySelector('h1, h2');
+  if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus(); }
+}
+
+function toggleNav() {
+  const nav = document.getElementById('mobile-nav');
+  const btn = document.querySelector('.mobile-menu-btn');
+  const isOpen = nav.classList.toggle('open');
+  nav.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  btn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+}
+
+document.addEventListener('click', function(e) {
+  const nav = document.getElementById('mobile-nav');
+  const btn = document.querySelector('.mobile-menu-btn');
+  if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) {
+    nav.classList.remove('open');
+    nav.setAttribute('aria-hidden', 'true');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Open menu');
+  }
+});
+
+/* ============================================================
+   RADIO KNOWLEDGE CHECK
+   Duplicate this function for each quiz.
+   Change: radio name, result element id, correct letter, feedback text.
+   ============================================================ */
+
+/* ============================================================
+   INIT — runs on page load
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', function() {
+  // No matching activity in this course
+});
+
+</script>
+
+<!-- ============================================================
+     ASK THE TEACHER — floating button + modal
+     Drop this block verbatim into any course page.
+     ============================================================ -->
+<button class="ask-teacher-btn" onclick="openAskTeacher()" aria-label="Ask the Teacher">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+  Ask the Teacher
+</button>
+
+<div class="ask-backdrop" id="ask-backdrop" onclick="closeAskTeacher()"></div>
+
+<div class="ask-modal" id="ask-modal" role="dialog" aria-modal="true" aria-labelledby="ask-modal-title">
+  <button class="ask-modal-close" onclick="closeAskTeacher()" aria-label="Close">&#215;</button>
+
+  <div id="ask-form-wrap">
+    <h3 id="ask-modal-title">Ask the Teacher</h3>
+    <p class="ask-subtitle">Submit your question below and you&#8217;ll receive a response within 48 hours.</p>
+
+    <div class="ask-field">
+      <label for="ask-email">Email Address</label>
+      <input type="email" id="ask-email" placeholder="your@email.com" autocomplete="email">
+      <div class="ask-field-error" id="ask-email-err">Please enter a valid email address.</div>
+    </div>
+
+    <div class="ask-field">
+      <label for="ask-question">Your Question</label>
+      <textarea id="ask-question" rows="5" placeholder="What would you like to ask?"></textarea>
+      <div class="ask-field-error" id="ask-question-err">Please enter your question.</div>
+    </div>
+
+    <button type="button" id="ask-submit-btn" onclick="submitAskTeacher()">Send Question</button>
+  </div>
+
+  <div class="ask-success-wrap" id="ask-success" style="display:none;">
+    <div class="ask-success-circle">&#10003;</div>
+    <h4>Question sent!</h4>
+    <p>Thank you for reaching out. You&#8217;ll receive a response within 48 hours.</p>
+    <button onclick="closeAskTeacher()">Close</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ASK THE TEACHER
+   ============================================================ */
+function openAskTeacher() {
+  document.getElementById('ask-form-wrap').style.display = 'block';
+  document.getElementById('ask-success').style.display = 'none';
+  document.getElementById('ask-email-err').style.display = 'none';
+  document.getElementById('ask-question-err').style.display = 'none';
+  const btn = document.getElementById('ask-submit-btn');
+  btn.textContent = 'Send Question';
+  btn.disabled = false;
+  document.getElementById('ask-backdrop').classList.add('open');
+  document.getElementById('ask-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => document.getElementById('ask-email').focus(), 60);
+}
+
+function closeAskTeacher() {
+  document.getElementById('ask-backdrop').classList.remove('open');
+  document.getElementById('ask-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeAskTeacher();
+});
+
+async function submitAskTeacher() {
+  const emailEl     = document.getElementById('ask-email');
+  const questionEl  = document.getElementById('ask-question');
+  const emailErr    = document.getElementById('ask-email-err');
+  const questionErr = document.getElementById('ask-question-err');
+
+  let valid = true;
+  if (!emailEl.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value)) {
+    emailErr.style.display = 'block'; valid = false;
+  } else { emailErr.style.display = 'none'; }
+  if (!questionEl.value.trim()) {
+    questionErr.style.display = 'block'; valid = false;
+  } else { questionErr.style.display = 'none'; }
+  if (!valid) return;
+
+  const courseTitle   = (document.querySelector('h1') || {}).textContent || document.title;
+  const activeEl      = document.querySelector('.section.active');
+  const moduleTitleEl = activeEl && (activeEl.querySelector('h2') || activeEl.querySelector('h1'));
+  const moduleTitle   = moduleTitleEl ? moduleTitleEl.textContent.trim() : 'Welcome';
+
+  const btn = document.getElementById('ask-submit-btn');
+  btn.textContent = 'Sending\u2026';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        access_key: '805ebac6-72bd-4370-aad3-947fdfc91c42',
+        subject:    'Ask the Teacher \u2014 ' + courseTitle.trim() + ': ' + moduleTitle,
+        from_name:  'Living Yoga Wisdom School',
+        reply_to:   emailEl.value,
+        message:    questionEl.value.trim(),
+        course:     courseTitle.trim(),
+        module:     moduleTitle,
+        page_url:   window.location.href
+      })
+    });
+    const data = await res.json();
+    if (data.success) {
+      document.getElementById('ask-form-wrap').style.display = 'none';
+      document.getElementById('ask-success').style.display   = 'block';
+    } else {
+      btn.textContent = 'Send Question';
+      btn.disabled = false;
+      alert('Something went wrong. Please try again.');
+    }
+  } catch(err) {
+    btn.textContent = 'Send Question';
+    btn.disabled = false;
+    alert('Something went wrong. Please check your connection and try again.');
+  }
+}
+</script>
+
+</body>
+</html>
