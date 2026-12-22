@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/jpeg" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/favicon.jpg">
+<link rel="preload" as="image" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/Moscow.jpg">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CP6NQR8V2M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CP6NQR8V2M');
+</script>
+<title>Who Is A.C. Bhaktivedanta Prabhupada? — Living Yoga Wisdom School</title>
+<style>
+
+/* ===================== RESET & BASE ===================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  line-height: 1.7;
+  color: #1e2240;
+  background: #e8ecf5;
+  min-height: 100vh;
+}
+
+/* ===================== TOPO BACKGROUND ===================== */
+#topo-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/topomap.jpg");
+  background-size: cover;
+  background-position: center top;
+}
+
+#topo-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 20%,
+    rgba(232, 236, 245, 0.55) 60%,
+    rgba(232, 236, 245, 0.92) 100%
+  );
+  transition: opacity 1.2s ease;
+}
+
+#topo-bg.revealed::after {
+  opacity: 0;
+}
+
+/* ===================== LAYOUT ===================== */
+.container {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===================== SIDEBAR ===================== */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(8px);
+  border-right: 1px solid rgba(91,124,255,0.18);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  box-shadow: 2px 0 20px rgba(61,80,150,0.08);
+}
+
+.logo {
+  padding: 24px 20px 18px;
+  border-bottom: 1px solid rgba(91,124,255,0.12);
+  text-align: center;
+}
+
+.logo img {
+  width: 200px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ===================== NAV ===================== */
+.nav-label {
+  padding: 14px 20px 6px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8892b8;
+  font-family: Arial, sans-serif;
+  font-weight: 600;
+}
+
+.module-list {
+  flex: 1;
+  padding: 6px 12px 20px;
+}
+
+.module-list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(91,124,255,0.12);
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 10px 14px;
+  margin-top: 0;
+  margin-bottom: 2px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: Georgia, serif;
+  line-height: 1.4;
+  color: #3a4570;
+  transition: background 0.15s, color 0.15s, padding-left 0.15s;
+  position: relative;
+}
+
+.module-list button:hover {
+  background: rgba(91,124,255,0.08);
+  color: #2a3260;
+  padding-left: 18px;
+  transform: none;
+  box-shadow: none;
+}
+
+.module-list button.active {
+  background: linear-gradient(to right, rgba(91,124,255,0.14), rgba(91,124,255,0.05));
+  color: #2040cc;
+  font-weight: 600;
+  padding-left: 18px;
+}
+
+.module-list button.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 3px;
+  background: #5b7cff;
+  border-radius: 0 3px 3px 0;
+}
+
+/* ===================== MAIN CONTENT ===================== */
+.content {
+  flex: 1;
+  padding: 48px 48px 80px;
+  min-height: 100vh;
+}
+
+.content-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.97);
+  padding: 56px 60px;
+  border-radius: 16px;
+  box-shadow:
+    0 2px 6px rgba(61,80,150,0.08),
+    0 12px 40px rgba(61,80,150,0.16),
+    0 40px 80px rgba(61,80,150,0.14),
+    0 80px 120px rgba(61,80,150,0.08);
+}
+
+/* ===================== SECTIONS ===================== */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ===================== TYPOGRAPHY ===================== */
+h1 {
+  font-size: 2em;
+  color: #1a2060;
+  margin: 0 0 4px;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 1.55em;
+  color: #1a2060;
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: 1.1em;
+  color: #2a3580;
+  margin: 36px 0 16px;
+  font-weight: bold;
+}
+
+h2 + p, h2 + ul, h1 + p { margin-top: 18px; }
+
+p { margin: 0 0 18px; color: #2c3256; }
+
+em { color: #5b6490; }
+
+ul {
+  padding-left: 22px;
+  margin: 0 0 18px;
+}
+
+ul li {
+  margin-bottom: 12px;
+  line-height: 1.65;
+  color: #2c3256;
+}
+
+img.hero {
+  width: 100%;
+  border-radius: 10px;
+  margin: 42px 0 22px;
+  display: block;
+}
+
+/* ===================== DIVIDER ===================== */
+.module-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(91,124,255,0.2), transparent);
+  margin: 28px 0;
+}
+
+/* ===================== BOXES ===================== */
+.reflection-box,
+.knowledge-box,
+.takeaways-box,
+.upnext-box,
+.discussion-box {
+  padding: 20px 24px;
+  margin: 24px 0;
+  border-radius: 10px;
+  font-size: 19px;
+}
+
+.reflection-box {
+  background: #eef2ff;
+  border-left: 4px solid #5b7cff;
+}
+
+.knowledge-box {
+  background: #fdf8e8;
+  border-left: 4px solid #e8b830;
+}
+
+.takeaways-box {
+  background: #fff8f0;
+  border-left: 4px solid #d4813a;
+}
+
+.upnext-box {
+  background: #edfaf3;
+  border-left: 4px solid #2eb870;
+}
+
+.discussion-box {
+  background: #f5eeff;
+  border-left: 4px solid #9060e8;
+}
+
+.reflection-box strong,
+.knowledge-box strong,
+.takeaways-box strong,
+.upnext-box strong,
+.discussion-box strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+}
+
+.reflection-box strong { color: #4060cc; }
+.knowledge-box strong  { color: #9a7010; }
+.takeaways-box strong  { color: #a05c20; }
+.upnext-box strong     { color: #1a8a50; }
+.discussion-box strong { color: #6030b0; }
+
+/* ===================== QUOTE BOX ===================== */
+.quote-box {
+  background: #fff8f0;
+  border-left: 4px solid #d4813a;
+  padding: 20px 24px;
+  margin: 24px 0;
+  border-radius: 10px;
+  font-size: 19px;
+}
+.quote-box strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+  color: #a05c20;
+}
+
+/* ===================== BUTTON ===================== */
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 11px 20px;
+  font-size: 14.5px;
+  font-family: Georgia, serif;
+  color: white;
+  background: #3a5ee8;
+  border: 1.5px solid #1a3ab8;
+  border-radius: 8px;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.15) inset,
+    0 4px 14px rgba(58,94,232,0.30);
+  transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+}
+
+button:hover {
+  background: #2d4ed4;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(58,94,232,0.35);
+}
+
+/* ===================== LMS BUTTON ===================== */
+.lms-btn {
+  display: block;
+  width: calc(100% - 24px);
+  margin: 0 12px 4px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-family: Georgia, serif;
+  color: #3a5ee8;
+  background: transparent;
+  border: 1.5px solid rgba(58,94,232,0.35);
+  border-radius: 8px;
+  box-shadow: none;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: background 0.15s, border-color 0.15s;
+  margin-top: 0;
+}
+.lms-btn:hover {
+  background: rgba(58,94,232,0.07);
+  border-color: rgba(58,94,232,0.6);
+  transform: none;
+  box-shadow: none;
+}
+
+.lms-btn-large {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 11px 20px;
+  font-size: 14.5px;
+  font-family: Georgia, serif;
+  color: #3a5ee8;
+  background: transparent;
+  border: 1.5px solid rgba(58,94,232,0.5);
+  border-radius: 8px;
+  box-shadow: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.lms-btn-large:hover {
+  background: rgba(58,94,232,0.07);
+  border-color: rgba(58,94,232,0.8);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===================== MATCHING ACTIVITY ===================== */
+.matching-activity { margin: 24px 0; }
+
+.matching-instructions {
+  font-size: 19px;
+  color: #2c3256;
+  font-family: Georgia, serif;
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+.matching-workspace {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.matching-descriptions {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.matching-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.matching-description {
+  flex: 1;
+  padding: 10px 14px;
+  background: #f4f6ff;
+  border: 1.5px solid rgba(91,124,255,0.2);
+  border-radius: 8px;
+  font-size: 19px;
+  color: #2c3256;
+  line-height: 1.7;
+}
+
+.matching-drop-zone {
+  width: 160px;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.8);
+  border: 2px dashed rgba(91,124,255,0.3);
+  border-radius: 8px;
+  font-size: 19px;
+  font-family: Georgia, serif;
+  color: #8892b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+  position: relative;
+}
+
+.matching-drop-zone.drag-over {
+  border-color: #5b7cff;
+  background: #eef2ff;
+}
+
+.matching-drop-zone.filled {
+  border-style: solid;
+  border-color: rgba(91,124,255,0.35);
+  color: #2040cc;
+  font-weight: 600;
+  background: #eef2ff;
+}
+
+.matching-drop-zone.correct {
+  border-color: #2eb870;
+  background: #edfaf3;
+  color: #1a7a40;
+}
+
+.matching-drop-zone.incorrect {
+  border-color: #e05050;
+  background: #fff0f0;
+  color: #b03030;
+}
+
+.matching-drop-zone .remove-match {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 18px;
+  height: 18px;
+  background: #e05050;
+  color: white;
+  border-radius: 50%;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  margin: 0;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  transition: background 0.15s;
+}
+.matching-drop-zone .remove-match:hover {
+  background: #c03030;
+  transform: none;
+  box-shadow: none;
+}
+
+.matching-bank {
+  width: 160px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: sticky;
+  top: 20px;
+}
+
+.matching-bank-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8892b8;
+  font-family: Arial, sans-serif;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.match-chip {
+  padding: 9px 12px;
+  background: #fff8f0;
+  border: 1.5px solid #d4813a;
+  border-radius: 8px;
+  font-size: 19px;
+  font-family: Georgia, serif;
+  color: #a05c20;
+  font-weight: 600;
+  cursor: grab;
+  text-align: center;
+  transition: background 0.15s, transform 0.12s, box-shadow 0.12s;
+  user-select: none;
+}
+.match-chip:hover {
+  background: #fff0e0;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(212,129,58,0.2);
+}
+.match-chip:active { cursor: grabbing; }
+
+.matching-feedback {
+  margin-top: 20px;
+  padding: 18px 22px;
+  border-radius: 10px;
+  font-size: 19px;
+  line-height: 1.7;
+  display: none;
+}
+.matching-feedback.general {
+  background: #fdf8e8;
+  border-left: 4px solid #e8b830;
+  color: #2c3256;
+}
+.matching-feedback.detailed {
+  background: #fdf8e8;
+  border-left: 4px solid #e8b830;
+  color: #2c3256;
+}
+.matching-feedback strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+  color: #9a7010;
+}
+.matching-feedback.detailed strong { color: #9a7010; }
+
+.feedback-item {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(91,124,255,0.12);
+}
+.feedback-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.feedback-item-desc { font-weight: bold; color: #1a2060; margin-bottom: 4px; font-size: 19px; }
+.feedback-item-answer { font-size: 19px; color: #2c3256; font-family: Georgia, serif; margin-bottom: 6px; }
+
+.btn-secondary {
+  background: transparent;
+  color: #3a5ee8;
+  border: 1.5px solid rgba(58,94,232,0.5);
+  box-shadow: none;
+}
+.btn-secondary:hover {
+  background: rgba(58,94,232,0.07);
+  border-color: rgba(58,94,232,0.8);
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-reset {
+  background: transparent;
+  color: #888;
+  border: 1.5px solid rgba(0,0,0,0.15);
+  box-shadow: none;
+  font-size: 13.5px;
+  padding: 9px 16px;
+}
+.btn-reset:hover {
+  background: rgba(0,0,0,0.04);
+  border-color: rgba(0,0,0,0.25);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===================== MOBILE NAV HEADER ===================== */
+.mobile-header { display: none; }
+.mobile-nav { display: none; }
+
+@media (max-width: 900px) {
+  .sidebar { width: 240px; }
+  .content { padding: 32px 28px 60px; }
+  .content-inner { padding: 40px 36px; }
+}
+
+@media (max-width: 700px) {
+  .matching-workspace { flex-direction: column; }
+  .matching-bank { width: 100%; flex-direction: row; flex-wrap: wrap; position: static; }
+  .match-chip { flex: 1; min-width: 120px; }
+  .matching-drop-zone { width: 130px; }
+}
+
+@media (max-width: 600px) {
+  .sidebar { display: none; }
+  .container { flex-direction: column; }
+
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,255,255,0.97);
+    border-bottom: 1px solid rgba(91,124,255,0.18);
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(61,80,150,0.10);
+  }
+
+  .mobile-header img { height: 36px; width: auto; }
+
+  .mobile-menu-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    background: none;
+    border: none;
+    box-shadow: none;
+    margin-top: 0;
+  }
+  .mobile-menu-btn:hover { background: rgba(91,124,255,0.08); transform: none; box-shadow: none; }
+  .mobile-menu-btn span { display: block; width: 22px; height: 2px; background: #3a4570; border-radius: 2px; }
+
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 61px;
+    left: 0; right: 0;
+    background: rgba(255,255,255,0.98);
+    border-bottom: 1px solid rgba(91,124,255,0.18);
+    box-shadow: 0 8px 24px rgba(61,80,150,0.14);
+    z-index: 99;
+    max-height: calc(100vh - 61px);
+    overflow-y: auto;
+    padding: 8px 12px 16px;
+  }
+  .mobile-nav.open { display: block; }
+
+  .mobile-nav-label {
+    padding: 12px 14px 4px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8892b8;
+    font-family: Arial, sans-serif;
+    font-weight: 600;
+  }
+
+  .mobile-nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    border-bottom: 1px solid rgba(91,124,255,0.10);
+    border-radius: 8px;
+    box-shadow: none;
+    padding: 11px 14px;
+    margin-top: 0;
+    margin-bottom: 2px;
+    cursor: pointer;
+    font-size: 15px;
+    font-family: Georgia, serif;
+    line-height: 1.4;
+    color: #3a4570;
+    transition: background 0.15s;
+  }
+  .mobile-nav button:hover { background: rgba(91,124,255,0.08); transform: none; box-shadow: none; }
+  .mobile-nav button.active {
+    background: linear-gradient(to right, rgba(91,124,255,0.14), rgba(91,124,255,0.05));
+    color: #2040cc;
+    font-weight: 600;
+    border-left: 3px solid #5b7cff;
+    padding-left: 11px;
+  }
+
+  .content { padding: 20px 14px 60px; }
+  .content-inner { padding: 28px 22px; border-radius: 12px; }
+  h1 { font-size: 1.55em; }
+  h2 { font-size: 1.3em; }
+
+  .reflection-box, .knowledge-box, .takeaways-box,
+  .upnext-box, .discussion-box, .quote-box { padding: 16px 18px; }
+
+  button { width: 100%; justify-content: center; font-size: 15px; padding: 13px 20px; }
+}
+
+/* ===================== ASK THE TEACHER ===================== */
+.ask-teacher-btn {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 22px;
+  background: #3a5ee8;
+  color: white;
+  border: 1.5px solid #1a3ab8;
+  border-radius: 50px;
+  font-size: 14.5px;
+  font-family: Georgia, serif;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(58,94,232,0.38), 0 1px 0 rgba(255,255,255,0.15) inset;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+  margin-top: 0;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.ask-teacher-btn:hover {
+  background: #2d4ed4;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(58,94,232,0.45);
+}
+.ask-teacher-btn svg { flex-shrink: 0; }
+
+.ask-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,15,40,0.52);
+  z-index: 300;
+  display: none;
+  backdrop-filter: blur(3px);
+}
+.ask-backdrop.open { display: block; }
+
+.ask-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%) scale(0.97);
+  z-index: 400;
+  width: 92%;
+  max-width: 520px;
+  background: rgba(255,255,255,0.99);
+  border-radius: 16px;
+  padding: 40px 44px 36px;
+  box-shadow: 0 8px 48px rgba(30,34,64,0.20), 0 2px 8px rgba(30,34,64,0.10);
+  display: none;
+  opacity: 0;
+  transition: opacity 0.17s, transform 0.17s;
+}
+.ask-modal.open {
+  display: block;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.ask-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: #8892b8;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin: 0;
+  transition: background 0.15s, color 0.15s;
+}
+.ask-modal-close:hover {
+  background: rgba(91,124,255,0.10);
+  color: #3a4570;
+  transform: none;
+  box-shadow: none;
+}
+
+.ask-modal h3 {
+  margin: 0 0 6px;
+  font-size: 1.28em;
+  color: #1a2060;
+  font-family: Georgia, serif;
+  font-weight: bold;
+}
+.ask-modal .ask-subtitle {
+  margin: 0 0 26px;
+  color: #5b6490;
+  font-size: 15px;
+  line-height: 1.6;
+  font-family: Georgia, serif;
+}
+
+.ask-field { margin-bottom: 18px; }
+.ask-field label {
+  display: block;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+  color: #5b6490;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+.ask-field input,
+.ask-field textarea {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 16px;
+  font-family: Georgia, serif;
+  color: #2c3256;
+  background: #f4f6ff;
+  border: 1.5px solid rgba(91,124,255,0.22);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.ask-field input:focus,
+.ask-field textarea:focus {
+  border-color: #5b7cff;
+  background: #fff;
+}
+.ask-field-error {
+  color: #b03030;
+  font-size: 13px;
+  font-family: Arial, sans-serif;
+  margin-top: 5px;
+  display: none;
+}
+
+.ask-success-wrap { text-align: center; padding: 16px 0 4px; }
+.ask-success-circle {
+  width: 58px;
+  height: 58px;
+  background: #edfaf3;
+  border: 2px solid #2eb870;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #1a7a40;
+  margin: 0 auto 18px;
+}
+.ask-success-wrap h4 {
+  margin: 0 0 8px;
+  font-size: 1.15em;
+  color: #1a2060;
+  font-family: Georgia, serif;
+}
+.ask-success-wrap p {
+  color: #5b6490;
+  font-size: 15px;
+  margin: 0 0 26px;
+  font-family: Georgia, serif;
+}
+
+@media (max-width: 600px) {
+  .ask-teacher-btn {
+    bottom: 20px;
+    right: 16px;
+    padding: 11px 18px;
+    font-size: 14px;
+  }
+  .ask-modal { padding: 32px 24px 28px; width: 95%; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOPO BACKGROUND -->
+<div id="topo-bg"></div>
+
+<!-- MOBILE HEADER (phone only) -->
+<div class="mobile-header">
+  <img src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/logo.png" alt="Living Yoga Wisdom School">
+  <button class="mobile-menu-btn" onclick="toggleNav()" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
+<!-- MOBILE DROPDOWN NAV (phone only) -->
+<nav class="mobile-nav" id="mobile-nav" aria-label="Course modules" aria-hidden="true">
+  <div class="mobile-nav-label">Course Modules</div>
+  <a class="lms-btn" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/courses.html" target="_blank" style="margin: 6px 0 10px;">← Back to Courses</a>
+  <button class="active" onclick="show(0)" aria-current="page">Welcome</button>
+  <button onclick="show(1)">Module 1 &#8212; Why This Person Matters</button>
+  <button onclick="show(2)">Module 2 &#8212; A Lifetime of Preparation</button>
+  <button onclick="show(3)">Module 3 &#8212; Renunciation and Focused Work</button>
+  <button onclick="show(4)">Module 4 &#8212; Voyage to America</button>
+  <button onclick="show(5)">Module 5 &#8212; A Global Movement</button>
+  <button onclick="show(6)">Module 6 &#8212; His Writings</button>
+  <button onclick="show(7)">Module 7 &#8212; Prabhupada&#8217;s Personable Mood</button>
+  <button onclick="show(8)">Module 8 &#8212; The Message in a Nutshell</button>
+  <button onclick="show(9)">Module 9 &#8212; Legacy and Relevance Today</button>
+  <button onclick="show(10)">Module 10 &#8212; Summary and Next Step</button>
+  <button onclick="show(11)">Discussion</button>
+  <button onclick="show(12)">Up Next</button>
+</nav>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo">
+    <img src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/logo.png" alt="Living Yoga Wisdom School">
+  </div>
+  <a class="lms-btn" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/courses.html" target="_blank" aria-label="Back to Courses">← Back to Courses</a>
+  <div class="nav-label" id="sidebar-nav-label">Course Modules</div>
+  <nav class="module-list" aria-labelledby="sidebar-nav-label">
+    <button class="active" onclick="show(0)" aria-current="page">Welcome</button>
+    <button onclick="show(1)">Module 1 &#8212; Why This Person Matters</button>
+    <button onclick="show(2)">Module 2 &#8212; A Lifetime of Preparation</button>
+    <button onclick="show(3)">Module 3 &#8212; Renunciation and Focused Work</button>
+    <button onclick="show(4)">Module 4 &#8212; Voyage to America</button>
+    <button onclick="show(5)">Module 5 &#8212; A Global Movement</button>
+    <button onclick="show(6)">Module 6 &#8212; His Writings</button>
+    <button onclick="show(7)">Module 7 &#8212; Prabhupada&#8217;s Personable Mood</button>
+    <button onclick="show(8)">Module 8 &#8212; The Message in a Nutshell</button>
+    <button onclick="show(9)">Module 9 &#8212; Legacy and Relevance Today</button>
+    <button onclick="show(10)">Module 10 &#8212; Summary and Next Step</button>
+    <button onclick="show(11)">Discussion</button>
+    <button onclick="show(12)">Up Next</button>
+  </nav>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="content" id="main-content">
+<div class="content-inner" aria-live="polite" aria-atomic="false">
+
+<!-- ============================================================
+     WELCOME
+     ============================================================ -->
+
+<div class="section active">
+<h1>Who Is A.C. Bhaktivedanta Prabhupada?</h1>
+<p><em>An introduction to the teacher behind the modern Hare Krishna movement</em></p>
+<div class="module-divider"></div>
+<h3>Essential Questions</h3>
+<ul>
+<li>What role does lineage play in preserving spiritual teachings?</li>
+<li>What is the purpose of human life according to the bhakti tradition and its teachers?</li>
+<li>What criteria might we use to assess a spiritual teacher&#8217;s credibility?</li>
+<li>What is the difference between teaching a philosophy and embodying it?</li>
+<li>In what ways did A.C. Bhaktivedanta Prabhupada transmit bhakti to a global audience?</li>
+</ul>
+<img class="hero"
+     src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/Moscow.jpg"
+     alt="Srila Prabhupada in Moscow, 1971"
+     fetchpriority="high"
+     decoding="async">
+<p style="font-size:14px;color:#8892b8;margin-top:-14px;">Photo: Samuel Speerstra (Syamasundara Das), <em>Prabhupada in Moscow 1971</em>, licensed under Creative Commons Attribution-ShareAlike 3.0 (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" style="color:#8892b8;">CC BY-SA 3.0</a>).</p>
+<button onclick="show(1)">Begin Course</button>
+</div>
+
+<!-- ============================================================
+     MODULE 1 &#8212; WHY THIS PERSON MATTERS
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 1 &#8212; Why This Person Matters</h2>
+
+<p>A.C. Bhaktivedanta Swami Prabhupada (1896&#8211;1977) was a teacher, writer, and spiritual leader who carried the bhakti tradition across cultural and linguistic boundaries at a time when it was largely unknown outside India. Beginning in 1965, at the age of 69, he traveled to the United States and, over the next twelve years, translated and published major sacred texts with extensive commentary, trained students in a disciplined devotional life, and founded the International Society for Krishna Consciousness (ISKCON), which became the organizational framework for a rapidly expanding global movement.</p>
+
+<p>Prabhupada did more than introduce Vedic spiritual teachings to a new audience. He presented <em>bhakti yoga</em> philosophy, practices, texts, and devotional culture as an integrated way of life that could be practiced in any social or cultural setting. In a remarkably short period of time, he inspired people around the world to take up practices of devotion, and the scale and speed of what he accomplished were extraordinary.</p>
+
+<p>Prabhupada articulated a comprehensive theological vision and personally guided thousands of practitioners while traveling constantly and writing extensively. This course examines his life and work in order to understand what he transmitted, how he understood his role within a lineage, and why his influence remains significant today.</p>
+
+<button onclick="show(2)">Continue &#8594; Module 2</button>
+</div>
+
+<!-- ============================================================
+     MODULE 2 &#8212; A LIFETIME OF PREPARATION
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 2 &#8212; A Lifetime of Preparation</h2>
+
+<p>Prabhupada was born in 1896 in Kolkata and grew up in a family deeply rooted in bhakti practice. Accounts from his childhood describe him, while still a small boy, organizing his own Hare Krishna festivals for neighborhood children, an early indication of the seriousness and enthusiasm he brought to spiritual practice.</p>
+
+<p>In 1922, as a young man, he met his spiritual teacher, Bhaktisiddhanta Sarasvati Thakura. During their first meeting, Bhaktisiddhanta Sarasvati urged him to present the teachings of bhakti in the English language so they could reach an international audience rather than remain confined to one region.</p>
+
+<p>After receiving his teacher&#8217;s directive, Prabhupada did not immediately step onto a public stage or leave home to carry it out. He married, worked professionally as a pharmacist, raised a family, and continued his study and practice. He took the instruction seriously from the beginning, and throughout the decades that followed he understood himself to be preparing to fulfill it. During these years he wrote extensively, translated texts, and deepened his understanding of the philosophy he had been asked to share, even while externally engaged in ordinary responsibilities.</p>
+
+<p>In later years, Prabhupada consistently attributed his success in spreading bhakti not to his own abilities, but to the empowerment he had received from his spiritual teacher. He saw himself as an instrument carrying out an instruction he had received decades earlier. This understanding situates him within what the tradition calls a <em>parampara</em>&#8212;a disciplic succession&#8212;or <em>sampradaya</em>, an established theological lineage. Spiritual knowledge in this framework is passed down unchanged within an unbroken chain of teachers and students. The tradition calls this the descending process of knowledge: truths that lie beyond the reach of the senses and the mind have to be received from a source that already knows them. Much of what anyone knows about history, or about places they have never visited, comes the same way, through accounts they have good reason to trust.</p>
+
+<p>At the same time, the teachings are not meant to be accepted blindly or dogmatically. The claims are presented as experiential and testable through disciplined practice. Lineage safeguards the integrity of the teachings, while practice allows the individual to verify them personally.</p>
+
+<button onclick="show(3)">Continue &#8594; Module 3</button>
+</div>
+
+<!-- ============================================================
+     MODULE 3 &#8212; RENUNCIATION AND FOCUSED WORK
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 3 &#8212; Renunciation and Focused Work</h2>
+
+<p>By the early 1950s, Prabhupada began stepping away from household responsibilities to give himself fully to the instruction he had received in 1922. His first attempt to build something came in Jhansi, a town in north India, where in 1953 he founded the League of Devotees. A local supporter offered a group of buildings for its use, and Prabhupada organized it as a small spiritual community. He held regular kirtan and lectures, led groups of chanters through the streets, and traveled to nearby villages to speak. He initiated his first disciple there.</p>
+
+<p>The League never gathered any full-time members, and its home did not last. The owner began asking for payments Prabhupada could not raise, and when the wife of the state's governor wanted the buildings for a women's center, the owner gave way. Prabhupada chose not to fight it in court. He later said of it, laughing, "That League of Devotees, I was alone doing."</p>
+
+<p>In spite of these difficulties, Prabhupada moved on, first to Mathura and then to Delhi, where he lived mostly alone for the next several years. He kept publishing <em>Back to Godhead</em>, the English language magazine he had started in 1944, and did nearly all of the work himself.</p>
+
+<p>In 1959 he formally accepted <em>sannyasa</em>, the renounced order within the bhakti tradition, making a public commitment to a life of teaching, writing, and spiritual practice. Soon after, he settled in small rooms at the Radha-Damodara temple in Vrindavan and began his English translation of the <em>Srimad-Bhagavatam</em>, with commentary. He wrote and edited by hand, then carried the manuscripts to a press in Old Delhi and oversaw the printing himself. To pay for it, he went door to door asking for donations, and he sold the finished copies wherever he could.</p>
+
+<p>These fifteen years were austere: Prabhupada had no institutional backing, no large audience, and very little money. By 1965 he had completed the first three volumes of the <em>Bhagavatam</em>, and he carried copies of them with him when he left for the United States that year. The movement that followed was built on this work.</p>
+
+<div class="reflection-box">
+<strong>Reflection</strong>
+<p>What qualities would I expect to find in a bonafide spiritual master: someone that has intimate knowledge of the science of God?</p>
+</div>
+
+<button onclick="show(4)">Continue &#8594; Module 4</button>
+</div>
+
+<!-- ============================================================
+     MODULE 4 &#8212; VOYAGE TO AMERICA
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 4 &#8212; Voyage to America</h2>
+
+<p>In 1965, at the age of 69, Prabhupada traveled to America on a cargo ship, arriving in the Boston area in September of that year. During the voyage he suffered multiple heart attacks. He was elderly, in uncertain health, and traveling to a foreign land with hardly any contacts. He carried a small amount of money and a few trunks of books. There was no established community waiting for him and no guarantee that his efforts would gain traction in an unfamiliar cultural environment.</p>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>Upon arriving at Boston Harbor in September 1965, he wrote a prayer that reveals how he understood the moment:</p>
+
+<p>&#8220;Somehow or other, O Lord, You have brought me here to speak about You. Now, my Lord, it is up to You to make me a success or failure, as You like.&#8221;</p>
+
+<p>He continued:</p>
+
+<p>&#8220;O Lord, I am just like a puppet in Your hands. So if You have brought me here to dance, then make me dance, make me dance, O Lord, make me dance as You like.&#8221;</p>
+</div>
+
+<p>Prabhupada could have remained in Vrindavan, absorbed in study, writing, and practice. By that point he had already translated sacred texts into English and could reasonably have considered his teacher&#8217;s instruction fulfilled. No one would have blamed him for staying.</p>
+
+<p>Instead, he undertook a demanding and uncertain journey at an age when most people seek stability. He left familiar surroundings, crossed an ocean with little financial security, and attempted to introduce a complex theological tradition to a culture that had little context for it. The prayer he wrote upon arriving in Boston was composed in the midst of genuine uncertainty. Nothing had yet been established. The voyage represents the decisive turning point&#8212;when decades of preparation culminated in a demonstration of wholehearted surrender.</p>
+
+<button onclick="show(5)">Continue &#8594; Module 5</button>
+</div>
+
+<!-- ============================================================
+     MODULE 5 &#8212; FROM SMALL GATHERINGS TO A GLOBAL MOVEMENT
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 5 &#8212; From Small Gatherings to a Global Movement</h2>
+
+<p>Prabhupada arrived in New York knowing almost no one. For several months he stayed with Dr. Ramamurti Mishra, an Indian yoga teacher, in rooms above Mishra's studio near Central Park, and later rented a small room of his own nearby. In the spring of 1966, someone broke in and stole his typewriter and tape recorder.</p>
+
+<p>Soon after, he moved into a large loft on the Bowery, then one of the roughest streets in Manhattan, which he shared with a young American he had befriended. Young people from the neighborhood began coming to the loft for kirtan and talks on the <em>Bhagavad Gita</em>, and a small circle of regulars formed. The arrangement ended that summer, when his roommate had a drug-induced breakdown and Prabhupada had to leave.</p>
+
+<p>His followers then found him a storefront and small apartment at 26 Second Avenue, on the Lower East Side. The shop had once sold novelty gifts, and its old sign, Matchless Gifts, stayed above the window. Several evenings a week he led kirtan and gave classes there, and a small group of young people began coming every day to chant, study, and eat the meals he cooked for them. On July 13, 1966, a few weeks after moving in, he incorporated the International Society for Krishna Consciousness (ISKCON). At that point, the name reflected a scope far larger than the visible reality: he had only a small circle of students and no established network beyond the Lower East Side. That September he initiated his first American disciples.</p>
+
+<p>In October he took the chanting outdoors to Tompkins Square Park, a few blocks away. He sat beneath a tree with his students, played small hand cymbals (<em>kartals</em>), spoke briefly on bhakti philosophy, and invited questions. The next day, <em>The New York Times</em> ran a story about it.</p>
+
+<p>Between 1966 and his death in 1977, he trained thousands of practitioners, established more than one hundred centers worldwide, and published over eighty volumes of translation and commentary. He oversaw this growing network mostly through letters and occasional telegrams, while continuing to travel and write. The name he had registered for one storefront on the Lower East Side turned out to be prophetic: within a decade, the society was international in every sense.</p>
+
+<img class="hero"
+     src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/MantraRockDance.jpg"
+     alt="1967 Mantra-Rock Dance poster from the Avalon Ballroom"
+     loading="lazy"
+     decoding="async">
+
+<p style="font-size:14px;color:#8892b8;margin-top:-14px;">Photo: Harvey W. Cohen (Harid&#257;sa Brahmac&#257;r&#299;), <em>1967 Mantra-Rock Dance Avalon Poster</em>, licensed under Creative Commons Attribution-ShareAlike 3.0 (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" style="color:#8892b8;">CC BY-SA 3.0</a>).</p>
+
+<button onclick="show(6)">Continue &#8594; Module 6</button>
+</div>
+
+<!-- ============================================================
+     MODULE 6 &#8212; HIS WRITINGS: WHY BOOKS BECAME THE BACKBONE
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 6 &#8212; His Writings: Why Books Became the Backbone</h2>
+
+<p>Prabhupada translated and wrote commentaries on major bhakti texts, including <em>Bhagavad Gita As It Is</em> and the <em>Srimad-Bhagavatam</em>.</p>
+
+<p>The significance of these books lies not only in their scope (roughly 22,000 pages total) but in the role they play within spiritual life. They are designed to guide gradual transformation through sustained reading, reflection, and application. For many practitioners, engaging with these texts becomes an ongoing practice through which spiritual understanding deepens over time.</p>
+
+<p>At this juncture we could present a number of quotes from the yoga wisdom literatures that stress the importance of hearing scripture. Or we could make claims about why Prabhupada&#8217;s translations and commentaries stand out amongst the many volumes of spiritual literature available to us in the modern world. Better than these approaches though is to just let you do a little exploring on your own and let the work speak for itself.</p>
+
+<p>A grounded approach for those willing to experiment:</p>
+
+<ul>
+<li>Read small, consistently (even 5&#8211;10 minutes/day).</li>
+<li>Try to treat the reading as <em>hearing</em> directly from Prabhupada as opposed to reading to gather information.</li>
+<li>Let practice and understanding grow together; don&#8217;t expect instant mastery. Prabhupada&#8217;s books attempt something comprehensive&#8212;they address the nature of the self, God, consciousness, suffering, time, action, and ultimate purpose. It is a sweeping philosophical vision, and it unfolds gradually through steady reading and repeated contact.</li>
+<li>It&#8217;s said that a good hearing session leaves you with more questions than you started with. If you stick with this curriculum, you&#8217;ll see how all the pieces of the philosophy fit together, and when you have questions along the way, please reach out!</li>
+</ul>
+
+<p>Here are some passages you could start with to get a little taste of Prabhupada&#8217;s writing:</p>
+
+<ul>
+<li><a href="https://vedabase.io/en/library/bg/6/24/" target="_blank">BG 6.24</a></li>
+<li><a href="https://vedabase.io/en/library/bg/6/32/" target="_blank">BG 6.32</a></li>
+<li><a href="https://vedabase.io/en/library/bg/5/12/" target="_blank">BG 5.12</a></li>
+<li><a href="https://vedabase.io/en/library/bg/13/22/" target="_blank">BG 13.22</a></li>
+<li><a href="https://vedabase.io/en/library/bg/4/10/" target="_blank">BG 4.10</a></li>
+<li><a href="https://vedabase.io/en/library/bg/2/56/" target="_blank">BG 2.56</a></li>
+<li><a href="https://vedabase.io/en/library/bg/2/71/" target="_blank">BG 2.71</a></li>
+<li><a href="https://vedabase.io/en/library/bg/5/25/" target="_blank">BG 5.25</a></li>
+<li><a href="https://vedabase.io/en/library/sb/1/2/5/" target="_blank">SB 1.2.5</a></li>
+<li><a href="https://vedabase.io/en/library/cc/madhya/19/151/" target="_blank">CC 2.19.151</a></li>
+</ul>
+
+<div class="reflection-box">
+<strong>Application</strong>
+<p>This week, read one short passage (even one page). Then ask:</p>
+<ul>
+<li>What is the main point here?</li>
+<li>What would it look like to try this for 7 days?</li>
+<li>What part of me resists&#8212;and why?</li>
+</ul>
+</div>
+
+<button onclick="show(7)">Continue &#8594; Module 7</button>
+</div>
+
+<!-- ============================================================
+     MODULE 7 &#8212; PRABHUPADA&#8217;S PERSONABLE MOOD
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 7 &#8212; Prabhupada&#8217;s Personable Mood</h2>
+
+<p>Prabhupada's students revere him deeply. He had a remarkable ability to leave a lasting impression on people, even in a short amount of time. Those who knew him often described a rare balance in his character: he was humble without being weak, disciplined without being harsh, and compassionate without becoming sentimental.</p>
+
+<p>Here are a few excerpts from one of his thousands of letters to his students. They give some insight into his warmth and personal concern, along with the seriousness with which he guided them:</p>
+
+<div class="quote-box">
+<strong>Letter to Hamsaduta</strong>
+<p>February 09, 1969</p>
+<p>My Dear Hamsaduta,</p>
+<p>Please accept my blessings. I am in due receipt of your letter of January 30, 1969, and I have noted the contents carefully. I am pleased to note that you are seeing into obtaining a dictaphone for helping me in preparing so many Krishna Consciousness literatures...</p>
+<p><em>[The letter continues with detailed discussion about the dictaphone and responses to specific philosophical questions, which are omitted here for brevity.]</em></p>
+<p>So far as Acyutananda and Jaya Govinda are concerned, I am not displeased with any of my disciples. A father can not be displeased with his sons, but sometimes the sons create disturbances, and the father has to tolerate. Constitutionally, the father is always affectionate and pleased with the sons. But it is up to the sons to obey the father and keep the relationship natural. The little disturbances created by Acyutananda and Jaya Govinda were temporary. Now again they have come to their real consciousness.</p>
+<p>I have received one nice letter from Ivan Levine, and I would like to know your opinion whether or not he should take initiation without his wife doing the same. I have no objection to initiate him alone, but will he be able to thereby follow the rules and regulations? If you recommend it, I shall initiate him. Of course, the best thing will be to initiate husband and wife together. If the wife is interested, why does she not agree to be initiated with her husband? What is the difficulty. On hearing from you in this matter, I will do the needful. Also, I understand that Mrs. Levine has not been feeling well due to her pregnancy. Please convey my request to her that she rest as much as possible and not too much exert her energies in any way. Upon hearing from you, I will inform Mr. Levine as to what is to be done.</p>
+<p>I shall be very happy to know what is happening to the second issue of our French edition of Back To Godhead. I was very pleased with the first issue, and I hope the new issue will be ready very soon. Please inform me what is the problem in this important matter.</p>
+<p>Kindly convey my blessings to the other devotees in your temple. I am awaiting your replies to the above questions. I hope this will meet you in very good health.</p>
+<p>Your ever well-wisher,</p>
+<p>A.C. Bhaktivedanta Swami</p>
+</div>
+
+<p>Even within a brief excerpt, several traits become visible: attention to practical detail, engagement with philosophical questions, personal concern for health and circumstance, and clear spiritual expectations. He comes across as closely involved in his students' lives and steady in his guidance.</p>
+
+<button onclick="show(8)">Continue &#8594; Module 8</button>
+</div>
+
+<!-- ============================================================
+     MODULE 8 &#8212; THE MESSAGE IN A NUTSHELL
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 8 &#8212; The Message in a Nutshell</h2>
+
+<p>Prabhupada&#8217;s writing repeatedly emphasizes these points:</p>
+
+<ul>
+<li>every living being is an eternal soul,</li>
+<li>real happiness comes from loving service to God,</li>
+<li>and this path can be practiced by anyone, regardless of background.</li>
+</ul>
+
+<p>The bhakti tradition is practical in the deepest sense. It was never meant to be armchair philosophy; it is a life of active engagement that brings about profound inner change.</p>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>The following passage gives a fuller expression of the heart of his message. It is dense, but it captures the urgency and clarity with which he viewed human life and its purpose. In his commentary on <em>Srimad Bhagavatam</em> 4.7.44, Prabhupada writes:</p>
+
+<p>The human form of life is called <em>arthada</em> because the body can very nicely help the embodied soul to achieve the highest perfection. Prahl&#257;da Mah&#257;r&#257;ja said that even though temporary, the body can give us the highest perfectional achievement. In the process of evolution from the lower to the higher grade of living, the human form of life is a great boon. But <em>m&#257;y&#257;</em> is so strong that in spite of achieving this great boon of the human form of life, we are influenced by temporary material happiness, and we forget our goal of life. We are attracted by things which will cease to exist. The beginning of such attraction is the temporary body. In this horrible condition of life there is only one way of liberation &#8212; to engage in the activities of transcendental chanting and hearing of the holy name of the Supreme Lord: Hare K&#7771;&#7779;&#7751;a, Hare K&#7771;&#7779;&#7751;a, K&#7771;&#7779;&#7751;a K&#7771;&#7779;&#7751;a, Hare Hare/ Hare R&#257;ma, Hare R&#257;ma, R&#257;ma R&#257;ma, Hare Hare. The words <em>yu&#7779;mat-kath&#257;m&#7771;ta-ni&#7779;evaka&#7717;</em> mean &#8220;those who engage in relishing the nectar of the topics of Your Lordship.&#8221; There are two narrative books which especially concern the words and activities of K&#7771;&#7779;&#7751;a: <em>Bhagavad-g&#299;t&#257;</em> is the instruction given by K&#7771;&#7779;&#7751;a, and <em>&#346;r&#299;mad-Bh&#257;gavatam</em> is the book containing topics exclusively about K&#7771;&#7779;&#7751;a and His devotees. These two books are the special nectar of the words of K&#7771;&#7779;&#7751;a. For those who engage in the preaching of these two Vedic literatures it is very easy to get out of the illusory conditional life imposed upon us by <em>m&#257;y&#257;.</em> The illusion is that the conditioned soul does not try to understand his spiritual identity. He is more interested in his external body, which is only a flash and which will be finished as soon as the time is designated. The whole atmosphere will change when the living entity has to transmigrate from one body to another. Under the spell of <em>m&#257;y&#257;,</em> he will again be satisfied in a different atmosphere. This spell of <em>m&#257;y&#257;</em> is called <em>&#257;vara&#7751;&#257;tmik&#257; &#347;akti</em> because it is so strong that the living entity is satisfied in any abominable condition. Even if he is born as a worm living within the intestine or abdomen in the midst of urine and stool, still he is satisfied. This is the covering influence of <em>m&#257;y&#257;.</em> But the human form of life is a chance to understand, and if one misses this opportunity, he is most unfortunate. The way to get out of illusory <em>m&#257;y&#257;</em> is to engage in the topics of K&#7771;&#7779;&#7751;a. Lord Caitanya advocated a process whereby everyone may remain in his present position without change but simply hear from the proper authoritative sources about K&#7771;&#7779;&#7751;a. Lord Caitanya advised everyone to spread the word of K&#7771;&#7779;&#7751;a. He advised, &#8220;All of you become spiritual masters. Your duty is simply to talk to whomever you meet of K&#7771;&#7779;&#7751;a or of the instructions given by K&#7771;&#7779;&#7751;a.&#8221; The International Society for Krishna Consciousness is operating for this purpose. We do not ask anyone to first change his position and then come to us. Instead, we invite everyone to come with us and simply chant Hare K&#7771;&#7779;&#7751;a, Hare K&#7771;&#7779;&#7751;a, K&#7771;&#7779;&#7751;a K&#7771;&#7779;&#7751;a, Hare Hare/ Hare R&#257;ma, Hare R&#257;ma, R&#257;ma R&#257;ma, Hare Hare, because we know that if one simply chants and hears the topics of K&#7771;&#7779;&#7751;a, one&#8217;s life will change; he will see a new light, and his life will be successful.</p>
+</div>
+
+<p>A reader may not accept every claim in this passage, but the main point is easy to follow. Human life is precious and short, and it is meant for spiritual awakening. Prabhupada saw chanting and hearing about Krishna as essential, because they are the practical means of turning consciousness back toward its source.</p>
+
+<button onclick="show(9)">Continue &#8594; Module 9</button>
+</div>
+
+<!-- ============================================================
+     MODULE 9 &#8212; LEGACY AND RELEVANCE TODAY
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 9 &#8212; Legacy and Relevance Today</h2>
+
+<p>Prabhupada&#8217;s impact is still present today; millions have encountered bhakti through his books and the outreach efforts of his students. The Bhaktivedanta Book Trust (BBT), the primary publisher of his works, now distributes his books in 87 languages, and the movement he began continues to emphasize spiritual unity through devotion and loving service to God.</p>
+
+<p>The term <em>bhagavata</em> refers to that which is centered on <em>bhagavan</em>, the Supreme Person. It can describe both sacred literature and a person whose life is shaped by devotion to God. The book <em>bhagavata</em> presents the theological vision; the person <em>bhagavata</em> demonstrates its lived expression. For many who encountered Prabhupada, the consistency between his teaching and his daily discipline made the philosophy difficult to dismiss as merely theoretical.</p>
+
+<p>Prabhupada&#8217;s legacy is not abstract. Communities inspired by his teachings continue to develop around the world. In India, Govardhan Ecovillage integrates sustainable living with devotional practice. In the United States, New Vrindaban in West Virginia and Gita Nagari in Pennsylvania embody rural devotional life, while Alachua, Florida supports thriving devotional schools and families. The University of Florida&#8217;s Krishna House program offers campus outreach, kirtan, and daily prasadam to students exploring bhakti within an academic setting. These communities&#8212;along with hundreds more worldwide&#8212;reflect different expressions of the same foundational aim: spiritualizing our day to day lives.</p>
+
+<p>Modern life tends to produce anxiety, distraction, and a sense of disconnection. Bhakti addresses these directly: it gives practitioners a sense of purpose, trains attention, provides a community of like-minded individuals, and allows us to experience a deep sense of spiritual connection to the Divine.</p>
+
+<p>All of this traces back to one sixty-nine-year-old monk who arrived in New York in 1965 with a few trunks of books. Prabhupada was not a charismatic upstart who invented a new religion. He carried forward a timeless path, and his contribution to it is monumental. As George Harrison once remarked, &#8220;There's no way of measuring it&#8230; this man is amazing!&#8221;</p>
+
+<div style="position:relative;padding-bottom:56.25%;height:0;margin:32px 0 24px;border-radius:10px;overflow:hidden;">
+<iframe src="https://www.youtube-nocookie.com/embed/eIA4kfCWA1I" title="Video: Srila Prabhupada" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+<button onclick="show(10)">Continue &#8594; Module 10</button>
+</div>
+
+<!-- ============================================================
+     MODULE 10 &#8212; SUMMARY, PRACTICE, AND NEXT STEP
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 10 &#8212; Summary, Practice, and Next Step</h2>
+
+<p>In this course, we have followed the life of A.C. Bhaktivedanta Prabhupada. He grew up in a devotional home in Calcutta, and as a young man he met the spiritual teacher whose instruction would shape the rest of his life. That instruction carried him through decades of preparation, renunciation, a journey across the ocean, and finally the founding of a global movement built on both spiritual practice and philosophical study. The movement took root and spread because of his disciplined commitment, years of steady writing, and the personal attention he gave to each of his students. Taken as a whole, his life offers a concrete case study of how bhakti is practiced, embodied, and shared with others.</p>
+
+<div class="takeaways-box">
+<strong>Key Takeaways</strong>
+<ul>
+<li>A.C. Bhaktivedanta Swami Prabhupada spent decades preparing before undertaking a late-life mission that grew from small gatherings into a global movement.</li>
+<li>Within bhakti, teachings are transmitted through disciplic succession (<em>parampara</em>), preserving continuity while inviting each generation to verify them through lived practice.</li>
+<li>Prabhupada consistently presented himself not as the originator of a message, but as a transmitter dependent on a higher source.</li>
+<li>Prabhupada&#8217;s life exemplified dependence on God and the power of surrender.</li>
+<li>The tradition he carried forward pairs sacred text with living example, showing that philosophical teachings become convincing when someone embodies them.</li>
+<li>His translations and commentaries have become one of the most widely circulated presentations of yoga philosophy in the modern era, studied by both scholars and practitioners.</li>
+</ul>
+</div>
+
+<p>Prabhupada dedicated his life to living and transmitting what he received from his guru. Whether one accepts every theological claim or not, the coherence between his message, his sacrifices, and his daily discipline is difficult to dismiss.</p>
+
+<div class="reflection-box">
+<strong>Application</strong>
+<p>If you like, choose one of the following options and stay steady with it for one week.</p>
+<strong>Option A: One &#8220;living instruction&#8221; a day</strong>
+<p>Each day, read a short passage from his books (even one paragraph is enough) and extract one living instruction:</p>
+<ul>
+<li>What is he asking a person to <em>do</em> or <em>become</em>? Then apply it that day in one small way. End with one sentence: &#8220;What happened when I tried?&#8221;</li>
+</ul>
+<strong>Option B: Mission as service</strong>
+<p>Once this week, do one small act of service (practical kindness, helping someone, offering something) and consciously offer the results to God.</p>
+</div>
+
+<h3>Optional Extension</h3>
+
+<ul>
+<li>Watch <em>Hare Krishna! The Mantra, the Movement and the Swami Who Started It All</em></li>
+<li>Read <em>Chasing Rhinos with the Swami</em> by Shyamsundara dasa</li>
+</ul>
+
+<button onclick="show(11)">Continue &#8594;</button>
+</div>
+
+<!-- ============================================================
+     DISCUSSION
+     ============================================================ -->
+
+<div class="section">
+<h2>Discussion</h2>
+
+<div class="discussion-box">
+<strong>Discussion</strong>
+<p>Please reflect on one or two key insights from the course&#8212;something that challenged or clarified your understanding&#8212;and briefly explain why it stood out. Post your response in the discussion box below, then read a few peers&#8217; reflections and respond thoughtfully to at least one.</p>
+</div>
+
+<script src="https://giscus.app/client.js"
+        data-repo="Nimai-Delaware/Living-Yoga-Wisdom-School"
+        data-repo-id="R_kgDOSJ4pig"
+        data-category="General"
+        data-category-id="DIC_kwDOSJ4pis4C99qn"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        crossorigin="anonymous"
+        async>
+</script>
+
+<button onclick="show(12)">Continue &#8594;</button>
+</div>
+
+<!-- ============================================================
+     UP NEXT
+     ============================================================ -->
+
+<div class="section">
+<h2>Up Next</h2>
+
+<div class="upnext-box">
+<strong>In <em>Sacred Sound</em></strong>
+<p>Having seen the life and mission of Srila Prabhupada, we now turn to the central practice he tirelessly shared with the world: chanting the holy names.</p>
+</div>
+
+<div style="background:#f4f4f6;border-left:4px solid #aaaabb;padding:20px 24px;margin:24px 0;border-radius:10px;font-size:19px;">
+<strong style="display:block;margin-bottom:8px;font-size:12.5px;letter-spacing:0.1em;text-transform:uppercase;font-family:Arial,sans-serif;color:#666680;">Works Cited</strong>
+<p>Bhaktivedanta Swami Prabhup&#257;da, A.C. <em>&#346;r&#299;mad-Bh&#257;gavatam</em>. Los Angeles: Bhaktivedanta Book Trust, 1987.</p>
+<p>&#8220;The Hare K&#7771;&#7779;&#7751;a Mantra: &#8216;There Is Nothing Higher . . .&#8217; A 1982 Interview with George Harrison.&#8221; <em>Chant and Be Happy</em>, Vedabase, https://vedabase.io/en/library/cabh/1/</p>
+<p>&#8220;Letter to Hamsaduta.&#8221; PrabhupadaBooks.com, 9 Feb. 1969, Los Angeles, https://prabhupadabooks.com/letters/los_angeles/february/09/1969/hamsaduta</p>
+<p>Satsvar&#363;pa D&#257;sa Goswami. <em>&#346;r&#299;la Prabhup&#257;da-l&#299;l&#257;m&#7771;ta</em>. Los Angeles: Bhaktivedanta Book Trust, 1983.</p>
+</div>
+
+<a class="lms-btn-large" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/courses.html" target="_blank">&#8592; Back to Courses</a>
+</div>
+
+
+</div>
+</main>
+</div>
+
+<script>
+
+/* ============================================================
+   MATCHING ACTIVITY DATA
+   To populate a matching activity, edit the object below.
+   - descriptions: array of description strings (left column)
+   - options: array of answer strings shown in the bank (right column)
+   - correct: array of accepted answer strings for each description
+              (can be multiple per description)
+   - generalFeedback: shown after Check Answers
+   - detailedFeedback: array of {desc, accepted, explanation} for each row
+   ============================================================ */
+const MATCHING_DATA = {};
+
+/* ============================================================
+   MATCHING ENGINE — do not edit below this line
+   ============================================================ */
+const matchingState = {};
+
+function initMatching(id) {
+  const data = MATCHING_DATA[id];
+  if (!data) return;
+  matchingState[id] = { answers: new Array(data.descriptions.length).fill(null), dragValue: null, selectedRow: null };
+
+  const rowsEl = document.getElementById(id + '-rows');
+  if (!rowsEl) return;
+  const bankEl = rowsEl.closest('.matching-workspace').querySelector('.matching-bank');
+
+  // Clear any previously injected content (for reset)
+  rowsEl.innerHTML = '';
+  // Remove chips but keep label
+  Array.from(bankEl.children).forEach(c => { if (!c.classList.contains('matching-bank-label')) c.remove(); });
+
+  // Build description rows
+  data.descriptions.forEach((desc, i) => {
+    const row = document.createElement('div');
+    row.className = 'matching-row';
+
+    const descEl = document.createElement('div');
+    descEl.className = 'matching-description';
+    descEl.textContent = desc;
+
+    const drop = document.createElement('div');
+    drop.className = 'matching-drop-zone';
+    drop.dataset.index = i;
+    drop.textContent = 'Drop here';
+    drop.setAttribute('aria-label', 'Drop zone for: ' + desc);
+
+    // Drag-and-drop events
+    drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('drag-over'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('drag-over'));
+    drop.addEventListener('drop', e => {
+      e.preventDefault();
+      drop.classList.remove('drag-over');
+      const val = matchingState[id].dragValue;
+      if (val) setAnswer(id, i, val);
+    });
+
+    // Click-to-select flow
+    drop.addEventListener('click', () => {
+      const sel = matchingState[id].selectedRow;
+      if (sel !== null && sel !== i) {
+        // clicking a different drop zone while one is selected: deselect
+        clearRowSelection(id);
+      } else if (matchingState[id].answers[i]) {
+        clearAnswer(id, i);
+      }
+    });
+
+    row.appendChild(descEl);
+    row.appendChild(drop);
+    rowsEl.appendChild(row);
+  });
+
+  // Build answer chips
+  data.options.forEach(opt => {
+    const chip = document.createElement('div');
+    chip.className = 'match-chip';
+    chip.textContent = opt;
+    chip.draggable = true;
+    chip.addEventListener('dragstart', () => { matchingState[id].dragValue = opt; });
+    chip.addEventListener('dragend', () => { matchingState[id].dragValue = null; });
+    chip.addEventListener('click', () => {
+      const sel = matchingState[id].selectedRow;
+      if (sel !== null) {
+        setAnswer(id, sel, opt);
+        clearRowSelection(id);
+      } else {
+        // Select this chip and highlight rows
+        clearChipSelection(id);
+        chip.style.outline = '2px solid #3a5ee8';
+        matchingState[id].selectedChip = opt;
+      }
+    });
+    bankEl.appendChild(chip);
+  });
+
+  // Click on description selects the row
+  rowsEl.querySelectorAll('.matching-description').forEach((el, i) => {
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', () => {
+      const chipSel = matchingState[id].selectedChip;
+      if (chipSel) {
+        setAnswer(id, i, chipSel);
+        clearChipSelection(id);
+      } else {
+        clearRowSelection(id);
+        matchingState[id].selectedRow = i;
+        el.style.outline = '2px solid #3a5ee8';
+      }
+    });
+  });
+}
+
+function clearRowSelection(id) {
+  matchingState[id].selectedRow = null;
+  const rowsEl = document.getElementById(id + '-rows');
+  rowsEl.querySelectorAll('.matching-description').forEach(el => el.style.outline = '');
+}
+
+function clearChipSelection(id) {
+  matchingState[id].selectedChip = null;
+  const bankEl = document.getElementById(id + '-rows').closest('.matching-workspace').querySelector('.matching-bank');
+  bankEl.querySelectorAll('.match-chip').forEach(c => c.style.outline = '');
+}
+
+function setAnswer(id, index, value) {
+  matchingState[id].answers[index] = value;
+  renderDropZone(id, index);
+  // Clear any checked state
+  resetCheckedState(id);
+}
+
+function clearAnswer(id, index) {
+  matchingState[id].answers[index] = null;
+  renderDropZone(id, index);
+  resetCheckedState(id);
+}
+
+function renderDropZone(id, index) {
+  const rowsEl = document.getElementById(id + '-rows');
+  const drop = rowsEl.querySelectorAll('.matching-drop-zone')[index];
+  const val = matchingState[id].answers[index];
+
+  drop.classList.remove('filled', 'correct', 'incorrect', 'drag-over');
+  drop.innerHTML = '';
+
+  if (val) {
+    drop.classList.add('filled');
+    drop.textContent = val;
+    const removeBtn = document.createElement('button');
+    removeBtn.className = 'remove-match';
+    removeBtn.textContent = '✕';
+    removeBtn.setAttribute('aria-label', 'Remove match');
+    removeBtn.addEventListener('click', e => { e.stopPropagation(); clearAnswer(id, index); });
+    drop.appendChild(removeBtn);
+  } else {
+    drop.textContent = 'Drop here';
+  }
+}
+
+function resetCheckedState(id) {
+  const rowsEl = document.getElementById(id + '-rows');
+  rowsEl.querySelectorAll('.matching-drop-zone').forEach(d => d.classList.remove('correct', 'incorrect'));
+  document.getElementById(id + '-general-feedback').style.display = 'none';
+  document.getElementById(id + '-detailed-feedback').style.display = 'none';
+  const afterGeneral = document.getElementById(id + '-after-general');
+  if (afterGeneral) afterGeneral.style.display = 'none';
+  const afterDetailed = document.getElementById(id + '-after-detailed');
+  if (afterDetailed) afterDetailed.style.display = 'none';
+}
+
+function checkMatching(id) {
+  const data = MATCHING_DATA[id];
+  const state = matchingState[id];
+  const rowsEl = document.getElementById(id + '-rows');
+  const drops = rowsEl.querySelectorAll('.matching-drop-zone');
+
+  let anyAnswered = false;
+  drops.forEach((drop, i) => {
+    const answer = state.answers[i];
+    drop.classList.remove('correct', 'incorrect');
+    if (answer) {
+      anyAnswered = true;
+      const accepted = data.correct[i];
+      if (accepted.includes(answer)) {
+        drop.classList.add('correct');
+      } else {
+        drop.classList.add('incorrect');
+      }
+    }
+  });
+
+  if (!anyAnswered) {
+    const fb = document.getElementById(id + '-general-feedback');
+    fb.style.display = 'block';
+    fb.innerHTML = '<strong>Nothing to check</strong>Drag at least one answer before checking.';
+    return;
+  }
+
+  const fb = document.getElementById(id + '-general-feedback');
+  fb.style.display = 'block';
+  fb.innerHTML = '<strong>Feedback</strong>' + data.generalFeedback;
+
+  const afterGeneral = document.getElementById(id + '-after-general');
+  if (afterGeneral) afterGeneral.style.display = 'flex';
+}
+
+function showDetailedFeedback(id) {
+  const data = MATCHING_DATA[id];
+  const fb = document.getElementById(id + '-detailed-feedback');
+  fb.style.display = 'block';
+  fb.innerHTML = '<strong>Detailed Feedback</strong>' +
+    data.detailedFeedback.map(item =>
+      `<div class="feedback-item">
+        <div class="feedback-item-desc">${item.desc}</div>
+        <div class="feedback-item-answer">✓ ${item.accepted}</div>
+        <div>${item.explanation}</div>
+      </div>`
+    ).join('');
+
+  const afterDetailed = document.getElementById(id + '-after-detailed');
+  if (afterDetailed) afterDetailed.style.display = 'block';
+}
+
+function resetMatching(id) {
+  matchingState[id] = { answers: new Array(MATCHING_DATA[id].descriptions.length).fill(null), dragValue: null, selectedRow: null, selectedChip: null };
+  initMatching(id);
+  document.getElementById(id + '-general-feedback').style.display = 'none';
+  document.getElementById(id + '-detailed-feedback').style.display = 'none';
+  const afterGeneral = document.getElementById(id + '-after-general');
+  if (afterGeneral) afterGeneral.style.display = 'none';
+  const afterDetailed = document.getElementById(id + '-after-detailed');
+  if (afterDetailed) afterDetailed.style.display = 'none';
+}
+
+/* ============================================================
+   NAV & SECTION CONTROL
+   ============================================================ */
+function show(i) {
+  document.querySelectorAll('.section').forEach((s,idx) => s.classList.toggle('active', idx===i));
+
+  document.querySelectorAll('.module-list button').forEach((n,idx) => {
+    n.classList.toggle('active', idx===i);
+    n.setAttribute('aria-current', idx===i ? 'page' : 'false');
+  });
+
+  document.querySelectorAll('#mobile-nav button').forEach((n,idx) => {
+    n.classList.toggle('active', idx===i);
+    n.setAttribute('aria-current', idx===i ? 'page' : 'false');
+  });
+
+  // Reveal topo map on final screen
+  document.getElementById('topo-bg').classList.toggle('revealed', i === 12);
+
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  const mobileNav = document.getElementById('mobile-nav');
+  mobileNav.classList.remove('open');
+  mobileNav.setAttribute('aria-hidden', 'true');
+  document.querySelector('.mobile-menu-btn').setAttribute('aria-label', 'Open menu');
+  document.querySelector('.mobile-menu-btn').setAttribute('aria-expanded', 'false');
+
+  const activeSection = document.querySelectorAll('.section')[i];
+  const heading = activeSection.querySelector('h1, h2');
+  if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus(); }
+}
+
+function toggleNav() {
+  const nav = document.getElementById('mobile-nav');
+  const btn = document.querySelector('.mobile-menu-btn');
+  const isOpen = nav.classList.toggle('open');
+  nav.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  btn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+}
+
+document.addEventListener('click', function(e) {
+  const nav = document.getElementById('mobile-nav');
+  const btn = document.querySelector('.mobile-menu-btn');
+  if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) {
+    nav.classList.remove('open');
+    nav.setAttribute('aria-hidden', 'true');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Open menu');
+  }
+});
+
+/* ============================================================
+   RADIO KNOWLEDGE CHECK
+   Duplicate this function for each quiz.
+   Change: radio name, result element id, correct letter, feedback text.
+   ============================================================ */
+
+/* ============================================================
+   INIT — runs on page load
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', function() {
+  // No matching activity in this course
+});
+
+</script>
+
+<!-- ============================================================
+     ASK THE TEACHER — floating button + modal
+     Drop this block verbatim into any course page.
+     ============================================================ -->
+<button class="ask-teacher-btn" onclick="openAskTeacher()" aria-label="Ask the Teacher">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+  Ask the Teacher
+</button>
+
+<div class="ask-backdrop" id="ask-backdrop" onclick="closeAskTeacher()"></div>
+
+<div class="ask-modal" id="ask-modal" role="dialog" aria-modal="true" aria-labelledby="ask-modal-title">
+  <button class="ask-modal-close" onclick="closeAskTeacher()" aria-label="Close">&#215;</button>
+
+  <div id="ask-form-wrap">
+    <h3 id="ask-modal-title">Ask the Teacher</h3>
+    <p class="ask-subtitle">Submit your question below and you&#8217;ll receive a response within 48 hours.</p>
+
+    <div class="ask-field">
+      <label for="ask-email">Email Address</label>
+      <input type="email" id="ask-email" placeholder="your@email.com" autocomplete="email">
+      <div class="ask-field-error" id="ask-email-err">Please enter a valid email address.</div>
+    </div>
+
+    <div class="ask-field">
+      <label for="ask-question">Your Question</label>
+      <textarea id="ask-question" rows="5" placeholder="What would you like to ask?"></textarea>
+      <div class="ask-field-error" id="ask-question-err">Please enter your question.</div>
+    </div>
+
+    <button type="button" id="ask-submit-btn" onclick="submitAskTeacher()">Send Question</button>
+  </div>
+
+  <div class="ask-success-wrap" id="ask-success" style="display:none;">
+    <div class="ask-success-circle">&#10003;</div>
+    <h4>Question sent!</h4>
+    <p>Thank you for reaching out. You&#8217;ll receive a response within 48 hours.</p>
+    <button onclick="closeAskTeacher()">Close</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ASK THE TEACHER
+   ============================================================ */
+function openAskTeacher() {
+  document.getElementById('ask-form-wrap').style.display = 'block';
+  document.getElementById('ask-success').style.display = 'none';
+  document.getElementById('ask-email-err').style.display = 'none';
+  document.getElementById('ask-question-err').style.display = 'none';
+  const btn = document.getElementById('ask-submit-btn');
+  btn.textContent = 'Send Question';
+  btn.disabled = false;
+  document.getElementById('ask-backdrop').classList.add('open');
+  document.getElementById('ask-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => document.getElementById('ask-email').focus(), 60);
+}
+
+function closeAskTeacher() {
+  document.getElementById('ask-backdrop').classList.remove('open');
+  document.getElementById('ask-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeAskTeacher();
+});
+
+async function submitAskTeacher() {
+  const emailEl     = document.getElementById('ask-email');
+  const questionEl  = document.getElementById('ask-question');
+  const emailErr    = document.getElementById('ask-email-err');
+  const questionErr = document.getElementById('ask-question-err');
+
+  let valid = true;
+  if (!emailEl.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value)) {
+    emailErr.style.display = 'block'; valid = false;
+  } else { emailErr.style.display = 'none'; }
+  if (!questionEl.value.trim()) {
+    questionErr.style.display = 'block'; valid = false;
+  } else { questionErr.style.display = 'none'; }
+  if (!valid) return;
+
+  const courseTitle   = (document.querySelector('h1') || {}).textContent || document.title;
+  const activeEl      = document.querySelector('.section.active');
+  const moduleTitleEl = activeEl && (activeEl.querySelector('h2') || activeEl.querySelector('h1'));
+  const moduleTitle   = moduleTitleEl ? moduleTitleEl.textContent.trim() : 'Welcome';
+
+  const btn = document.getElementById('ask-submit-btn');
+  btn.textContent = 'Sending\u2026';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        access_key: '805ebac6-72bd-4370-aad3-947fdfc91c42',
+        subject:    'Ask the Teacher \u2014 ' + courseTitle.trim() + ': ' + moduleTitle,
+        from_name:  'Living Yoga Wisdom School',
+        reply_to:   emailEl.value,
+        message:    questionEl.value.trim(),
+        course:     courseTitle.trim(),
+        module:     moduleTitle,
+        page_url:   window.location.href
+      })
+    });
+    const data = await res.json();
+    if (data.success) {
+      document.getElementById('ask-form-wrap').style.display = 'none';
+      document.getElementById('ask-success').style.display   = 'block';
+    } else {
+      btn.textContent = 'Send Question';
+      btn.disabled = false;
+      alert('Something went wrong. Please try again.');
+    }
+  } catch(err) {
+    btn.textContent = 'Send Question';
+    btn.disabled = false;
+    alert('Something went wrong. Please check your connection and try again.');
+  }
+}
+</script>
+
+</body>
+</html>
