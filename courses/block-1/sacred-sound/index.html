@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/jpeg" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/favicon.jpg">
+<link rel="preload" as="image" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/Sound.jpg">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CP6NQR8V2M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CP6NQR8V2M');
+</script>
+<title>Sacred Sound — Living Yoga Wisdom School</title>
+<style>
+
+/* ===================== RESET & BASE ===================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  line-height: 1.7;
+  color: #1e2240;
+  background: #e8ecf5;
+  min-height: 100vh;
+}
+
+/* ===================== TOPO BACKGROUND ===================== */
+#topo-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/topomap.jpg");
+  background-size: cover;
+  background-position: center top;
+}
+
+#topo-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 20%,
+    rgba(232, 236, 245, 0.55) 60%,
+    rgba(232, 236, 245, 0.92) 100%
+  );
+  transition: opacity 1.2s ease;
+}
+
+#topo-bg.revealed::after {
+  opacity: 0;
+}
+
+/* ===================== LAYOUT ===================== */
+.container {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===================== SIDEBAR ===================== */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(8px);
+  border-right: 1px solid rgba(91,124,255,0.18);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  box-shadow: 2px 0 20px rgba(61,80,150,0.08);
+}
+
+.logo {
+  padding: 24px 20px 18px;
+  border-bottom: 1px solid rgba(91,124,255,0.12);
+  text-align: center;
+}
+
+.logo img {
+  width: 200px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ===================== NAV ===================== */
+.nav-label {
+  padding: 14px 20px 6px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8892b8;
+  font-family: Arial, sans-serif;
+  font-weight: 600;
+}
+
+.module-list {
+  flex: 1;
+  padding: 6px 12px 20px;
+}
+
+.module-list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(91,124,255,0.12);
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 10px 14px;
+  margin-top: 0;
+  margin-bottom: 2px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: Georgia, serif;
+  line-height: 1.4;
+  color: #3a4570;
+  transition: background 0.15s, color 0.15s, padding-left 0.15s;
+  position: relative;
+}
+
+.module-list button:hover {
+  background: rgba(91,124,255,0.08);
+  color: #2a3260;
+  padding-left: 18px;
+  transform: none;
+  box-shadow: none;
+}
+
+.module-list button.active {
+  background: linear-gradient(to right, rgba(91,124,255,0.14), rgba(91,124,255,0.05));
+  color: #2040cc;
+  font-weight: 600;
+  padding-left: 18px;
+}
+
+.module-list button.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 3px;
+  background: #5b7cff;
+  border-radius: 0 3px 3px 0;
+}
+
+/* ===================== MAIN CONTENT ===================== */
+.content {
+  flex: 1;
+  padding: 48px 48px 80px;
+  min-height: 100vh;
+}
+
+.content-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.97);
+  padding: 56px 60px;
+  border-radius: 16px;
+  box-shadow:
+    0 2px 6px rgba(61,80,150,0.08),
+    0 12px 40px rgba(61,80,150,0.16),
+    0 40px 80px rgba(61,80,150,0.14),
+    0 80px 120px rgba(61,80,150,0.08);
+}
+
+/* ===================== SECTIONS ===================== */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ===================== TYPOGRAPHY ===================== */
+h1 {
+  font-size: 2em;
+  color: #1a2060;
+  margin: 0 0 4px;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 1.55em;
+  color: #1a2060;
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: 1.1em;
+  color: #2a3580;
+  margin: 36px 0 16px;
+  font-weight: bold;
+}
+
+h2 + p, h2 + ul, h1 + p { margin-top: 18px; }
+
+p { margin: 0 0 18px; color: #2c3256; }
+
+em { color: #5b6490; }
+
+ul {
+  padding-left: 22px;
+  margin: 0 0 18px;
+}
+
+ul li {
+  margin-bottom: 12px;
+  line-height: 1.65;
+  color: #2c3256;
+}
+
+img.hero {
+  width: 100%;
+  border-radius: 10px;
+  margin: 42px 0 22px;
+  display: block;
+}
+
+/* ===================== DIVIDER ===================== */
+.module-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(91,124,255,0.2), transparent);
+  margin: 28px 0;
+}
+
+/* ===================== BOXES ===================== */
+.reflection-box,
+.knowledge-box,
+.takeaways-box,
+.upnext-box,
+.discussion-box {
+  padding: 20px 24px;
+  margin: 24px 0;
+  border-radius: 10px;
+  font-size: 19px;
+}
+
+.reflection-box {
+  background: #eef2ff;
+  border-left: 4px solid #5b7cff;
+}
+
+.knowledge-box {
+  background: #fdf8e8;
+  border-left: 4px solid #e8b830;
+}
+
+.takeaways-box {
+  background: #fff8f0;
+  border-left: 4px solid #d4813a;
+}
+
+.upnext-box {
+  background: #edfaf3;
+  border-left: 4px solid #2eb870;
+}
+
+.discussion-box {
+  background: #f5eeff;
+  border-left: 4px solid #9060e8;
+}
+
+.reflection-box strong,
+.knowledge-box strong,
+.takeaways-box strong,
+.upnext-box strong,
+.discussion-box strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+}
+
+.reflection-box strong { color: #4060cc; }
+.knowledge-box strong  { color: #9a7010; }
+.takeaways-box strong  { color: #a05c20; }
+.upnext-box strong     { color: #1a8a50; }
+.discussion-box strong { color: #6030b0; }
+
+/* ===================== QUOTE BOX ===================== */
+.quote-box {
+  background: #fff8f0;
+  border-left: 4px solid #d4813a;
+  padding: 20px 24px;
+  margin: 24px 0;
+  border-radius: 10px;
+  font-size: 19px;
+}
+.quote-box strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+  color: #a05c20;
+}
+
+/* ===================== BUTTON ===================== */
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 11px 20px;
+  font-size: 14.5px;
+  font-family: Georgia, serif;
+  color: white;
+  background: #3a5ee8;
+  border: 1.5px solid #1a3ab8;
+  border-radius: 8px;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.15) inset,
+    0 4px 14px rgba(58,94,232,0.30);
+  transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+}
+
+button:hover {
+  background: #2d4ed4;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(58,94,232,0.35);
+}
+
+/* ===================== LMS BUTTON ===================== */
+.lms-btn {
+  display: block;
+  width: calc(100% - 24px);
+  margin: 0 12px 4px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-family: Georgia, serif;
+  color: #3a5ee8;
+  background: transparent;
+  border: 1.5px solid rgba(58,94,232,0.35);
+  border-radius: 8px;
+  box-shadow: none;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: background 0.15s, border-color 0.15s;
+  margin-top: 0;
+}
+.lms-btn:hover {
+  background: rgba(58,94,232,0.07);
+  border-color: rgba(58,94,232,0.6);
+  transform: none;
+  box-shadow: none;
+}
+
+.lms-btn-large {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 11px 20px;
+  font-size: 14.5px;
+  font-family: Georgia, serif;
+  color: #3a5ee8;
+  background: transparent;
+  border: 1.5px solid rgba(58,94,232,0.5);
+  border-radius: 8px;
+  box-shadow: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.lms-btn-large:hover {
+  background: rgba(58,94,232,0.07);
+  border-color: rgba(58,94,232,0.8);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===================== MATCHING ACTIVITY ===================== */
+.matching-activity { margin: 24px 0; }
+
+.matching-instructions {
+  font-size: 19px;
+  color: #2c3256;
+  font-family: Georgia, serif;
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+.matching-workspace {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.matching-descriptions {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.matching-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.matching-description {
+  flex: 1;
+  padding: 10px 14px;
+  background: #f4f6ff;
+  border: 1.5px solid rgba(91,124,255,0.2);
+  border-radius: 8px;
+  font-size: 19px;
+  color: #2c3256;
+  line-height: 1.7;
+}
+
+.matching-drop-zone {
+  width: 160px;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.8);
+  border: 2px dashed rgba(91,124,255,0.3);
+  border-radius: 8px;
+  font-size: 19px;
+  font-family: Georgia, serif;
+  color: #8892b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+  position: relative;
+}
+
+.matching-drop-zone.drag-over {
+  border-color: #5b7cff;
+  background: #eef2ff;
+}
+
+.matching-drop-zone.filled {
+  border-style: solid;
+  border-color: rgba(91,124,255,0.35);
+  color: #2040cc;
+  font-weight: 600;
+  background: #eef2ff;
+}
+
+.matching-drop-zone.correct {
+  border-color: #2eb870;
+  background: #edfaf3;
+  color: #1a7a40;
+}
+
+.matching-drop-zone.incorrect {
+  border-color: #e05050;
+  background: #fff0f0;
+  color: #b03030;
+}
+
+.matching-drop-zone .remove-match {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 18px;
+  height: 18px;
+  background: #e05050;
+  color: white;
+  border-radius: 50%;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  margin: 0;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  transition: background 0.15s;
+}
+.matching-drop-zone.correct .remove-match,.matching-drop-zone.incorrect .remove-match{display:none;}
+.matching-drop-zone .remove-match:hover {
+  background: #c03030;
+  transform: none;
+  box-shadow: none;
+}
+
+.matching-bank {
+  width: 160px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: sticky;
+  top: 20px;
+}
+
+.matching-bank-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8892b8;
+  font-family: Arial, sans-serif;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.match-chip {
+  padding: 9px 12px;
+  background: #fff8f0;
+  border: 1.5px solid #d4813a;
+  border-radius: 8px;
+  font-size: 19px;
+  font-family: Georgia, serif;
+  color: #a05c20;
+  font-weight: 600;
+  cursor: grab;
+  text-align: center;
+  transition: background 0.15s, transform 0.12s, box-shadow 0.12s;
+  user-select: none;
+}
+.match-chip:hover {
+  background: #fff0e0;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(212,129,58,0.2);
+}
+.match-chip:active { cursor: grabbing; }
+
+.matching-feedback {
+  margin-top: 20px;
+  padding: 18px 22px;
+  border-radius: 10px;
+  font-size: 19px;
+  line-height: 1.7;
+  display: none;
+}
+.matching-feedback.general {
+  background: #fdf8e8;
+  border-left: 4px solid #e8b830;
+  color: #2c3256;
+}
+.matching-feedback.detailed {
+  background: #fdf8e8;
+  border-left: 4px solid #e8b830;
+  color: #2c3256;
+}
+.matching-feedback strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+  color: #9a7010;
+}
+.matching-feedback.detailed strong { color: #9a7010; }
+
+.feedback-item {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(91,124,255,0.12);
+}
+.feedback-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.feedback-item-desc { font-weight: bold; color: #1a2060; margin-bottom: 4px; font-size: 19px; }
+.feedback-item-answer { font-size: 19px; color: #2c3256; font-family: Georgia, serif; margin-bottom: 6px; }
+
+.btn-secondary {
+  background: transparent;
+  color: #3a5ee8;
+  border: 1.5px solid rgba(58,94,232,0.5);
+  box-shadow: none;
+}
+.btn-secondary:hover {
+  background: rgba(58,94,232,0.07);
+  border-color: rgba(58,94,232,0.8);
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-reset {
+  background: transparent;
+  color: #888;
+  border: 1.5px solid rgba(0,0,0,0.15);
+  box-shadow: none;
+  font-size: 13.5px;
+  padding: 9px 16px;
+}
+.btn-reset:hover {
+  background: rgba(0,0,0,0.04);
+  border-color: rgba(0,0,0,0.25);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===================== MOBILE NAV HEADER ===================== */
+.mobile-header { display: none; }
+.mobile-nav { display: none; }
+
+@media (max-width: 900px) {
+  .sidebar { width: 240px; }
+  .content { padding: 32px 28px 60px; }
+  .content-inner { padding: 40px 36px; }
+}
+
+@media (max-width: 700px) {
+  .matching-workspace { flex-direction: column; }
+  .matching-bank { width: 100%; flex-direction: row; flex-wrap: wrap; position: static; }
+  .match-chip { flex: 1; min-width: 120px; }
+  .matching-drop-zone { width: 130px; }
+}
+
+@media (max-width: 600px) {
+  .sidebar { display: none; }
+  .container { flex-direction: column; }
+
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,255,255,0.97);
+    border-bottom: 1px solid rgba(91,124,255,0.18);
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(61,80,150,0.10);
+  }
+
+  .mobile-header img { height: 36px; width: auto; }
+
+  .mobile-menu-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    background: none;
+    border: none;
+    box-shadow: none;
+    margin-top: 0;
+  }
+  .mobile-menu-btn:hover { background: rgba(91,124,255,0.08); transform: none; box-shadow: none; }
+  .mobile-menu-btn span { display: block; width: 22px; height: 2px; background: #3a4570; border-radius: 2px; }
+
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 61px;
+    left: 0; right: 0;
+    background: rgba(255,255,255,0.98);
+    border-bottom: 1px solid rgba(91,124,255,0.18);
+    box-shadow: 0 8px 24px rgba(61,80,150,0.14);
+    z-index: 99;
+    max-height: calc(100vh - 61px);
+    overflow-y: auto;
+    padding: 8px 12px 16px;
+  }
+  .mobile-nav.open { display: block; }
+
+  .mobile-nav-label {
+    padding: 12px 14px 4px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8892b8;
+    font-family: Arial, sans-serif;
+    font-weight: 600;
+  }
+
+  .mobile-nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    border-bottom: 1px solid rgba(91,124,255,0.10);
+    border-radius: 8px;
+    box-shadow: none;
+    padding: 11px 14px;
+    margin-top: 0;
+    margin-bottom: 2px;
+    cursor: pointer;
+    font-size: 15px;
+    font-family: Georgia, serif;
+    line-height: 1.4;
+    color: #3a4570;
+    transition: background 0.15s;
+  }
+  .mobile-nav button:hover { background: rgba(91,124,255,0.08); transform: none; box-shadow: none; }
+  .mobile-nav button.active {
+    background: linear-gradient(to right, rgba(91,124,255,0.14), rgba(91,124,255,0.05));
+    color: #2040cc;
+    font-weight: 600;
+    border-left: 3px solid #5b7cff;
+    padding-left: 11px;
+  }
+
+  .content { padding: 20px 14px 60px; }
+  .content-inner { padding: 28px 22px; border-radius: 12px; }
+  h1 { font-size: 1.55em; }
+  h2 { font-size: 1.3em; }
+
+  .reflection-box, .knowledge-box, .takeaways-box,
+  .upnext-box, .discussion-box, .quote-box { padding: 16px 18px; }
+
+  button { width: 100%; justify-content: center; font-size: 15px; padding: 13px 20px; }
+}
+
+/* ===================== ASK THE TEACHER ===================== */
+.ask-teacher-btn {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 22px;
+  background: #3a5ee8;
+  color: white;
+  border: 1.5px solid #1a3ab8;
+  border-radius: 50px;
+  font-size: 14.5px;
+  font-family: Georgia, serif;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(58,94,232,0.38), 0 1px 0 rgba(255,255,255,0.15) inset;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+  margin-top: 0;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.ask-teacher-btn:hover {
+  background: #2d4ed4;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(58,94,232,0.45);
+}
+.ask-teacher-btn svg { flex-shrink: 0; }
+
+.ask-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,15,40,0.52);
+  z-index: 300;
+  display: none;
+  backdrop-filter: blur(3px);
+}
+.ask-backdrop.open { display: block; }
+
+.ask-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%) scale(0.97);
+  z-index: 400;
+  width: 92%;
+  max-width: 520px;
+  background: rgba(255,255,255,0.99);
+  border-radius: 16px;
+  padding: 40px 44px 36px;
+  box-shadow: 0 8px 48px rgba(30,34,64,0.20), 0 2px 8px rgba(30,34,64,0.10);
+  display: none;
+  opacity: 0;
+  transition: opacity 0.17s, transform 0.17s;
+}
+.ask-modal.open {
+  display: block;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.ask-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: #8892b8;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin: 0;
+  transition: background 0.15s, color 0.15s;
+}
+.ask-modal-close:hover {
+  background: rgba(91,124,255,0.10);
+  color: #3a4570;
+  transform: none;
+  box-shadow: none;
+}
+
+.ask-modal h3 {
+  margin: 0 0 6px;
+  font-size: 1.28em;
+  color: #1a2060;
+  font-family: Georgia, serif;
+  font-weight: bold;
+}
+.ask-modal .ask-subtitle {
+  margin: 0 0 26px;
+  color: #5b6490;
+  font-size: 15px;
+  line-height: 1.6;
+  font-family: Georgia, serif;
+}
+
+.ask-field { margin-bottom: 18px; }
+.ask-field label {
+  display: block;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+  color: #5b6490;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+.ask-field input,
+.ask-field textarea {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 16px;
+  font-family: Georgia, serif;
+  color: #2c3256;
+  background: #f4f6ff;
+  border: 1.5px solid rgba(91,124,255,0.22);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.ask-field input:focus,
+.ask-field textarea:focus {
+  border-color: #5b7cff;
+  background: #fff;
+}
+.ask-field-error {
+  color: #b03030;
+  font-size: 13px;
+  font-family: Arial, sans-serif;
+  margin-top: 5px;
+  display: none;
+}
+
+.ask-success-wrap { text-align: center; padding: 16px 0 4px; }
+.ask-success-circle {
+  width: 58px;
+  height: 58px;
+  background: #edfaf3;
+  border: 2px solid #2eb870;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #1a7a40;
+  margin: 0 auto 18px;
+}
+.ask-success-wrap h4 {
+  margin: 0 0 8px;
+  font-size: 1.15em;
+  color: #1a2060;
+  font-family: Georgia, serif;
+}
+.ask-success-wrap p {
+  color: #5b6490;
+  font-size: 15px;
+  margin: 0 0 26px;
+  font-family: Georgia, serif;
+}
+
+@media (max-width: 600px) {
+  .ask-teacher-btn {
+    bottom: 20px;
+    right: 16px;
+    padding: 11px 18px;
+    font-size: 14px;
+  }
+  .ask-modal { padding: 32px 24px 28px; width: 95%; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOPO BACKGROUND -->
+<div id="topo-bg"></div>
+
+<!-- MOBILE HEADER (phone only) -->
+<div class="mobile-header">
+  <img src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/logo.png" alt="Living Yoga Wisdom School">
+  <button class="mobile-menu-btn" onclick="toggleNav()" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
+<!-- MOBILE DROPDOWN NAV (phone only) -->
+<nav class="mobile-nav" id="mobile-nav" aria-label="Course modules" aria-hidden="true">
+  <div class="mobile-nav-label">Course Modules</div>
+  <a class="lms-btn" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/courses.html" target="_blank" style="margin: 6px 0 10px;">← Back to Courses</a>
+  <button class="active" onclick="show(0)" aria-current="page">Welcome</button>
+  <button onclick="show(1)">Module 1 &#8212; Why Sound Matters</button>
+  <button onclick="show(2)">Module 2 &#8212; Why Bhakti Uses Sound</button>
+  <button onclick="show(3)">Module 3 &#8212; The Name and the Named</button>
+  <button onclick="show(4)">Module 4 &#8212; Why the Maha-Mantra</button>
+  <button onclick="show(5)">Module 5 &#8212; Chanting in This Age</button>
+  <button onclick="show(6)">Module 6 &#8212; Sankirtan</button>
+  <button onclick="show(7)">Module 7 &#8212; Cleansing the Mirror of the Heart</button>
+  <button onclick="show(8)">Module 8 &#8212; Stages of Deepening</button>
+  <button onclick="show(9)">Module 9 &#8212; Obstacles and What They Expose</button>
+  <button onclick="show(10)">Module 10 &#8212; Summary and Next Steps</button>
+  <button onclick="show(11)">Discussion</button>
+  <button onclick="show(12)">Up Next</button>
+</nav>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo">
+    <img src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/logo.png" alt="Living Yoga Wisdom School">
+  </div>
+  <a class="lms-btn" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/courses.html" target="_blank" aria-label="Back to Courses">← Back to Courses</a>
+  <div class="nav-label" id="sidebar-nav-label">Course Modules</div>
+  <nav class="module-list" aria-labelledby="sidebar-nav-label">
+    <button class="active" onclick="show(0)" aria-current="page">Welcome</button>
+    <button onclick="show(1)">Module 1 &#8212; Why Sound Matters</button>
+    <button onclick="show(2)">Module 2 &#8212; Why Bhakti Uses Sound</button>
+    <button onclick="show(3)">Module 3 &#8212; The Name and the Named</button>
+    <button onclick="show(4)">Module 4 &#8212; Why the Maha-Mantra</button>
+    <button onclick="show(5)">Module 5 &#8212; Chanting in This Age</button>
+    <button onclick="show(6)">Module 6 &#8212; Sankirtan</button>
+    <button onclick="show(7)">Module 7 &#8212; Cleansing the Mirror of the Heart</button>
+    <button onclick="show(8)">Module 8 &#8212; Stages of Deepening</button>
+    <button onclick="show(9)">Module 9 &#8212; Obstacles and What They Expose</button>
+    <button onclick="show(10)">Module 10 &#8212; Summary and Next Steps</button>
+    <button onclick="show(11)">Discussion</button>
+    <button onclick="show(12)">Up Next</button>
+  </nav>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="content" id="main-content">
+<div class="content-inner" aria-live="polite" aria-atomic="false">
+
+<!-- ============================================================
+     WELCOME
+     ============================================================ -->
+
+<div class="section active">
+<h1>Sacred Sound</h1>
+<p><em>An Introduction to Mantra</em></p>
+<div class="module-divider"></div>
+<h3>Essential Questions</h3>
+<ul>
+<li>How does the sound we repeatedly hear and speak shape our consciousness?</li>
+<li>Why does bhakti place sacred sound at the center of spiritual practice?</li>
+<li>Is chanting a symbolic reminder of the Divine, or a form of real spiritual contact?</li>
+<li>How can consistent mantra meditation gradually reshape our habits, perception, and responses to life?</li>
+<li>What challenges arise when we try to chant regularly, and what do those challenges reveal about the mind and heart?</li>
+</ul>
+<img class="hero"
+     src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/Sound.jpg"
+     alt="Sound waves encircled by Sanskrit mantra text"
+     fetchpriority="high"
+     decoding="async">
+<button onclick="show(1)">Begin Course</button>
+</div>
+
+<!-- ============================================================
+     MODULE 1 &#8212; WHY SOUND MATTERS
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 1 &#8212; Why Sound Matters</h2>
+
+<p>Human consciousness is strongly influenced by the sounds we repeatedly hear and speak. What we hear shapes our perception, memory, and desires. Most of us can recall a remark from a parent, teacher, or friend that still echoes years later and still affects how we see ourselves and the world.</p>
+
+<p>Consider how daily exposure to certain messages affects thinking. Someone who constantly listens to music that glorifies violence or degrades women may gradually absorb those attitudes without consciously intending to. Advertising works the same way. Repeated slogans slowly shape what people feel they need, what they deserve, and what success looks like. Even our internal dialogue, the things we tell ourselves throughout the day, reinforces particular ways of seeing life.</p>
+
+<p>Through repetition, sound becomes formative. An athlete who hears a coach repeat the same cues hundreds of times in practice will often hear that voice in the final seconds of a close game, steadying them without any conscious effort. The opposite can happen too. Someone who grew up hearing that money is always scarce may feel a jolt of anxiety at every purchase decades later, even when their finances are secure. What we repeatedly hear settles into the background of our thinking and shapes our expectations, our emotional reactions, and even what we believe will bring satisfaction.</p>
+
+<p>Bhakti philosophy takes this observation seriously. In Course 1, we introduced the distinction between the self and the body. The yoga wisdom literatures describe each of us as an eternal, conscious being, the <em>atma</em>, currently living through a temporary body and mind. From birth, though, we identify with that body, and as life goes on we add to that identity: tall or short, American or Indian, teacher or engineer, successful or struggling. This constructed identity related to the temporary material body is called false ego, or <em>ahankara</em>.</p>
+
+<p>When we see ourselves as the body, much of life naturally revolves around meeting its demands and tending the relationships connected to it. The body becomes <em>me</em>, the people, possessions, and accomplishments associated with it become <em>mine</em>, and we often hope that a little <em>more</em> of something will finally bring the satisfaction we are looking for. For most people, this looks very ordinary. We want comfort and security, we want to feel appreciated, and we hope our relationships will turn out well. Understandably, we look to the right material circumstances to provide these things. Because this rarely looks like greed, most of us would not describe ourselves as materialistic, and it can take some time to recognize these patterns in our own lives. Bhakti calls this <em>me, mine, more</em> orientation material consciousness, and it is reinforced every day by the messages surrounding us and the stories we tell ourselves.</p>
+
+<p>Repetition works in both directions, though. If what we hear can pull consciousness toward the material body and its demands, what we hear can also turn consciousness toward the spirit soul and its source. Instead of allowing attention to dwell solely on the countless messages of material life, bhakti practitioners introduce repeated contact with divine names. In other words, if sound shapes consciousness, then sacred sound can gradually reorient consciousness toward its relationship with the Divine.</p>
+
+<p>Two common ways to explore this practice are japa and kirtan. Japa refers to quiet, personal repetition of a mantra. Kirtan refers to congregational chanting of sacred names with others, often accompanied by music. Both involve the same basic act: giving deliberate attention to sacred sound.</p>
+
+<div class="reflection-box">
+<strong>Application</strong>
+<p>Set a timer for three minutes and slowly chant the maha-mantra:</p>
+<p style="padding-left:24px;border-left:3px solid rgba(91,124,255,0.25);margin:24px 0;line-height:1.9;">
+<em>Hare Krishna Hare Krishna</em><br>
+<em>Krishna Krishna Hare Hare</em><br>
+<em>Hare Rama Hare Rama</em><br>
+<em>Rama Rama Hare Hare</em>
+</p>
+<p>Do not try to feel anything special. Notice what happens to your attention when you intentionally turn it toward sacred sound.</p>
+</div>
+
+<button onclick="show(2)">Continue &#8594; Module 2</button>
+</div>
+
+<!-- ============================================================
+     MODULE 2 &#8212; WHY BHAKTI USES SOUND
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 2 &#8212; Why Bhakti Uses Sound</h2>
+
+<p>Every day, the mind is pulled in many directions by conversations, media, worries, and plans. Over time these impressions form patterns, and much of what we experience as our &#8220;normal thinking&#8221; is the accumulation of what we have repeatedly heard and said. Bhakti introduces a different influence into that stream. When practitioners deliberately hear and speak divine names, their attention is drawn back to a spiritual center. A single repetition is small, but over time it begins to change where the mind goes by default.</p>
+
+<p>Using sacred sound in this way is not unique to bhakti yoga. People across cultures and time periods have turned to repeated prayers and sacred phrases to steady the mind and turn it toward the Divine. &#8220;Lord Jesus Christ, Son of God, have mercy on me&#8221; is the central repeated prayer of Eastern Orthodox contemplative practice. Catholics pray the rosary, Muslims practice <em>dhikr</em>, the remembrance of God through repeated phrases, and Pure Land Buddhists recite the name of Amida Buddha. Chanting divine names belongs to this wide human practice, which is part of why people from any background can take it up.</p>
+
+<p>What distinguishes bhakti is the nature of its call. Many prayers ask for something specific, such as health, protection, success, or relief from difficulty. The maha-mantra makes no such requests. It is a call for connection, an expression of the heart&#8217;s desire to be with the Divine. We will look more closely at its meaning in Module 4.</p>
+
+<p>Sound also has practical advantages that make it especially suited to daily life. Many spiritual disciplines depend on the right conditions: a dedicated space, a long block of free time, special equipment, or careful preparation. Chanting needs none of these. The mantra can be spoken aloud, whispered, or repeated silently, and it can accompany us while walking, driving, cooking, or waiting in line. A parent with young children, a student between classes, or someone working long shifts can make room for it amidst other responsibilities.</p>
+
+<img class="hero"
+     src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/TrainStation.jpg"
+     alt="Commuters silhouetted at a train station, encircled by Sanskrit mantra text"
+     loading="lazy"
+     decoding="async">
+
+<div class="reflection-box">
+<strong>Reflection</strong>
+<p>Notice what you repeat most often throughout the day. This may include song lyrics, worries, plans, internal dialogue, or phrases you encounter while scrolling online. What patterns are being reinforced through that repetition?</p>
+<p>What might shift if sacred sound became part of that daily rhythm?</p>
+</div>
+
+<button onclick="show(3)">Continue &#8594; Module 3</button>
+</div>
+
+<!-- ============================================================
+     MODULE 3 &#8212; THE NAME AND THE NAMED
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 3 &#8212; The Name and the Named</h2>
+
+<p>In most areas of language, there is a clear separation between a word and what the word refers to. Linguists often describe this as the difference between the <em>signifier</em> and the <em>signified</em>. The sound of a word points toward something beyond itself. For example, someone can repeat the word &#8220;water&#8221; many times, but the sound alone will not quench thirst. The word refers to water, but it is not the same thing as water itself.</p>
+
+<p>Because this distinction is so familiar, people often assume that divine names function in the same way. In that view, chanting a mantra would simply help focus the mind on the Divine, with the sound serving as a symbolic reminder.</p>
+
+<p>Bhakti philosophy presents a different understanding. The tradition teaches that the name of the Divine is not separate from the Divine. Because the Absolute is understood to be fully spiritual and non-material, divinity can be present through sound without limitation. In other words, because the Divine is not limited by physical constraints, presence is not restricted to a particular place or form. For this reason, divine names used in mantra meditation are not treated as symbolic placeholders: they are understood as real forms of divine presence accessible through sound.</p>
+
+<p>This principle shapes how chanting is approached. If the name were merely symbolic, chanting would function primarily as a psychological exercise. One would be repeating a word in order to concentrate the mind or contemplate a concept. The sound would assist meditation, but it would not itself be spiritually significant. Because the name carries the full presence of the one it names, however, the sound itself is spiritually potent. When the mantra is spoken or heard attentively, the practitioner is not just thinking about God: the practice is understood as a form of direct contact. This communion with a higher power is a reliable and potent method for transforming consciousness.</p>
+
+<p>Sometimes people assume that engaging in spiritual practice means there are qualifications to meet&#8212;that one must do something to somehow earn the love of God. Bhakti teaches that love for the Divine is inherent to the self, and that love is reciprocated unconditionally. At the same time, this relationship is often covered over, so we are not always aware of it or experiencing it; at times we may even feel alone or disconnected. Just as calling someone&#8217;s name expresses a desire for connection, chanting the divine names expresses the soul&#8217;s natural impulse to remember and reconnect with the Divine.</p>
+
+<p>This understanding also explains why bhakti places so much weight on repetition. If each chant is real contact, then each repetition matters in its own right. Relationships grow by returning to someone again and again, on good days and hard ones, when it feels natural and when it takes effort. Chanting follows the same pattern. Each time we hear or speak these names with attention, we come back into direct contact with our divine, conscious source, and over time we begin to carry awareness of this relationship into all that we do.</p>
+
+<p>At the same time, bhakti does not insist that someone must accept these claims before trying the practice. The tradition repeatedly encourages experimentation. Chant attentively and observe what happens. Notice whether the experience changes when the mantra is approached as an intimate, personal address to our dearmost friend.</p>
+
+<button onclick="show(4)">Continue &#8594; Module 4</button>
+</div>
+
+<!-- ============================================================
+     MODULE 4 &#8212; WHY THE HARE KRISHNA MAHA-MANTRA SPECIFICALLY?
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 4 &#8212; Why the Hare Krishna Maha-Mantra Specifically?</h2>
+
+<p>Divine names carry the presence of the one they name, so the names themselves deserve a closer look. Of the many names for God found across the world&#8217;s traditions, this curriculum centers on the Hare Krishna maha-mantra, the &#8220;great mantra.&#8221; It is made of just three names, Hare, Krishna, and Rama, arranged into sixteen words:</p>
+
+<p style="padding-left:24px;border-left:3px solid rgba(91,124,255,0.25);margin:24px 0;line-height:1.9;">
+<em>Hare Krishna, Hare Krishna, Krishna Krishna, Hare Hare</em><br>
+<em>Hare Rama, Hare Rama, Rama Rama, Hare Hare</em>
+</p>
+
+<p>In Sanskrit, the three names appear in the vocative, the grammatical form used to address someone directly. Each name in the mantra points toward a different dimension of the soul&#8217;s relationship with the Divine. As you may remember from Course 1, &#8220;Krishna&#8221; means &#8220;all-attractive,&#8221; reminding us that we are calling out not to &#8220;a god,&#8221; but to God&#8212;the personal source of everything in existence that we find beautiful, meaningful, and compelling. &#8220;Hare&#8221; invokes the divine feminine, pure love personified, the energy of devotion through which the soul approaches the Divine. &#8220;Rama&#8221; means &#8220;the source of all pleasure,&#8221; pointing toward the lasting pleasure of experiencing divine love, a joy far more lasting than the fleeting stimulation we often chase in the material world.</p>
+
+<p>Taken together, the mantra is a deeply relational appeal. It addresses the Divine as the source of everything, the love that connects us with that source, and the pleasure of experiencing that relationship. The appeal is asking to be engaged in service. Love is rooted in acts of service: wanting to do something for someone else without any expectation of return. The mantra is saying, &#8220;You know what, you&#8217;ve done so much for me. Let me take some time to do something for you.&#8221; And what do I really have to give? I can give my time (my most valuable resource) and my attention. The philosophy is God is kind and doesn&#8217;t want anything but to spend some quality time with us.</p>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>Because these are Sanskrit names associated with a particular tradition, some people wonder whether chanting them is culturally or religiously exclusive. Prabhupada addressed this concern directly:</p>
+
+<p>&#8220;[People sometimes think] &#8216;Krishna is one of the Hindu Gods.&#8217; But that is not the fact. Krishna is God. God is God. God cannot be Hindu God, cannot be Muslim God, cannot be Christian God. God is God. Just like gold. If the Hindus deal gold, that does not mean gold becomes Hindu gold. Or the Christian deals in gold, that does not become [Christian gold]. Gold is gold. Similarly, God is God.&#8221; (Lecture on BG 16.6, Honolulu, February 2, 1975)</p>
+</div>
+
+<p>Based on this principle, Prabhupada also encouraged people to chant whatever names of God they felt comfortable with. The essential point is that one calls out to the ultimate source of existence, seeking to deepen relationship rather than obtain temporary rewards.</p>
+
+<div class="reflection-box">
+<strong>Application</strong>
+<p>Chant the maha-mantra once slowly. Instead of rushing through the words, imagine you are calling someone you genuinely want to hear from. Let the pace of the mantra match that intention.</p>
+</div>
+
+<button onclick="show(5)">Continue &#8594; Module 5</button>
+</div>
+
+<!-- ============================================================
+     MODULE 5 &#8212; WHY CHANTING IS CENTRAL IN THIS AGE
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 5 &#8212; Why Chanting Is Central in This Age</h2>
+
+<p>The yoga wisdom literatures describe time as unfolding through different historical ages, each characterized by particular advantages and limitations. Different spiritual disciplines are therefore presented depending on the conditions of the age in which people live.</p>
+
+<p>The people of earlier ages are described as long-lived, steady, and capable of deep concentration. Under those circumstances, practices such as prolonged meditation, elaborate ritual, or intense austerity were emphasized.</p>
+
+<p>The present age, known as <em>Kali-yuga</em>, is described very differently. The <em>Srimad-Bhagavatam</em> observes that in this age, people are &#8220;quarrelsome, lazy, misguided, unlucky and, above all, always disturbed,&#8221; (SB 1.1.10). Many of us will recognize something of modern life in that description. Life tends to be fast-paced and fragmented, attention is easily pulled in many directions, and sustained concentration can be difficult. For this reason, the recommended spiritual discipline is simpler and more accessible: hearing and repeating the names of the Divine.</p>
+
+<p>This gives the present age an unexpected advantage. The age with the most obstacles is offered the most accessible practice. As the <em>Bhagavatam</em> puts it, &#8220;although Kali-yuga is an ocean of faults, there is still one good quality about this age: Simply by chanting the Hare K&#7771;&#7779;&#7751;a mah&#257;-mantra, one can become free from material bondage,&#8221; (SB 12.3.51).</p>
+
+<div class="reflection-box">
+<strong>Application</strong>
+<p>When you feel mentally scattered or pulled in many directions, pause and ask: what is currently shaping my inner life through repetition? Acknowledge whatever is there, chant the maha-mantra once or twice, and continue with the task at hand. Later, reflect on whether the mantra helped anchor you in any way.</p>
+</div>
+
+<button onclick="show(6)">Continue &#8594; Module 6</button>
+</div>
+
+<!-- ============================================================
+     MODULE 6 &#8212; SANKIRTAN: GROUP MUSICAL MANTRA MEDITATION
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 6 &#8212; <em>Sankirtan</em>: Group Musical Mantra Meditation</h2>
+
+<p>The yoga wisdom literatures consistently teach that community is a quintessential part of spiritual life. Alongside personal mantra meditation (japa), the tradition places great importance on <em>sankirtan</em>, the congregational chanting of divine names. Technically kirtan means chanting and sankirtan means congregational chanting, but congregational chanting is often referred to as kirtan.</p>
+
+<p>A kirtan usually follows a call-and-response pattern. A leader sings the maha-mantra, and the group sings it back. The melody changes, but the words stay the same. The music is usually carried by a few traditional instruments: a harmonium, a small keyboard pumped by hand; a two-headed drum called a <em>mridanga</em>; and small hand cymbals called <em>karatalas</em>. Many kirtans begin slowly and gradually build in tempo and intensity. They take place in temples, homes, yoga studios, parks, and festivals, and they can last anywhere from a few minutes to several hours.</p>
+
+<p>No musical skill is required. Kirtan is a <em>yajna</em>, an offering, not a musical performance. The <em>Bhagavatam</em> describes congregational chanting as the central offering of the present age, and what is offered is one&#8217;s voice and attention. A beautiful voice is welcome, but it is not the point. If the melody is unfamiliar at first, it is fine to sing softly until it settles in. Some melodies are more complicated than others, so if you happen to attend a kirtan with a complex melody try not to be discouraged.</p>
+
+<p>Chanting together also changes the experience of attention. In japa, staying present depends on the practitioner alone. In kirtan, the group helps carry it. When the mind drifts, the voices around you draw it back. The call-and-response format helps too: you listen as the leader sings the mantra, then sing it back, so hearing and chanting take turns.</p>
+
+<p>Kirtan also changes the environment. We are strongly shaped by the sounds around us, and most of the sound in daily life pulls attention outward. For the length of a kirtan, the room is filled with sacred sound, and the setting itself supports the mind&#8217;s return to the mantra.</p>
+
+<p>For many people, a kirtan is their first real encounter with bhakti. Shared chanting tends to create a sense of connection among people who may have little else in common, and many practitioners remember a kirtan as the place where the practice first came alive for them. Some participants sing with their eyes closed, some clap, and some get up and dance. All of these are welcome. What matters is that each person offers their attention to the mantra in whatever way is natural to them.</p>
+
+<p>If you have never attended a kirtan, there is no need to prepare. At many temples and homes, people remove their shoes at the door and sit on the floor, though chairs are usually available. Follow the leader and sing the response. If the words are unfamiliar, a printed card or a screen with the mantra is often provided. If there is no kirtan near you, many temples and communities stream kirtan online, and joining from home still allows you to take part in the call and response.</p>
+
+<p>Japa and kirtan complement each other. One is personal and inward, the other shared and expansive, and each strengthens the other. Both involve the same basic act: giving deliberate attention to sacred sound.</p>
+
+<iframe title="Kirtan recording on SoundCloud" width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" loading="lazy" style="margin:24px 0;border-radius:8px;" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nimai-dasa-387555164/guitar-kirtan-6&amp;color=%235b7cff&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false"></iframe>
+
+<button onclick="show(7)">Continue &#8594; Module 7</button>
+</div>
+
+<!-- ============================================================
+     MODULE 7 &#8212; CLEANSING THE MIRROR OF THE HEART
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 7 &#8212; Cleansing the Mirror of the Heart</h2>
+
+<p>Chanting is not meant to be merely calming or sentimental. In the bhakti tradition, it is described as cleansing the heart.</p>
+
+<p>A traditional metaphor compares the heart to a mirror. When the mirror is covered with dust, the reflection becomes obscured or distorted. This lack of clarity causes us to misread ourselves, misread others, and misjudge what will truly satisfy us. Repeated contact with sacred sound gradually clears that surface. As the dust lifts, perception becomes less distorted.</p>
+
+<p>It bears repeating, this cleansing does not usually feel dramatic. It often appears in small changes. Reactions soften. The mind becomes a little steadier. Conscience becomes a little clearer. Situations that once produced sharp agitation may begin to feel more manageable.</p>
+
+<p>At the same time, chanting does not only calm the surface of the mind. It can also stir what lies beneath. The tradition often compares this process to churning an ocean. When sacred sound begins to move deeply through consciousness, patterns that were previously hidden may rise into awareness.</p>
+
+<p>Old attachments, envy, pride, impatience, or subtle fears may become more visible. This can feel uncomfortable, but it is not a sign that chanting is failing. Often it is the opposite. What was previously buried begins to surface where it can be seen clearly and addressed directly. We can chant through the discomfort, &#8220;giving it to God.&#8221; This is distinctly different from repression or bypassing. Instead of pushing these experiences away, the practitioner learns to meet them honestly while remaining anchored in the mantra, directly associating with the source of spiritual strength.</p>
+
+<p>The tradition describes this process as the gradual clearing of <em>anarthas</em>&#8212;unwanted habits of desire and attachment that cloud the heart. At their root lies bodily identification: the assumption that &#8220;I am this body&#8221; and that everything connected to it is mine. Much of what disturbs the mind (i.e. envy, fear, anger, anxiety, etc.) arises from trying to protect or expand these temporary designations.</p>
+
+<p>As chanting gradually clears the mirror of the heart, these <em>anarthas</em> begin to loosen at the <em>root</em>. Sacred sound does not just stir up our underlying hang-ups and character defects; it helps address the underlying misidentification that gives rise to them. As the illusion of bodily identity weakens, the practitioner begins to see more clearly: who the self is beyond the body, who the Divine is, and what the relationship between them truly is. Instead of relying entirely on willpower to control our behavior patterns, we chant in a mood of healthy dependence on a higher power, calling upon the personal feature of the Supreme directly. In that relationship, the heart gradually finds steadiness, and the knots of attachment begin to dissolve.</p>
+
+<p>Over time, sacred sound does more than quiet the mind. It begins to influence what the heart actually desires.</p>
+
+<img class="hero"
+     src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/Mirror.jpg"
+     alt="A lighted dressing-room mirror encircled by Sanskrit mantra text"
+     loading="lazy"
+     decoding="async">
+
+<button onclick="show(8)">Continue &#8594; Module 8</button>
+</div>
+
+<!-- ============================================================
+     MODULE 8 &#8212; STAGES OF DEEPENING
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 8 &#8212; Stages of Deepening</h2>
+
+<p>Most people come to chanting with a little curiosity and enough openness to try the experiment and see what happens. At first, the practice may take deliberate effort. One sets aside time, repeats the mantra, and works with distraction. Attention wanders frequently. The mind may move toward plans, worries, or random thoughts. The sound can feel unfamiliar or mechanical.</p>
+
+<p>This early stage is completely normal. The mind has been trained for years to move quickly between different stimuli. When we begin mantra meditation, that conditioning simply becomes visible.</p>
+
+<p>With steady practice, something begins to shift. The mantra no longer feels entirely foreign. Returning to the sound requires less effort, and the mind gradually becomes more accustomed to resting there. What once felt like an interruption to ordinary thinking begins to feel natural.</p>
+
+<p>As familiarity grows, the practice begins to extend beyond the times set aside for meditation. The mantra may surface spontaneously during the day&#8212;while walking, driving, or sitting quietly. At this point the relationship to the mantra deepens. The practitioner begins turning toward the name in moments of uncertainty, gratitude, frustration, or longing. What may have begun as an experiment gradually becomes a trusted practice&#8212;a steady point of conscious contact with the Divine.</p>
+
+<p>Over time, the practitioner begins to experience firsthand that these names are not ordinary sound vibrations. The mantra becomes a place where the mind and heart naturally return. In <em>Bhagavad Gita</em> Krishna says, &#8220;it is undoubtedly very difficult to curb the restless mind, but it is possible by suitable practice and by detachment,&#8221; (BG 6.35).</p>
+
+<p>These developments do not unfold in a rigid sequence. There may be periods of clarity followed by dryness, enthusiasm followed by resistance. Progress does not always appear as steady improvement. What matters most is continued engagement&#8212;returning again and again to sacred sound.</p>
+
+<button onclick="show(9)">Continue &#8594; Module 9</button>
+</div>
+
+<!-- ============================================================
+     MODULE 9 &#8212; OBSTACLES AND WHAT THEY EXPOSE
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 9 &#8212; Obstacles and What They Expose</h2>
+
+<p>Obstacles are a normal part of chanting. Rather than treating them as interruptions, the tradition often views them as revealing the current condition of the mind and heart.</p>
+
+<p>Distraction is usually the first challenge people notice. While chanting, the mind may jump rapidly between thoughts&#8212;plans, memories, worries, conversations, or random images. Every time the mind wanders, though, it is an opportunity to bring it back.</p>
+
+<p>Boredom may also appear. The mind often expects meaningful experience to feel intense. When chanting feels quiet or ordinary, boredom can arise. This reaction can reveal how accustomed the mind has become to constant novelty and stimulation.</p>
+
+<p>Resistance can surface as well. At times the mind may strongly prefer other activities&#8212;checking a phone, scrolling through messages, replaying conversations, or planning future tasks. These preferences reveal where attention has already been invested.</p>
+
+<p>Doubt may also arise. Someone may wonder whether chanting is actually doing anything, or whether meaningful change should already be visible. Rather than suppressing these questions, they can be examined honestly. What kind of change am I expecting? What would realistic growth look like?</p>
+
+<p>Seen in this way, obstacles become diagnostic. They reveal how the mind has been trained and where attachments remain strong. The task is not to eliminate these reactions immediately, but to continue the practice with greater awareness of what is being uncovered.</p>
+
+<button onclick="show(10)">Continue &#8594; Module 10</button>
+</div>
+
+<!-- ============================================================
+     MODULE 10 &#8212; SUMMARY AND NEXT STEPS
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 10 &#8212; Summary and Next Steps</h2>
+
+<p>Throughout this course, we have explored why sacred sound occupies a central place in bhakti practice. The emphasis on chanting rests on several interconnected ideas about how consciousness works and how spiritual connection can be cultivated in everyday life.</p>
+
+<div class="takeaways-box">
+<strong>Key Takeaways</strong>
+<ul>
+<li>Sound shapes consciousness. What we repeatedly hear and speak gradually influences how we think, what we value, and what we expect from life.</li>
+<li>Bhakti uses this principle intentionally. Instead of allowing consciousness to be shaped only by ordinary influences, practitioners introduce sacred sound into daily life.</li>
+<li>The holy name is understood as real contact. In bhakti theology, the name of the Divine is not merely symbolic. Through attentive chanting, practitioners approach the Divine through sound.</li>
+<li>The maha-mantra is emphasized because it is relational and pure. Rather than asking for material gain or relief from difficulty, it simply calls out for connection with the Divine.</li>
+<li>Repetition gradually reshapes the mind and heart. Each return to the mantra reinforces a different pattern of attention. Over time, sacred sound becomes a familiar center for consciousness.</li>
+<li>Obstacles are part of the process. Distraction, boredom, or doubt often reveal existing patterns of conditioning rather than failure of the practice itself.</li>
+</ul>
+</div>
+
+<p>These ideas frame chanting as a practice to explore through experience. Rather than approaching sacred sound as a concept to analyze, the tradition encourages steady engagement with the mantra itself. Over time, the effects of that contact become clearer through practice.</p>
+
+<h3>Next step options (choose one):</h3>
+
+<ul>
+<li>Chant for 3&#8211;5 minutes daily for one week and observe what happens to your attention.</li>
+<li>Attend one live or online kirtan and participate rather than simply observing.</li>
+<li>Set a morning intention: &#8220;Today I will return to the holy name at least once.&#8221;</li>
+</ul>
+
+<p>Begin where you are. Return often.</p>
+
+<button onclick="show(11)">Continue &#8594;</button>
+</div>
+
+<!-- ============================================================
+     DISCUSSION
+     ============================================================ -->
+
+<div class="section">
+<h2>Discussion</h2>
+
+<div class="discussion-box">
+<strong>Discussion</strong>
+<p>Please reflect on one or two key insights from the course&#8212;something that challenged or clarified your understanding&#8212;and briefly explain why it stood out. Post your response in the discussion box below, then read a few peers&#8217; reflections and respond thoughtfully to at least one.</p>
+</div>
+
+<script src="https://giscus.app/client.js"
+        data-repo="Nimai-Delaware/Living-Yoga-Wisdom-School"
+        data-repo-id="R_kgDOSJ4pig"
+        data-category="General"
+        data-category-id="DIC_kwDOSJ4pis4C99qn"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        crossorigin="anonymous"
+        async>
+</script>
+
+<button onclick="show(12)">Continue &#8594;</button>
+</div>
+
+<!-- ============================================================
+     UP NEXT
+     ============================================================ -->
+
+<div class="section">
+<h2>Up Next</h2>
+
+<div class="upnext-box">
+<strong>In <em>Primary Practices &amp; Core Principles</em></strong>
+<p>If chanting is the heart of bhakti, the next step is learning how that practice extends into the rest of life. Explore how devotees structure their day around spiritual practices, cultivate habits that support spiritual growth, and gradually transform ordinary activities into opportunities for remembrance and service.</p>
+</div>
+
+<div style="background:#f4f4f6;border-left:4px solid #aaaabb;padding:20px 24px;margin:24px 0;border-radius:10px;font-size:19px;">
+<strong style="display:block;margin-bottom:8px;font-size:12.5px;letter-spacing:0.1em;text-transform:uppercase;font-family:Arial,sans-serif;color:#666680;">Works Cited</strong>
+<p>Bhaktivedanta Swami Prabhup&#257;da, A.C. <em>Bhagavad-g&#299;t&#257; As It Is</em>. Los Angeles: Bhaktivedanta Book Trust, 1983.</p>
+<p>Bhaktivedanta Swami Prabhup&#257;da, A.C. <em>&#346;r&#299;mad-Bh&#257;gavatam</em>. Los Angeles: Bhaktivedanta Book Trust, 1987.</p>
+<p>&#8220;Lecture on BG 16.6.&#8221; Vanisource, 2 Feb. 1975, Honolulu, https://vanisource.org/wiki/750202_-_Lecture_BG_16.06_-_Honolulu</p>
+</div>
+
+<a class="lms-btn-large" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/courses.html" target="_blank">&#8592; Back to Courses</a>
+</div>
+
+
+</div>
+</main>
+</div>
+
+<script>
+
+/* ============================================================
+   MATCHING ACTIVITY DATA
+   To populate a matching activity, edit the object below.
+   - descriptions: array of description strings (left column)
+   - options: array of answer strings shown in the bank (right column)
+   - correct: array of accepted answer strings for each description
+              (can be multiple per description)
+   - generalFeedback: shown after Check Answers
+   - detailedFeedback: array of {desc, accepted, explanation} for each row
+   ============================================================ */
+const MATCHING_DATA = {};
+
+/* ============================================================
+   MATCHING ENGINE — do not edit below this line
+   ============================================================ */
+const matchingState = {};
+
+function initMatching(id) {
+  const data = MATCHING_DATA[id];
+  if (!data) return;
+  matchingState[id] = { answers: new Array(data.descriptions.length).fill(null), dragValue: null, selectedRow: null };
+
+  const rowsEl = document.getElementById(id + '-rows');
+  if (!rowsEl) return;
+  const bankEl = rowsEl.closest('.matching-workspace').querySelector('.matching-bank');
+
+  // Clear any previously injected content (for reset)
+  rowsEl.innerHTML = '';
+  // Remove chips but keep label
+  Array.from(bankEl.children).forEach(c => { if (!c.classList.contains('matching-bank-label')) c.remove(); });
+
+  // Build description rows
+  data.descriptions.forEach((desc, i) => {
+    const row = document.createElement('div');
+    row.className = 'matching-row';
+
+    const descEl = document.createElement('div');
+    descEl.className = 'matching-description';
+    descEl.textContent = desc;
+
+    const drop = document.createElement('div');
+    drop.className = 'matching-drop-zone';
+    drop.dataset.index = i;
+    drop.textContent = 'Drop here';
+    drop.setAttribute('aria-label', 'Drop zone for: ' + desc);
+
+    // Drag-and-drop events
+    drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('drag-over'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('drag-over'));
+    drop.addEventListener('drop', e => {
+      e.preventDefault();
+      drop.classList.remove('drag-over');
+      const val = matchingState[id].dragValue;
+      if (val) setAnswer(id, i, val);
+    });
+
+    // Click-to-select flow
+    drop.addEventListener('click', () => {
+      const sel = matchingState[id].selectedRow;
+      if (sel !== null && sel !== i) {
+        // clicking a different drop zone while one is selected: deselect
+        clearRowSelection(id);
+      } else if (matchingState[id].answers[i]) {
+        clearAnswer(id, i);
+      }
+    });
+
+    row.appendChild(descEl);
+    row.appendChild(drop);
+    rowsEl.appendChild(row);
+  });
+
+  // Build answer chips
+  data.options.forEach(opt => {
+    const chip = document.createElement('div');
+    chip.className = 'match-chip';
+    chip.textContent = opt;
+    chip.draggable = true;
+    chip.addEventListener('dragstart', () => { matchingState[id].dragValue = opt; });
+    chip.addEventListener('dragend', () => { matchingState[id].dragValue = null; });
+    chip.addEventListener('click', () => {
+      const sel = matchingState[id].selectedRow;
+      if (sel !== null) {
+        setAnswer(id, sel, opt);
+        clearRowSelection(id);
+      } else {
+        // Select this chip and highlight rows
+        clearChipSelection(id);
+        chip.style.outline = '2px solid #3a5ee8';
+        matchingState[id].selectedChip = opt;
+      }
+    });
+    bankEl.appendChild(chip);
+  });
+
+  // Click on description selects the row
+  rowsEl.querySelectorAll('.matching-description').forEach((el, i) => {
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', () => {
+      const chipSel = matchingState[id].selectedChip;
+      if (chipSel) {
+        setAnswer(id, i, chipSel);
+        clearChipSelection(id);
+      } else {
+        clearRowSelection(id);
+        matchingState[id].selectedRow = i;
+        el.style.outline = '2px solid #3a5ee8';
+      }
+    });
+  });
+}
+
+function clearRowSelection(id) {
+  matchingState[id].selectedRow = null;
+  const rowsEl = document.getElementById(id + '-rows');
+  rowsEl.querySelectorAll('.matching-description').forEach(el => el.style.outline = '');
+}
+
+function clearChipSelection(id) {
+  matchingState[id].selectedChip = null;
+  const bankEl = document.getElementById(id + '-rows').closest('.matching-workspace').querySelector('.matching-bank');
+  bankEl.querySelectorAll('.match-chip').forEach(c => c.style.outline = '');
+}
+
+function setAnswer(id, index, value) {
+  matchingState[id].answers[index] = value;
+  renderDropZone(id, index);
+  // Clear any checked state
+  resetCheckedState(id);
+}
+
+function clearAnswer(id, index) {
+  matchingState[id].answers[index] = null;
+  renderDropZone(id, index);
+  resetCheckedState(id);
+}
+
+function renderDropZone(id, index) {
+  const rowsEl = document.getElementById(id + '-rows');
+  const drop = rowsEl.querySelectorAll('.matching-drop-zone')[index];
+  const val = matchingState[id].answers[index];
+
+  drop.classList.remove('filled', 'correct', 'incorrect', 'drag-over');
+  drop.innerHTML = '';
+
+  if (val) {
+    drop.classList.add('filled');
+    drop.textContent = val;
+    const removeBtn = document.createElement('button');
+    removeBtn.className = 'remove-match';
+    removeBtn.textContent = '✕';
+    removeBtn.setAttribute('aria-label', 'Remove match');
+    removeBtn.addEventListener('click', e => { e.stopPropagation(); clearAnswer(id, index); });
+    drop.appendChild(removeBtn);
+  } else {
+    drop.textContent = 'Drop here';
+  }
+}
+
+function resetCheckedState(id) {
+  const rowsEl = document.getElementById(id + '-rows');
+  rowsEl.querySelectorAll('.matching-drop-zone').forEach(d => d.classList.remove('correct', 'incorrect'));
+  document.getElementById(id + '-general-feedback').style.display = 'none';
+  document.getElementById(id + '-detailed-feedback').style.display = 'none';
+  const afterGeneral = document.getElementById(id + '-after-general');
+  if (afterGeneral) afterGeneral.style.display = 'none';
+  const afterDetailed = document.getElementById(id + '-after-detailed');
+  if (afterDetailed) afterDetailed.style.display = 'none';
+}
+
+function checkMatching(id) {
+  const data = MATCHING_DATA[id];
+  const state = matchingState[id];
+  const rowsEl = document.getElementById(id + '-rows');
+  const drops = rowsEl.querySelectorAll('.matching-drop-zone');
+
+  let anyAnswered = false;
+  drops.forEach((drop, i) => {
+    const answer = state.answers[i];
+    drop.classList.remove('correct', 'incorrect');
+    if (answer) {
+      anyAnswered = true;
+      const accepted = data.correct[i];
+      if (accepted.includes(answer)) {
+        drop.classList.add('correct');
+      } else {
+        drop.classList.add('incorrect');
+      }
+    }
+  });
+
+  if (!anyAnswered) {
+    const fb = document.getElementById(id + '-general-feedback');
+    fb.style.display = 'block';
+    fb.innerHTML = '<strong>Nothing to check</strong>Drag at least one answer before checking.';
+    return;
+  }
+
+  const fb = document.getElementById(id + '-general-feedback');
+  fb.style.display = 'block';
+  fb.innerHTML = '<strong>Feedback</strong>' + data.generalFeedback;
+
+  const afterGeneral = document.getElementById(id + '-after-general');
+  if (afterGeneral) afterGeneral.style.display = 'flex';
+}
+
+function showDetailedFeedback(id) {
+  const data = MATCHING_DATA[id];
+  const fb = document.getElementById(id + '-detailed-feedback');
+  fb.style.display = 'block';
+  fb.innerHTML = '<strong>Detailed Feedback</strong>' +
+    data.detailedFeedback.map(item =>
+      `<div class="feedback-item">
+        <div class="feedback-item-desc">${item.desc}</div>
+        <div class="feedback-item-answer">✓ ${item.accepted}</div>
+        <div>${item.explanation}</div>
+      </div>`
+    ).join('');
+
+  const afterDetailed = document.getElementById(id + '-after-detailed');
+  if (afterDetailed) afterDetailed.style.display = 'block';
+}
+
+function resetMatching(id) {
+  matchingState[id] = { answers: new Array(MATCHING_DATA[id].descriptions.length).fill(null), dragValue: null, selectedRow: null, selectedChip: null };
+  initMatching(id);
+  document.getElementById(id + '-general-feedback').style.display = 'none';
+  document.getElementById(id + '-detailed-feedback').style.display = 'none';
+  const afterGeneral = document.getElementById(id + '-after-general');
+  if (afterGeneral) afterGeneral.style.display = 'none';
+  const afterDetailed = document.getElementById(id + '-after-detailed');
+  if (afterDetailed) afterDetailed.style.display = 'none';
+}
+
+/* ============================================================
+   NAV & SECTION CONTROL
+   ============================================================ */
+function show(i) {
+  document.querySelectorAll('.section').forEach((s,idx) => s.classList.toggle('active', idx===i));
+
+  document.querySelectorAll('.module-list button').forEach((n,idx) => {
+    n.classList.toggle('active', idx===i);
+    n.setAttribute('aria-current', idx===i ? 'page' : 'false');
+  });
+
+  document.querySelectorAll('#mobile-nav button').forEach((n,idx) => {
+    n.classList.toggle('active', idx===i);
+    n.setAttribute('aria-current', idx===i ? 'page' : 'false');
+  });
+
+  // Reveal topo map on final screen
+  document.getElementById('topo-bg').classList.toggle('revealed', i === 12);
+
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  const mobileNav = document.getElementById('mobile-nav');
+  mobileNav.classList.remove('open');
+  mobileNav.setAttribute('aria-hidden', 'true');
+  document.querySelector('.mobile-menu-btn').setAttribute('aria-label', 'Open menu');
+  document.querySelector('.mobile-menu-btn').setAttribute('aria-expanded', 'false');
+
+  const activeSection = document.querySelectorAll('.section')[i];
+  const heading = activeSection.querySelector('h1, h2');
+  if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus(); }
+}
+
+function toggleNav() {
+  const nav = document.getElementById('mobile-nav');
+  const btn = document.querySelector('.mobile-menu-btn');
+  const isOpen = nav.classList.toggle('open');
+  nav.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  btn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+}
+
+document.addEventListener('click', function(e) {
+  const nav = document.getElementById('mobile-nav');
+  const btn = document.querySelector('.mobile-menu-btn');
+  if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) {
+    nav.classList.remove('open');
+    nav.setAttribute('aria-hidden', 'true');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Open menu');
+  }
+});
+
+/* ============================================================
+   RADIO KNOWLEDGE CHECK
+   Duplicate this function for each quiz.
+   Change: radio name, result element id, correct letter, feedback text.
+   ============================================================ */
+
+/* ============================================================
+   INIT — runs on page load
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', function() {
+  // No matching activity in this course
+});
+
+</script>
+
+<!-- ============================================================
+     ASK THE TEACHER — floating button + modal
+     Drop this block verbatim into any course page.
+     ============================================================ -->
+<button class="ask-teacher-btn" onclick="openAskTeacher()" aria-label="Ask the Teacher">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+  Ask the Teacher
+</button>
+
+<div class="ask-backdrop" id="ask-backdrop" onclick="closeAskTeacher()"></div>
+
+<div class="ask-modal" id="ask-modal" role="dialog" aria-modal="true" aria-labelledby="ask-modal-title">
+  <button class="ask-modal-close" onclick="closeAskTeacher()" aria-label="Close">&#215;</button>
+
+  <div id="ask-form-wrap">
+    <h3 id="ask-modal-title">Ask the Teacher</h3>
+    <p class="ask-subtitle">Submit your question below and you&#8217;ll receive a response within 48 hours.</p>
+
+    <div class="ask-field">
+      <label for="ask-email">Email Address</label>
+      <input type="email" id="ask-email" placeholder="your@email.com" autocomplete="email">
+      <div class="ask-field-error" id="ask-email-err">Please enter a valid email address.</div>
+    </div>
+
+    <div class="ask-field">
+      <label for="ask-question">Your Question</label>
+      <textarea id="ask-question" rows="5" placeholder="What would you like to ask?"></textarea>
+      <div class="ask-field-error" id="ask-question-err">Please enter your question.</div>
+    </div>
+
+    <button type="button" id="ask-submit-btn" onclick="submitAskTeacher()">Send Question</button>
+  </div>
+
+  <div class="ask-success-wrap" id="ask-success" style="display:none;">
+    <div class="ask-success-circle">&#10003;</div>
+    <h4>Question sent!</h4>
+    <p>Thank you for reaching out. You&#8217;ll receive a response within 48 hours.</p>
+    <button onclick="closeAskTeacher()">Close</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ASK THE TEACHER
+   ============================================================ */
+function openAskTeacher() {
+  document.getElementById('ask-form-wrap').style.display = 'block';
+  document.getElementById('ask-success').style.display = 'none';
+  document.getElementById('ask-email-err').style.display = 'none';
+  document.getElementById('ask-question-err').style.display = 'none';
+  const btn = document.getElementById('ask-submit-btn');
+  btn.textContent = 'Send Question';
+  btn.disabled = false;
+  document.getElementById('ask-backdrop').classList.add('open');
+  document.getElementById('ask-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => document.getElementById('ask-email').focus(), 60);
+}
+
+function closeAskTeacher() {
+  document.getElementById('ask-backdrop').classList.remove('open');
+  document.getElementById('ask-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeAskTeacher();
+});
+
+async function submitAskTeacher() {
+  const emailEl     = document.getElementById('ask-email');
+  const questionEl  = document.getElementById('ask-question');
+  const emailErr    = document.getElementById('ask-email-err');
+  const questionErr = document.getElementById('ask-question-err');
+
+  let valid = true;
+  if (!emailEl.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value)) {
+    emailErr.style.display = 'block'; valid = false;
+  } else { emailErr.style.display = 'none'; }
+  if (!questionEl.value.trim()) {
+    questionErr.style.display = 'block'; valid = false;
+  } else { questionErr.style.display = 'none'; }
+  if (!valid) return;
+
+  const courseTitle   = (document.querySelector('h1') || {}).textContent || document.title;
+  const activeEl      = document.querySelector('.section.active');
+  const moduleTitleEl = activeEl && (activeEl.querySelector('h2') || activeEl.querySelector('h1'));
+  const moduleTitle   = moduleTitleEl ? moduleTitleEl.textContent.trim() : 'Welcome';
+
+  const btn = document.getElementById('ask-submit-btn');
+  btn.textContent = 'Sending\u2026';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        access_key: '805ebac6-72bd-4370-aad3-947fdfc91c42',
+        subject:    'Ask the Teacher \u2014 ' + courseTitle.trim() + ': ' + moduleTitle,
+        from_name:  'Living Yoga Wisdom School',
+        reply_to:   emailEl.value,
+        message:    questionEl.value.trim(),
+        course:     courseTitle.trim(),
+        module:     moduleTitle,
+        page_url:   window.location.href
+      })
+    });
+    const data = await res.json();
+    if (data.success) {
+      document.getElementById('ask-form-wrap').style.display = 'none';
+      document.getElementById('ask-success').style.display   = 'block';
+    } else {
+      btn.textContent = 'Send Question';
+      btn.disabled = false;
+      alert('Something went wrong. Please try again.');
+    }
+  } catch(err) {
+    btn.textContent = 'Send Question';
+    btn.disabled = false;
+    alert('Something went wrong. Please check your connection and try again.');
+  }
+}
+</script>
+
+</body>
+</html>
