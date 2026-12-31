@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Living Yoga Wisdom School</title>
 <link rel="icon" type="image/jpeg" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/favicon.jpg">
+<link rel="preload" as="image" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/yoda.jpg">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CP6NQR8V2M"></script>
 <script>
@@ -13,792 +13,819 @@
   gtag('js', new Date());
   gtag('config', 'G-CP6NQR8V2M');
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/logo.png">
-<link rel="preload" as="image" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/topomap.jpg">
+<title>The Four Questions Part 2 — Living Yoga Wisdom School</title>
 <style>
 
-/* ===================== SKIP LINK ===================== */
-.skip-link {
-  position: fixed;
-  top: -200px;
-  left: 24px;
-  background: var(--gold-light);
-  color: var(--indigo-deep);
-  font-family: 'Cinzel', serif;
-  font-size: 14px;
-  font-weight: 600;
-  padding: 12px 20px;
-  border-radius: 4px;
-  text-decoration: none;
-  z-index: 9999;
-  transition: top 0.2s;
-}
-.skip-link:focus { top: 16px; }
-
-/* ===================== FOCUS STYLES ===================== */
-a:focus-visible,
-button:focus-visible {
-  outline: 3px solid var(--gold-light);
-  outline-offset: 3px;
-  border-radius: 3px;
-}
-
-/* ===================== REDUCED MOTION ===================== */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-:root {
-  --indigo-deep: #1a2060;
-  --indigo-mid: #2a3580;
-  --indigo-soft: #3a5ee8;
-  --indigo-pale: #e8ecf5;
-  --gold: #c9922a;
-  --gold-light: #e8b830;
-  --gold-pale: #fdf6e3;
-  --cream: #f7f4ef;
-  --text: #1e2240;
-  --text-soft: #4a5280;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+/* ===================== RESET & BASE ===================== */
+*, *::before, *::after { box-sizing: border-box; }
 
 body {
-  font-family: 'Lato', sans-serif;
-  font-weight: 300;
-  font-size: 18px;
-  color: var(--text);
-  background: var(--cream);
-  overflow-x: hidden;
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  line-height: 1.7;
+  color: #1e2240;
+  background: #e8ecf5;
+  min-height: 100vh;
+}
+
+/* ===================== TOPO BACKGROUND ===================== */
+#topo-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/topomap.jpg");
+  background-size: cover;
+  background-position: center top;
+}
+
+#topo-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 20%,
+    rgba(232, 236, 245, 0.55) 60%,
+    rgba(232, 236, 245, 0.92) 100%
+  );
+  transition: opacity 1.2s ease;
+}
+
+#topo-bg.revealed::after {
+  opacity: 0;
+}
+
+/* ===================== LAYOUT ===================== */
+.container {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===================== SIDEBAR ===================== */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(8px);
+  border-right: 1px solid rgba(91,124,255,0.18);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  box-shadow: 2px 0 20px rgba(61,80,150,0.08);
+}
+
+.logo {
+  padding: 24px 20px 18px;
+  border-bottom: 1px solid rgba(91,124,255,0.12);
+  text-align: center;
+}
+
+.logo img {
+  width: 200px;
+  display: block;
+  margin: 0 auto;
 }
 
 /* ===================== NAV ===================== */
-#main-nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 48px;
-  background: transparent;
-  transition: background 0.4s ease, backdrop-filter 0.4s ease, padding 0.3s ease;
+.nav-label {
+  padding: 14px 20px 6px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8892b8;
+  font-family: Arial, sans-serif;
+  font-weight: 600;
 }
 
-#main-nav.scrolled {
-  background: rgba(26,32,96,0.96);
-  backdrop-filter: blur(12px);
-  padding: 12px 48px;
-  box-shadow: 0 2px 24px rgba(0,0,0,0.3);
+.module-list {
+  flex: 1;
+  padding: 6px 12px 20px;
 }
 
-.nav-logo-link {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  border-radius: 50%;
-  line-height: 0;
-}
-
-.nav-logo {
-  height: 48px;
-  width: 48px;
-  object-fit: contain;
-  object-position: center;
-  background: white;
-  border-radius: 50%;
-  padding: 2px;
+.module-list button {
   display: block;
-}
-
-.nav-links {
-  display: flex;
-  gap: 36px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.nav-links li { list-style: none; }
-
-.nav-links a {
-  font-family: 'Cinzel', serif;
-  font-size: 15px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.85);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.nav-links a:hover { color: var(--gold-light); }
-
-/* ===================== HERO ===================== */
-.hero {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  background-image: url("https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/topomap.jpg");
-  background-size: cover;
-  background-position: center;
-  transform: scale(1.05);
-  animation: slowZoom 20s ease-in-out infinite alternate;
-}
-
-@keyframes slowZoom {
-  from { transform: scale(1.05); }
-  to   { transform: scale(1.12); }
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    160deg,
-    rgba(20,26,80,0.82) 0%,
-    rgba(26,32,96,0.70) 40%,
-    rgba(100,60,10,0.45) 100%
-  );
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  padding: 48px 24px 20px; /* top padding clears the fixed nav */
-  max-width: 860px;
-  animation: none;
-}
-
-.hero-lotus {
-  width: 160px;
-  height: 160px;
-  object-fit: contain;
-  object-position: center;
-  margin: 0 auto 20px;
-  display: block;
-  background: white;
-  border-radius: 50%;
-  padding: 5px;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.2);
-  
-}
-
-.hero-eyebrow {
-  font-family: 'Cinzel', serif;
-  font-size: 22px;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-  margin-bottom: 24px;
-  
-}
-
-.hero h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 300;
-  font-size: clamp(2.4em, 5vw, 4.2em);
-  color: #ffffff;
-  line-height: 1.1;
-  letter-spacing: 0.02em;
-  margin-bottom: 12px;
-  
-}
-
-.hero h1 em {
-  font-style: italic;
-  color: rgba(255,255,255,0.75);
-}
-
-.hero-divider {
-  width: 60px;
-  height: 1px;
-  background: linear-gradient(to right, transparent, var(--gold), transparent);
-  margin: 16px auto;
-  
-}
-
-.hero-tagline {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.3em;
-  font-weight: 300;
-  font-style: italic;
-  color: rgba(255,255,255,0.80);
-  line-height: 1.6;
-  margin-bottom: 40px;
-  
-}
-
-.btn-primary {
-  display: inline-block;
-  font-family: 'Cinzel', serif;
-  font-size: 15px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--indigo-deep);
-  background: linear-gradient(135deg, var(--gold-light), var(--gold));
-  padding: 18px 48px;
-  border-radius: 3px;
-  text-decoration: none;
-  box-shadow: 0 8px 32px rgba(201,146,42,0.45);
-  transition: transform 0.2s, box-shadow 0.2s;
-  
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 40px rgba(201,146,42,0.55);
-}
-
-.hero-scroll {
-  position: absolute;
-  bottom: 36px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  color: rgba(255,255,255,0.45);
-  font-family: 'Cinzel', serif;
-  font-size: 13px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  
-}
-
-.scroll-line {
-  width: 1px;
-  height: 40px;
-  background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
-  animation: scrollPulse 2s ease-in-out infinite;
-}
-
-@keyframes scrollPulse {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 1; }
-}
-
-/* ===================== INTRO ===================== */
-.intro {
-  background: var(--cream);
-  padding: 100px 48px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  max-width: 1100px;
-  margin: 0 auto;
-  align-items: center;
-}
-
-.intro-text h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 300;
-  font-size: 2.6em;
-  color: var(--indigo-deep);
-  line-height: 1.2;
-  margin-bottom: 24px;
-}
-
-.intro-text h2 em { font-style: italic; color: var(--gold); }
-
-.intro-text p {
-  font-size: 1.05em;
-  line-height: 1.8;
-  color: var(--text-soft);
-  margin-bottom: 18px;
-  font-weight: 370;
-}
-
-.intro-visual {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.intro-circle {
-  width: 340px;
-  height: 340px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--indigo-deep), var(--indigo-mid));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 24px 80px rgba(26,32,96,0.25), 0 0 0 1px rgba(201,146,42,0.2), 0 0 0 20px rgba(201,146,42,0.05);
-  position: relative;
-}
-
-.intro-circle::before {
-  content: '';
-  position: absolute;
-  inset: -20px;
-  border-radius: 50%;
-  border: 1px solid rgba(201,146,42,0.15);
-}
-
-.intro-circle::after {
-  content: '';
-  position: absolute;
-  inset: -40px;
-  border-radius: 50%;
-  border: 1px solid rgba(201,146,42,0.08);
-}
-
-.intro-circle img {
-  width: 200px;
-  height: 200px;
-  object-fit: contain;
-  object-position: center;
-  background: white;
-  border-radius: 50%;
-  padding: 6px;
-}
-
-/* ===================== BLOCKS ===================== */
-.blocks {
-  background: var(--indigo-deep);
-  padding: 100px 48px;
-  position: relative;
-  overflow: hidden;
-}
-
-.blocks::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url("https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/topomap.jpg");
-  background-size: cover;
-  background-position: center;
-  opacity: 0.06;
-}
-
-.blocks-inner {
-  position: relative;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.section-eyebrow {
-  font-family: 'Cinzel', serif;
-  font-size: 14px;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-  margin-bottom: 16px;
-}
-
-.blocks h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 300;
-  font-size: 2.6em;
-  color: #ffffff;
-  margin-bottom: 12px;
-}
-
-.blocks-subtitle {
-  font-size: 1.05em;
-  color: rgba(255,255,255,0.7);
-  margin-bottom: 60px;
-  max-width: 540px;
-  line-height: 1.7;
-  font-weight: 370;
-}
-
-.blocks-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.block-card {
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(201,146,42,0.18);
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(91,124,255,0.12);
   border-radius: 8px;
-  padding: 32px 28px;
-  transition: background 0.3s, transform 0.3s, border-color 0.3s;
-}
-
-.block-card:hover {
-  background: rgba(255,255,255,0.09);
-  border-color: rgba(201,146,42,0.4);
-  transform: translateY(-3px);
+  box-shadow: none;
+  padding: 10px 14px;
+  margin-top: 0;
+  margin-bottom: 2px;
   cursor: pointer;
+  font-size: 14px;
+  font-family: Georgia, serif;
+  line-height: 1.4;
+  color: #3a4570;
+  transition: background 0.15s, color 0.15s, padding-left 0.15s;
+  position: relative;
 }
 
-.block-card .block-number {
-  font-family: 'Cinzel', serif;
-  font-size: 13px;
-  letter-spacing: 0.2em;
-  color: var(--gold-light);
-  margin-bottom: 12px;
+.module-list button:hover {
+  background: rgba(91,124,255,0.08);
+  color: #2a3260;
+  padding-left: 18px;
+  transform: none;
+  box-shadow: none;
 }
 
-.block-card h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 370;
-  font-size: 1.3em;
-  color: #ffffff;
-  margin-bottom: 10px;
+.module-list button.active {
+  background: linear-gradient(to right, rgba(91,124,255,0.14), rgba(91,124,255,0.05));
+  color: #2040cc;
+  font-weight: 600;
+  padding-left: 18px;
+}
+
+.module-list button.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 3px;
+  background: #5b7cff;
+  border-radius: 0 3px 3px 0;
+}
+
+/* ===================== MAIN CONTENT ===================== */
+.content {
+  flex: 1;
+  padding: 48px 48px 80px;
+  min-height: 100vh;
+}
+
+.content-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.97);
+  padding: 56px 60px;
+  border-radius: 16px;
+  box-shadow:
+    0 2px 6px rgba(61,80,150,0.08),
+    0 12px 40px rgba(61,80,150,0.16),
+    0 40px 80px rgba(61,80,150,0.14),
+    0 80px 120px rgba(61,80,150,0.08);
+}
+
+/* ===================== SECTIONS ===================== */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ===================== TYPOGRAPHY ===================== */
+h1 {
+  font-size: 2em;
+  color: #1a2060;
+  margin: 0 0 4px;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 1.55em;
+  color: #1a2060;
+  margin: 0 0 6px;
   line-height: 1.3;
 }
 
-.block-card p {
-  font-size: 0.95em;
-  color: rgba(255,255,255,0.75);
-  line-height: 1.7;
-  font-weight: 370;
+h3 {
+  font-size: 1.1em;
+  color: #2a3580;
+  margin: 36px 0 16px;
+  font-weight: bold;
 }
 
-/* ===================== VIDEO ===================== */
-.video-section {
-  background: var(--cream);
-  padding: 100px 48px;
+h2 + p, h2 + ul, h1 + p { margin-top: 18px; }
+
+p { margin: 0 0 18px; color: #2c3256; }
+
+em { color: #5b6490; }
+
+ul {
+  padding-left: 22px;
+  margin: 0 0 18px;
 }
 
-.video-inner {
-  max-width: 860px;
-  margin: 0 auto;
-  text-align: center;
+ul li {
+  margin-bottom: 12px;
+  line-height: 1.65;
+  color: #2c3256;
 }
 
-.video-inner .section-eyebrow { color: var(--gold); margin-bottom: 6px; }
-
-.video-inner h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 300;
-  font-size: 2.4em;
-  color: var(--indigo-deep);
-  margin-bottom: 40px;
-}
-
-.video-inner p {
-  color: var(--text-soft);
-  line-height: 1.8;
-  margin-bottom: 48px;
-  font-size: 1.05em;
-  font-weight: 370;
-}
-
-.video-placeholder {
+img.hero {
   width: 100%;
-  aspect-ratio: 16/9;
-  background: linear-gradient(135deg, var(--indigo-deep), var(--indigo-mid));
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  box-shadow: 0 24px 80px rgba(26,32,96,0.2);
-  border: 1px solid rgba(201,146,42,0.15);
-  color: rgba(255,255,255,0.4);
-  font-family: 'Cinzel', serif;
-  font-size: 15px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-.video-placeholder svg {
-  width: 56px;
-  height: 56px;
-  opacity: 0.3;
-}
-
-/* ===================== CTA ===================== */
-.cta {
-  background: linear-gradient(160deg, var(--indigo-deep) 0%, #0f1440 100%);
-  padding: 120px 48px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.cta::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url("https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/topomap.jpg");
-  background-size: cover;
-  background-position: center;
-  opacity: 0.04;
-}
-
-.cta-inner {
-  position: relative;
-  max-width: 680px;
-  margin: 0 auto;
-}
-
-.cta-logo {
-  width: 140px;
-  height: 140px;
-  object-fit: contain;
-  object-position: center;
-  background: white;
-  border-radius: 50%;
-  padding: 5px;
-  box-shadow: 0 4px 32px rgba(0,0,0,0.25);
-  margin-bottom: 36px;
+  border-radius: 10px;
+  margin: 42px 0 22px;
   display: block;
-  margin-left: auto;
-  margin-right: auto;
 }
 
-.cta h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 300;
-  font-size: 2.8em;
-  color: #ffffff;
-  line-height: 1.2;
-  margin-bottom: 20px;
+/* ===================== DIVIDER ===================== */
+.module-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(91,124,255,0.2), transparent);
+  margin: 28px 0;
 }
 
-.cta p {
-  color: rgba(255,255,255,0.6);
-  font-size: 1.05em;
-  line-height: 1.8;
-  margin-bottom: 44px;
+/* ===================== BOXES ===================== */
+.reflection-box,
+.knowledge-box,
+.takeaways-box,
+.upnext-box,
+.discussion-box {
+  padding: 20px 24px;
+  margin: 24px 0;
+  border-radius: 10px;
+  font-size: 19px;
 }
 
-/* ===================== FOOTER ===================== */
-footer {
-  background: #0d1130;
-  padding: 40px 48px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  border-top: 1px solid rgba(201,146,42,0.1);
+.reflection-box {
+  background: #eef2ff;
+  border-left: 4px solid #5b7cff;
 }
 
-.footer-nav-wrap {
-  display: flex;
-  justify-content: center;
+.knowledge-box {
+  background: #fdf8e8;
+  border-left: 4px solid #e8b830;
 }
 
-.footer-links {
-  display: flex;
-  gap: 28px;
-  list-style: none;
+.takeaways-box {
+  background: #fff8f0;
+  border-left: 4px solid #d4813a;
 }
 
-.footer-links a {
-  font-family: 'Cinzel', serif;
-  font-size: 14px;
+.upnext-box {
+  background: #edfaf3;
+  border-left: 4px solid #2eb870;
+}
+
+.discussion-box {
+  background: #f5eeff;
+  border-left: 4px solid #9060e8;
+}
+
+.reflection-box strong,
+.knowledge-box strong,
+.takeaways-box strong,
+.upnext-box strong,
+.discussion-box strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.4);
-  text-decoration: none;
-  transition: color 0.2s;
+  font-family: Arial, sans-serif;
 }
 
-.footer-links a:hover { color: var(--gold-light); }
+.reflection-box strong { color: #4060cc; }
+.knowledge-box strong  { color: #9a7010; }
+.takeaways-box strong  { color: #a05c20; }
+.upnext-box strong     { color: #1a8a50; }
+.discussion-box strong { color: #6030b0; }
 
-footer p {
-  font-family: 'Cinzel', serif;
-  font-size: 11px;
+/* ===================== QUOTE BOX ===================== */
+.quote-box {
+  background: #fff8f0;
+  border-left: 4px solid #d4813a;
+  padding: 20px 24px;
+  margin: 24px 0;
+  border-radius: 10px;
+  font-size: 19px;
+}
+.quote-box strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12.5px;
   letter-spacing: 0.1em;
-  color: rgba(255,255,255,0.4);
-  text-align: center;
-  margin-top: 12px;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+  color: #a05c20;
 }
 
-/* ===================== RESPONSIVE ===================== */
+/* ===================== BUTTON ===================== */
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 11px 20px;
+  font-size: 14.5px;
+  font-family: Georgia, serif;
+  color: white;
+  background: #3a5ee8;
+  border: 1.5px solid #1a3ab8;
+  border-radius: 8px;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.15) inset,
+    0 4px 14px rgba(58,94,232,0.30);
+  transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+}
+
+button:hover {
+  background: #2d4ed4;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(58,94,232,0.35);
+}
+
+/* ===================== LMS BUTTON ===================== */
+.lms-btn {
+  display: block;
+  width: calc(100% - 24px);
+  margin: 0 12px 4px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-family: Georgia, serif;
+  color: #3a5ee8;
+  background: transparent;
+  border: 1.5px solid rgba(58,94,232,0.35);
+  border-radius: 8px;
+  box-shadow: none;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: background 0.15s, border-color 0.15s;
+  margin-top: 0;
+}
+.lms-btn:hover {
+  background: rgba(58,94,232,0.07);
+  border-color: rgba(58,94,232,0.6);
+  transform: none;
+  box-shadow: none;
+}
+
+.lms-btn-large {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 11px 20px;
+  font-size: 14.5px;
+  font-family: Georgia, serif;
+  color: #3a5ee8;
+  background: transparent;
+  border: 1.5px solid rgba(58,94,232,0.5);
+  border-radius: 8px;
+  box-shadow: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.lms-btn-large:hover {
+  background: rgba(58,94,232,0.07);
+  border-color: rgba(58,94,232,0.8);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===================== MATCHING ACTIVITY ===================== */
+.matching-activity { margin: 24px 0; }
+
+.matching-instructions {
+  font-size: 19px;
+  color: #2c3256;
+  font-family: Georgia, serif;
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+.matching-workspace {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.matching-descriptions {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.matching-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.matching-description {
+  flex: 1;
+  padding: 10px 14px;
+  background: #f4f6ff;
+  border: 1.5px solid rgba(91,124,255,0.2);
+  border-radius: 8px;
+  font-size: 19px;
+  color: #2c3256;
+  line-height: 1.7;
+}
+
+.matching-drop-zone {
+  width: 160px;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.8);
+  border: 2px dashed rgba(91,124,255,0.3);
+  border-radius: 8px;
+  font-size: 19px;
+  font-family: Georgia, serif;
+  color: #8892b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+  position: relative;
+}
+
+.matching-drop-zone.drag-over {
+  border-color: #5b7cff;
+  background: #eef2ff;
+}
+
+.matching-drop-zone.filled {
+  border-style: solid;
+  border-color: rgba(91,124,255,0.35);
+  color: #2040cc;
+  font-weight: 600;
+  background: #eef2ff;
+}
+
+.matching-drop-zone.correct {
+  border-color: #2eb870;
+  background: #edfaf3;
+  color: #1a7a40;
+}
+
+.matching-drop-zone.incorrect {
+  border-color: #e05050;
+  background: #fff0f0;
+  color: #b03030;
+}
+
+.matching-drop-zone .remove-match {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 18px;
+  height: 18px;
+  background: #e05050;
+  color: white;
+  border-radius: 50%;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  margin: 0;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  transition: background 0.15s;
+}
+.matching-drop-zone.correct .remove-match,.matching-drop-zone.incorrect .remove-match{display:none;}
+.matching-drop-zone .remove-match:hover {
+  background: #c03030;
+  transform: none;
+  box-shadow: none;
+}
+
+.matching-bank {
+  width: 160px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: sticky;
+  top: 20px;
+}
+
+.matching-bank-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8892b8;
+  font-family: Arial, sans-serif;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.match-chip {
+  padding: 9px 12px;
+  background: #fff8f0;
+  border: 1.5px solid #d4813a;
+  border-radius: 8px;
+  font-size: 19px;
+  font-family: Georgia, serif;
+  color: #a05c20;
+  font-weight: 600;
+  cursor: grab;
+  text-align: center;
+  transition: background 0.15s, transform 0.12s, box-shadow 0.12s;
+  user-select: none;
+}
+.match-chip:hover {
+  background: #fff0e0;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(212,129,58,0.2);
+}
+.match-chip:active { cursor: grabbing; }
+
+.matching-feedback {
+  margin-top: 20px;
+  padding: 18px 22px;
+  border-radius: 10px;
+  font-size: 19px;
+  line-height: 1.7;
+  display: none;
+}
+.matching-feedback.general {
+  background: #fdf8e8;
+  border-left: 4px solid #e8b830;
+  color: #2c3256;
+}
+.matching-feedback.detailed {
+  background: #fdf8e8;
+  border-left: 4px solid #e8b830;
+  color: #2c3256;
+}
+.matching-feedback strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+  color: #9a7010;
+}
+.matching-feedback.detailed strong { color: #9a7010; }
+
+.feedback-item {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(91,124,255,0.12);
+}
+.feedback-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.feedback-item-desc { font-weight: bold; color: #1a2060; margin-bottom: 4px; font-size: 19px; }
+.feedback-item-answer { font-size: 19px; color: #2c3256; font-family: Georgia, serif; margin-bottom: 6px; }
+
+.btn-secondary {
+  background: transparent;
+  color: #3a5ee8;
+  border: 1.5px solid rgba(58,94,232,0.5);
+  box-shadow: none;
+}
+.btn-secondary:hover {
+  background: rgba(58,94,232,0.07);
+  border-color: rgba(58,94,232,0.8);
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-reset {
+  background: transparent;
+  color: #888;
+  border: 1.5px solid rgba(0,0,0,0.15);
+  box-shadow: none;
+  font-size: 13.5px;
+  padding: 9px 16px;
+}
+.btn-reset:hover {
+  background: rgba(0,0,0,0.04);
+  border-color: rgba(0,0,0,0.25);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===================== MOBILE NAV HEADER ===================== */
+.mobile-header { display: none; }
+.mobile-nav { display: none; }
+
 @media (max-width: 900px) {
-  #main-nav { padding: 16px 24px; }
-  #main-nav.scrolled { padding: 10px 24px; }
-  .nav-links { gap: 20px; }
+  .sidebar { width: 240px; }
+  .content { padding: 32px 28px 60px; }
+  .content-inner { padding: 40px 36px; }
+}
 
-  .intro {
-    grid-template-columns: 1fr;
-    gap: 48px;
-    padding: 72px 28px;
-    text-align: center;
-  }
-  .intro-visual { display: none; }
-
-  .blocks { padding: 72px 28px; }
-  .blocks-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
-
-  .video-section { padding: 72px 28px; }
-  .cta { padding: 80px 28px; }
-
-  footer { padding: 28px 20px; }
-  .footer-links { gap: 16px; }
+@media (max-width: 700px) {
+  .matching-workspace { flex-direction: column; }
+  .matching-bank { width: 100%; flex-direction: row; flex-wrap: wrap; position: static; }
+  .match-chip { flex: 1; min-width: 120px; }
+  .matching-drop-zone { width: 130px; }
 }
 
 @media (max-width: 600px) {
-  body { font-size: 16px; }
+  .sidebar { display: none; }
+  .container { flex-direction: column; }
 
-  #main-nav { padding: 14px 20px; }
-  #main-nav .nav-links { display: none !important; }
-  #main-nav .hamburger { display: flex !important; }
-  .nav-logo { height: 40px; width: 40px; }
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,255,255,0.97);
+    border-bottom: 1px solid rgba(91,124,255,0.18);
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(61,80,150,0.10);
+  }
 
-  .hero-content { padding: 56px 20px 60px; }
-  .hero-lotus { width: 140px; height: 140px; }
-  .hero h1 { font-size: 2.2em; }
-  .hero-tagline { font-size: 1.2em; }
+  .mobile-header img { height: 36px; width: auto; }
 
-  .intro { padding: 60px 20px; }
-  .intro-text h2 { font-size: 2em; }
+  .mobile-menu-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    background: none;
+    border: none;
+    box-shadow: none;
+    margin-top: 0;
+  }
+  .mobile-menu-btn:hover { background: rgba(91,124,255,0.08); transform: none; box-shadow: none; }
+  .mobile-menu-btn span { display: block; width: 22px; height: 2px; background: #3a4570; border-radius: 2px; }
 
-  .blocks { padding: 60px 20px; }
-  .blocks-grid { grid-template-columns: 1fr; }
-  .blocks h2 { font-size: 2em; }
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 61px;
+    left: 0; right: 0;
+    background: rgba(255,255,255,0.98);
+    border-bottom: 1px solid rgba(91,124,255,0.18);
+    box-shadow: 0 8px 24px rgba(61,80,150,0.14);
+    z-index: 99;
+    max-height: calc(100vh - 61px);
+    overflow-y: auto;
+    padding: 8px 12px 16px;
+  }
+  .mobile-nav.open { display: block; }
 
-  .video-section { padding: 60px 20px; }
-  .video-inner h2 { font-size: 2em; }
+  .mobile-nav-label {
+    padding: 12px 14px 4px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8892b8;
+    font-family: Arial, sans-serif;
+    font-weight: 600;
+  }
 
-  .cta { padding: 60px 20px; }
-  .cta h2 { font-size: 2.2em; }
-  .cta-logo { width: 110px; height: 110px; }
+  .mobile-nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    border-bottom: 1px solid rgba(91,124,255,0.10);
+    border-radius: 8px;
+    box-shadow: none;
+    padding: 11px 14px;
+    margin-top: 0;
+    margin-bottom: 2px;
+    cursor: pointer;
+    font-size: 15px;
+    font-family: Georgia, serif;
+    line-height: 1.4;
+    color: #3a4570;
+    transition: background 0.15s;
+  }
+  .mobile-nav button:hover { background: rgba(91,124,255,0.08); transform: none; box-shadow: none; }
+  .mobile-nav button.active {
+    background: linear-gradient(to right, rgba(91,124,255,0.14), rgba(91,124,255,0.05));
+    color: #2040cc;
+    font-weight: 600;
+    border-left: 3px solid #5b7cff;
+    padding-left: 11px;
+  }
 
-  footer { padding: 28px 20px; }
-  .footer-links { gap: 16px; }
+  .content { padding: 20px 14px 60px; }
+  .content-inner { padding: 28px 22px; border-radius: 12px; }
+  h1 { font-size: 1.55em; }
+  h2 { font-size: 1.3em; }
+
+  .reflection-box, .knowledge-box, .takeaways-box,
+  .upnext-box, .discussion-box, .quote-box { padding: 16px 18px; }
+
+  button { width: 100%; justify-content: center; font-size: 15px; padding: 13px 20px; }
 }
 
-@media (max-width: 400px) {
-  .hero h1 { font-size: 1.9em; }
-  .blocks-grid { grid-template-columns: 1fr; }
-}
-
-/* ===================== HAMBURGER MENU ===================== */
-.hamburger {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 6px;
-  border-radius: 4px;
-  z-index: 110;
-}
-.hamburger span {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background: rgba(255,255,255,0.85);
-  border-radius: 2px;
-  transition: transform 0.25s, opacity 0.25s;
-}
-.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.hamburger.open span:nth-child(2) { opacity: 0; }
-.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-.mobile-menu {
-  display: none;
+/* ===================== ASK THE TEACHER ===================== */
+.ask-teacher-btn {
   position: fixed;
-  top: 0; left: 0; right: 0;
-  background: rgba(26,32,96,0.98);
-  backdrop-filter: blur(12px);
-  z-index: 105;
-  padding: 80px 32px 40px;
-  flex-direction: column;
-  gap: 8px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  bottom: 32px;
+  right: 32px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 22px;
+  background: #3a5ee8;
+  color: white;
+  border: 1.5px solid #1a3ab8;
+  border-radius: 50px;
+  font-size: 14.5px;
+  font-family: Georgia, serif;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(58,94,232,0.38), 0 1px 0 rgba(255,255,255,0.15) inset;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+  margin-top: 0;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
-.mobile-menu.open { display: flex; }
-.mobile-menu a {
-  font-family: 'Cinzel', serif;
-  font-size: 18px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.85);
-  text-decoration: none;
-  padding: 14px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-  transition: color 0.2s;
+.ask-teacher-btn:hover {
+  background: #2d4ed4;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(58,94,232,0.45);
 }
-.mobile-menu a:last-child { border-bottom: none; }
-.mobile-menu a:hover { color: var(--gold-light); }
+.ask-teacher-btn svg { flex-shrink: 0; }
 
-.mobile-menu-close {
+.ask-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,15,40,0.52);
+  z-index: 300;
+  display: none;
+  backdrop-filter: blur(3px);
+}
+.ask-backdrop.open { display: block; }
+
+.ask-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%) scale(0.97);
+  z-index: 400;
+  width: 92%;
+  max-width: 520px;
+  background: rgba(255,255,255,0.99);
+  border-radius: 16px;
+  padding: 40px 44px 36px;
+  box-shadow: 0 8px 48px rgba(30,34,64,0.20), 0 2px 8px rgba(30,34,64,0.10);
+  display: none;
+  opacity: 0;
+  transition: opacity 0.17s, transform 0.17s;
+}
+.ask-modal.open {
+  display: block;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.ask-modal-close {
   position: absolute;
-  top: 20px;
-  right: 24px;
+  top: 14px;
+  right: 16px;
   background: none;
   border: none;
-  color: rgba(255,255,255,0.7);
-  font-size: 28px;
+  box-shadow: none;
+  color: #8892b8;
+  font-size: 20px;
   line-height: 1;
   cursor: pointer;
   padding: 4px 8px;
+  border-radius: 6px;
+  margin: 0;
+  transition: background 0.15s, color 0.15s;
 }
-.mobile-menu-close:hover { color: white; }
-
-/* ===================== EMAILOCTOPUS BUTTON OVERRIDE ===================== */
-.email-signup-wrap button,
-.email-signup-wrap input[type="submit"],
-.email-signup-wrap [type="submit"] {
-  background: #3a5ee8 !important;
-  background-image: none !important;
-  box-shadow: none !important;
-}
-
-/* ===================== ZOOM + EMAIL SECTION ===================== */
-.signup-row {
-  background: var(--cream);
-  padding: 80px 48px;
-  display: flex;
-  gap: 48px;
-  align-items: flex-start;
-  justify-content: center;
+.ask-modal-close:hover {
+  background: rgba(91,124,255,0.10);
+  color: #3a4570;
+  transform: none;
+  box-shadow: none;
 }
 
-.zoom-form-wrap {
-  flex: 1;
-  max-width: 480px;
-}
-
-.email-signup-wrap {
-  flex: 1;
-  max-width: 480px;
-  display: flex;
-  justify-content: center;
-}
-
-.signup-row h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 600;
-  font-size: 1.6em;
-  color: var(--indigo-deep);
-  margin: 0 0 8px;
-}
-
-.signup-row .signup-sub {
+.ask-modal h3 {
+  margin: 0 0 6px;
+  font-size: 1.28em;
+  color: #1a2060;
   font-family: Georgia, serif;
-  font-size: 0.95em;
+  font-weight: bold;
+}
+.ask-modal .ask-subtitle {
+  margin: 0 0 26px;
   color: #5b6490;
+  font-size: 15px;
   line-height: 1.6;
-  margin: 0 0 24px;
+  font-family: Georgia, serif;
 }
 
-.zoom-field {
-  margin-bottom: 16px;
-}
-
-.zoom-field label {
+.ask-field { margin-bottom: 18px; }
+.ask-field label {
   display: block;
-  font-size: 11px;
+  font-size: 11.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-family: Arial, sans-serif;
@@ -806,24 +833,27 @@ footer p {
   font-weight: 600;
   margin-bottom: 7px;
 }
-
-.zoom-field input {
+.ask-field input,
+.ask-field textarea {
   width: 100%;
   padding: 10px 14px;
   font-size: 16px;
   font-family: Georgia, serif;
   color: #2c3256;
-  background: #fff;
+  background: #f4f6ff;
   border: 1.5px solid rgba(91,124,255,0.22);
   border-radius: 8px;
   outline: none;
-  transition: border-color 0.15s;
+  transition: border-color 0.15s, background 0.15s;
+  resize: vertical;
   box-sizing: border-box;
 }
-
-.zoom-field input:focus { border-color: #5b7cff; }
-
-.zoom-field-error {
+.ask-field input:focus,
+.ask-field textarea:focus {
+  border-color: #5b7cff;
+  background: #fff;
+}
+.ask-field-error {
   color: #b03030;
   font-size: 13px;
   font-family: Arial, sans-serif;
@@ -831,336 +861,1074 @@ footer p {
   display: none;
 }
 
-.zoom-submit {
-  width: 100%;
-  padding: 13px 20px;
-  background: #3a5ee8;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  font-family: Georgia, serif;
-  cursor: pointer;
-  transition: background 0.15s, transform 0.15s;
-  margin-top: 4px;
-}
-
-.zoom-submit:hover { background: #2d4ed4; transform: translateY(-1px); }
-.zoom-submit:disabled { opacity: 0.65; cursor: default; transform: none; }
-
-.zoom-success {
-  display: none;
+.ask-success-wrap { text-align: center; padding: 16px 0 4px; }
+.ask-success-circle {
+  width: 58px;
+  height: 58px;
   background: #edfaf3;
-  border: 1.5px solid #2eb870;
-  border-radius: 10px;
-  padding: 24px;
-  text-align: center;
-}
-
-.zoom-success p {
-  font-family: Georgia, serif;
-  font-size: 0.95em;
-  color: #1a4a30;
-  margin: 0 0 12px;
-}
-
-.zoom-success a {
-  display: inline-block;
-  font-family: 'Cinzel', serif;
-  font-size: 13px;
-  letter-spacing: 0.12em;
-  color: white;
-  background: #2eb870;
-  padding: 11px 24px;
-  border-radius: 6px;
-  text-decoration: none;
-  transition: background 0.15s;
-}
-
-.zoom-success a:hover { background: #1a9e55; }
-
-.signup-divider {
-  width: 1px;
-  background: rgba(91,124,255,0.15);
-  align-self: stretch;
-  flex-shrink: 0;
-}
-
-@media (max-width: 860px) {
-  .signup-row {
-    flex-direction: column;
-    align-items: center;
-    gap: 48px;
-    padding: 60px 24px;
-  }
-  .signup-divider { width: 100%; height: 1px; align-self: auto; }
-  .zoom-form-wrap,
-  .email-signup-wrap { max-width: 100%; width: 100%; }
-}
-
-/* ===================== SOCIAL ICONS ===================== */
-.social-icons {
+  border: 2px solid #2eb870;
+  border-radius: 50%;
   display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 28px;
-  margin-bottom: 20px;
+  font-size: 24px;
+  color: #1a7a40;
+  margin: 0 auto 18px;
 }
-
-.social-icons button {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 6px;
-  color: rgba(255,255,255,1);
-  transition: color 0.2s, transform 0.2s;
-  line-height: 0;
-}
-
-.social-icons button:hover {
-  color: var(--gold-light);
-  transform: translateY(-2px);
-}
-
-.social-toast {
-  position: fixed;
-  bottom: 32px;
-  left: 50%;
-  transform: translateX(-50%) translateY(12px);
-  background: rgba(26,32,96,0.96);
-  color: rgba(255,255,255,0.9);
+.ask-success-wrap h4 {
+  margin: 0 0 8px;
+  font-size: 1.15em;
+  color: #1a2060;
   font-family: Georgia, serif;
-  font-size: 14px;
-  padding: 12px 28px;
-  border-radius: 50px;
-  border: 1px solid rgba(201,146,42,0.3);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s, transform 0.2s;
-  z-index: 500;
-  white-space: nowrap;
+}
+.ask-success-wrap p {
+  color: #5b6490;
+  font-size: 15px;
+  margin: 0 0 26px;
+  font-family: Georgia, serif;
 }
 
-.social-toast.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
+@media (max-width: 600px) {
+  .ask-teacher-btn {
+    bottom: 20px;
+    right: 16px;
+    padding: 11px 18px;
+    font-size: 14px;
+  }
+  .ask-modal { padding: 32px 24px 28px; width: 95%; }
 }
 
 </style>
 </head>
+
 <body>
 
-<!-- SKIP LINK -->
-<a class="skip-link" href="#main-content">Skip to main content</a>
+<!-- TOPO BACKGROUND -->
+<div id="topo-bg"></div>
 
-<!-- NAV -->
-<nav id="main-nav" aria-label="Main navigation">
-  <a href="index.html" class="nav-logo-link" aria-label="Living Yoga Wisdom School — home">
-    <img class="nav-logo" src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/logo.png" alt="">
-  </a>
-  <ul class="nav-links">
-    <li><a href="courses.html">Courses</a></li>
-    <li><a href="resources.html">Resources</a></li>
-    <li><a href="contact.html">Contact</a></li>
-    <li><a href="support.html">Support</a></li>
-  </ul>
-  <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+<!-- MOBILE HEADER (phone only) -->
+<div class="mobile-header">
+  <img src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/logo.png" alt="Living Yoga Wisdom School">
+  <button class="mobile-menu-btn" onclick="toggleNav()" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
     <span></span><span></span><span></span>
   </button>
+</div>
+
+<!-- MOBILE DROPDOWN NAV (phone only) -->
+<nav class="mobile-nav" id="mobile-nav" aria-label="Course modules" aria-hidden="true">
+  <div class="mobile-nav-label">Course Modules</div>
+  <a class="lms-btn" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/courses.html" target="_blank" style="margin: 6px 0 10px;">← Back to Courses</a>
+  <button class="active" onclick="show(0)" aria-current="page">Welcome</button>
+  <button onclick="show(1)">Module 7 &#8212; What Is the Lesson?</button>
+  <button onclick="show(2)">Module 8 &#8212; The Utility of Pain</button>
+  <button onclick="show(3)">Module 9 &#8212; Where Am I Investing My Attention Right Now?</button>
+  <button onclick="show(4)">Module 10 &#8212; Training and Directing Attention</button>
+  <button onclick="show(5)">Module 11 &#8212; Conditioning &amp; Transcendence</button>
+  <button onclick="show(6)">Module 12 &#8212; Living the Four Questions</button>
+  <button onclick="show(7)">Discussion</button>
+  <button onclick="show(8)">Up Next</button>
 </nav>
 
-<!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
-  <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu">&#215;</button>
-  <a href="courses.html">Courses</a>
-  <a href="resources.html">Resources</a>
-  <a href="contact.html">Contact</a>
-  <a href="support.html">Support</a>
-</div>
+<div class="container">
 
-<!-- HERO -->
-<section class="hero" aria-label="Welcome to Living Yoga Wisdom School">
-  <div class="hero-bg" aria-hidden="true"></div>
-  <div class="hero-overlay" aria-hidden="true"></div>
-  <div class="hero-content" id="main-content">
-    <p class="hero-eyebrow">Welcome!</p>
-    <img class="hero-lotus" src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/logo.png" alt="Living Yoga Wisdom School" fetchpriority="high">
-    <h1>Living Yoga<br><em>Wisdom School</em></h1>
-    <div class="hero-divider" aria-hidden="true"></div>
-    <p class="hero-tagline">A structured journey into the practice and underpinning philosophy of bhakti yoga.</p>
-    <a href="courses.html" class="btn-primary">Begin Your Journey</a>
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo">
+    <img src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/logo.png" alt="Living Yoga Wisdom School">
   </div>
-
-</section>
-
-<!-- INTRO -->
-<section class="intro" aria-labelledby="intro-heading">
-  <div class="intro-text">
-    <h2 id="intro-heading">What is <em>Living Yoga</em><br>Wisdom School?</h2>
-    <p>Living Yoga Wisdom School offers free online courses in yoga philosophy, also known as Vedanta, with a focus on bhakti yoga, the yoga of love and devotion. They’re open to anyone interested in spiritual life, whether you’re new to these ideas or have been practicing for years, and they build step by step at your own pace.</p>
-  </div>
-  <div class="intro-visual" aria-hidden="true">
-    <div class="intro-circle">
-      <img src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/logo.png" alt="" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<!-- BLOCKS -->
-<section class="blocks" aria-labelledby="blocks-heading">
-  <div class="blocks-inner">
-    <p class="section-eyebrow" aria-hidden="true" style="font-size:17px;">The Curriculum</p>
-    <h2 id="blocks-heading">Nine Blocks.<br>Thirty-Five Courses.</h2>
-    <p class="blocks-subtitle">The full curriculum is organized into nine thematic blocks, each building on the last. Each course is also designed to stand on its own, so feel free to explore in any order.</p>
-    <div class="blocks-grid">
-      <a class="block-card" href="courses.html#block-1-header" style="text-decoration:none;">
-        <p class="block-number">Block 1</p>
-        <h3>Introduction to Bhakti Yoga</h3>
-        <p>The core practices of bhakti and the philosophy behind them—mantra meditation, kirtan, daily habits, and the nature of the Divine.</p>
-      </a>
-      <a class="block-card" href="courses.html#block-2-header" style="text-decoration:none;">
-        <p class="block-number">Block 2</p>
-        <h3>Applied Philosophy I: The Four Questions</h3>
-        <p>A guided reading of Vaisesika Dasa’s <em>The Four Questions</em>, exploring purpose, service, life’s lessons, and attention.</p>
-      </a>
-      <a class="block-card" href="courses.html#block-3-header" style="text-decoration:none;">
-        <p class="block-number">Block 3</p>
-        <h3>Going Deeper into Practice I</h3>
-        <p>Deepening japa, kirtan, the study of wisdom literature, association, and devotional service at a home altar.</p>
-      </a>
-      <a class="block-card" href="courses.html#block-4-header" style="text-decoration:none;">
-        <p class="block-number">Block 4</p>
-        <h3>Philosophy I: The Architecture of Reality</h3>
-        <p>Bhakti’s philosophy in depth—the self, the modes of nature, karma and free will, and engaged living.</p>
-      </a>
-      <a class="block-card" href="courses.html#block-5-header" style="text-decoration:none;">
-        <p class="block-number">Block 5</p>
-        <h3>Applied Philosophy II: The Four Pillars of Dharma</h3>
-        <p>Why certain habits are especially entangling, and how restraint supports clarity, presence, and freedom.</p>
-      </a>
-      <a class="block-card" href="courses.html#block-6-header" style="text-decoration:none;">
-        <p class="block-number">Block 6</p>
-        <h3>Philosophy II: Context, Revelation, and Ultimate Reality</h3>
-        <p>How spiritual knowledge is cultivated and passed down, deeper theology, lineage, and the basis for a reasonable faith.</p>
-      </a>
-      <a class="block-card" href="courses.html#block-7-header" style="text-decoration:none;">
-        <p class="block-number">Block 7</p>
-        <h3>Going Deeper into Practice II</h3>
-        <p>Mentorship, time management, introspection, navigating doubt, staying steady, and sharing bhakti with others.</p>
-      </a>
-      <a class="block-card" href="courses.html#block-8-header" style="text-decoration:none;">
-        <p class="block-number">Block 8</p>
-        <h3>Relationships & Community</h3>
-        <p>Healthy spiritual communities, finding a partner, and building a healthy marriage.</p>
-      </a>
-      <a class="block-card" href="courses.html#block-9-header" style="text-decoration:none;">
-        <p class="block-number">Block 9</p>
-        <h3>Leadership & Service</h3>
-        <p>Leading kirtan, giving class, practical leadership, and starting your own outreach program.</p>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- VIDEO -->
-<section class="video-section" aria-labelledby="video-heading">
-  <div class="video-inner">
-    <p class="section-eyebrow" aria-hidden="true">From the Teacher</p>
-    <h2 id="video-heading">Welcome to Living Yoga Wisdom School!</h2>
-    <div class="video-placeholder" role="img" aria-label="Video coming soon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-        <circle cx="12" cy="12" r="10"/>
-        <polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/>
-      </svg>
-      <span>Video coming soon</span>
-    </div>
-  </div>
-</section>
-
-<!-- ZOOM + EMAIL SIGNUP -->
-<section class="signup-row" aria-label="Weekly study and newsletter">
-
-  <!-- ZOOM FORM -->
-  <div class="zoom-form-wrap">
-    <h3>Join Our Weekly Bhagavad Gita Study</h3>
-    <p class="signup-sub">We meet Tuesdays 8&ndash;9pm Eastern via Zoom. Please let us know who&#8217;s coming:</p>
-
-    <div id="zoom-form-inner">
-      <div class="zoom-field">
-        <label for="zoom-name">Name</label>
-        <input type="text" id="zoom-name" placeholder="Your name" autocomplete="name">
-        <div class="zoom-field-error" id="zoom-name-err">Please enter your name.</div>
-      </div>
-      <button class="zoom-submit" id="zoom-submit" onclick="submitZoomForm()">Link please!</button>
-    </div>
-
-    <div class="zoom-success" id="zoom-success">
-      <p>Here is the link for this week&#8217;s session. We look forward to studying with you!</p>
-      <a href="https://us05web.zoom.us/j/6022737010?pwd=UmVteldiYklORTlNVVNRZ2JMbERWQT09" target="_blank" rel="noopener">Join the Session</a>
-    </div>
-  </div>
-
-  <div class="signup-divider" aria-hidden="true"></div>
-
-  <!-- EMAIL SIGNUP -->
-  <div class="email-signup-wrap">
-    <script async src="https://eocampaign1.com/form/180e4180-6691-11f1-9b22-6bf7162d8b3f.js" data-form="180e4180-6691-11f1-9b22-6bf7162d8b3f"></script>
-  </div>
-
-</section>
-
-<!-- CTA -->
-<section class="cta" aria-labelledby="cta-heading">
-  <div class="cta-inner">
-    <img class="cta-logo" src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/logo.png" alt="" aria-hidden="true" loading="lazy">
-    <h2 id="cta-heading">Ready to Begin?</h2>
-    <p>Start with Block 1 and take your first steps into the living wisdom of bhakti. Each course is self-paced, carefully sequenced, and built to go deep.</p>
-    <a href="courses.html" class="btn-primary">Start Here</a>
-  </div>
-</section>
-
-<!-- DONATE -->
-<div style="background: #0d1130; padding: 24px 48px; text-align: center;">
-  <a href="support.html" style="display:inline-block; font-family:'Cinzel',serif; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.45); text-decoration:none; border: 1px solid rgba(255,255,255,0.25); padding: 10px 28px; border-radius:50px; transition: color 0.2s, border-color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.9)';this.style.borderColor='rgba(255,255,255,0.7)'" onmouseout="this.style.color='rgba(255,255,255,0.45)';this.style.borderColor='rgba(255,255,255,0.25)'">Donate</a>
-</div>
-
-<!-- FOOTER -->
-<footer role="contentinfo">
-  <div class="social-icons">
-    <button onclick="showComingSoon()" aria-label="YouTube">
-      <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
-    </button>
-    <button onclick="showComingSoon()" aria-label="Facebook">
-      <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
-    </button>
-    <button onclick="showComingSoon()" aria-label="Instagram">
-      <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85 0 3.2-.01 3.58-.07 4.85-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07-3.2 0-3.58-.01-4.85-.07-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12c0-3.2.01-3.58.07-4.85C2.38 3.85 3.9 2.31 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.7.07 7.05.01 8.33 0 8.74 0 12c0 3.26.01 3.67.07 4.95.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24c3.26 0 3.67-.01 4.95-.07 4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95 0-3.26-.01-3.67-.07-4.95C23.73 2.71 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32A6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
-    </button>
-  </div>
-  <nav aria-label="Footer navigation">
-    <ul class="footer-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="courses.html">Courses</a></li>
-      <li><a href="resources.html">Resources</a></li>
-      <li><a href="contact.html">Contact</a></li>
-      <li><a href="support.html">Support</a></li>
-    </ul>
+  <a class="lms-btn" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/courses.html" target="_blank" aria-label="Back to Courses">← Back to Courses</a>
+  <div class="nav-label" id="sidebar-nav-label">Course Modules</div>
+  <nav class="module-list" aria-labelledby="sidebar-nav-label">
+    <button class="active" onclick="show(0)" aria-current="page">Welcome</button>
+    <button onclick="show(1)">Module 7 &#8212; What Is the Lesson?</button>
+    <button onclick="show(2)">Module 8 &#8212; The Utility of Pain</button>
+    <button onclick="show(3)">Module 9 &#8212; Where Am I Investing My Attention Right Now?</button>
+    <button onclick="show(4)">Module 10 &#8212; Training and Directing Attention</button>
+    <button onclick="show(5)">Module 11 &#8212; Conditioning &amp; Transcendence</button>
+    <button onclick="show(6)">Module 12 &#8212; Living the Four Questions</button>
+    <button onclick="show(7)">Discussion</button>
+    <button onclick="show(8)">Up Next</button>
   </nav>
-  <p>© 2025 Living Yoga Wisdom School</p>
-</footer>
+</div>
 
-<div class="social-toast" id="social-toast">Coming Soon</div>
+<!-- MAIN CONTENT -->
+<main class="content" id="main-content">
+<div class="content-inner" aria-live="polite" aria-atomic="false">
+
+<!-- ============================================================
+     WELCOME
+     ============================================================ -->
+
+<div class="section active">
+<h1>The Four Questions</h1>
+<p><em>A Framework for Living Intentionally</em></p>
+<h3>PART 2: Lessons and Attention</h3>
+<div class="module-divider"></div>
+<h3>Essential Questions</h3>
+<ul>
+<li>How can difficulty and failure become sources of growth?</li>
+<li>How can a person look for the lesson in a painful experience without minimizing real hurt?</li>
+<li>How does what we pay attention to shape who we become?</li>
+<li>What are the three modes of material nature, and how do practices like mantra meditation help a person rise above them?</li>
+<li>How do the Four Questions work together as a framework for daily life?</li>
+</ul>
+<img class="hero"
+     src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/yoda.jpg"
+     alt="Yoda meme with the caption &#8220;Learn the next two questions of the Four Questions framework you will&#8221;"
+     fetchpriority="high"
+     decoding="async">
+<button onclick="show(1)">Begin Course</button>
+</div>
+
+<!-- ============================================================
+     MODULE 7 &#8212; WHAT IS THE LESSON?
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 7 &#8212; What Is the Lesson?</h2>
+
+<h3>Introduction</h3>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>Instead of asking, &#8220;Why me? Why am I the victim?&#8221; ask, &#8220;What is the lesson?&#8221;</p>
+<p>When you engage in this practice, you&#8217;ll find that your intelligence will be divinely empowered to find the lessons in life&#8217;s events.</p>
+</div>
+
+<p>Much of life is outside our control. We face loss, failure, disappointment, and all manner of difficult and upsetting situations. When these things happen, we often ask some iteration of the question, &#8220;Why is this happening?&#8221; The question &#8220;What is the lesson?&#8221; is more useful because it shifts our perspective from seeing life as something happening to us to seeing life as something from which we can learn. Instead of viewing events only in terms of success or failure, we begin to see them as opportunities to grow in understanding, character, and perspective.</p>
+
+<h3>Your Attitude Determines Your Altitude</h3>
+
+<p>Circumstances do not shape us nearly as much as our response to them. We cannot control everything that happens, but we can control how we respond. Over time, it is these responses, not the events themselves, that shape our character and direction in life.</p>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>Austrian neurologist, psychologist, philosopher, and author Viktor Frankl, who was imprisoned in concentration camps and whose wife and family were killed by the Nazis, wrote, &#8220;Everything can be taken from a man but one thing: the last of the human freedoms&#8212;to choose one&#8217;s attitude in any given set of circumstances, to choose one&#8217;s own way.&#8221; What an uplifting approach to life!</p>
+</div>
+
+<p>Our attitude determines what an experience does to us. The same situation can make one person harder and more bitter, and another more humble and thoughtful. It can narrow one person and expand another. A defensive attitude asks, &#8220;How do I protect myself?&#8221; A receptive attitude asks, &#8220;What is this here to teach me?&#8221;</p>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>Baseball pitcher Jim Abbott was born with only one hand. As a boy, he was rejected by coaches who didn&#8217;t think he could play. When he complained to his father, however, his father replied that the reason why he wasn&#8217;t accepted by coaches wasn&#8217;t because of his physique; it was because he wasn&#8217;t good enough at baseball. In response, Abbott figured out how to maneuver his glove so that he could both pitch and field the ball, and he practiced until he got good enough to make a team. In college he was named the nation&#8217;s best amateur athlete, as a major league professional he threw a no-hitter for the New York Yankees, and went on to have a successful career as a motivational speaker.</p>
+</div>
+
+<p>While these may indeed be extreme cases of perseverance and growth, the principle is the same in ordinary life. We may not face such dramatic challenges, but we all encounter difficulty, frustration, and failure, and these experiences can still teach us if we are willing to learn from them.</p>
+
+<h3>The World Is a Classroom</h3>
+
+<img class="hero"
+     src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/cclass.jpg"
+     alt="Illustration of a teacher at a chalkboard and students at desks, floating among stars and nebulae"
+     loading="lazy"
+     decoding="async">
+
+<p>Once we begin looking for lessons in life, we start to see that different situations teach different things. Relationships teach one set of lessons, difficulties teach another, and service teaches another. When we begin looking for lessons instead of blaming circumstances, life starts to look less like a series of random problems and more like a place designed for learning.</p>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>Classrooms are places dedicated to learning. Students listen and engage in discussion to learn a skill or subject. After leaving the classroom, they put their knowledge to practical use. We can be perpetual students, as life is our teacher. Every circumstance is an opportunity to learn. When we ask, &#8220;What is the lesson?&#8221; the universe becomes our schoolhouse. Whoever passes the tests reaches their highest potential even, or especially, in adversity. And upon graduation we can reach our ultimate destination: unbounded happiness due to our being situated in pure, spiritual consciousness.</p>
+<p>Our present life is not our ultimate destination; it&#8217;s a stopover. While here, we&#8217;re meant to develop impeccable qualities. <em>Srimad-Bhagavatam</em> (11.7.20) teaches that by taking the world as a classroom, we develop the intelligence to learn lessons from all our interactions: &#8220;An intelligent person, expert in perceiving the world around him and in applying sound logic, can achieve real benefit through his own intelligence. Thus sometimes one acts as one&#8217;s own instructing spiritual master.&#8221;</p>
+</div>
+
+<h4 style="color:#2a3580;margin:28px 0 12px;">The Classroom of Relationships</h4>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>There are several different classrooms in the cosmic schoolhouse. In the classroom of relationships, we learn that &#8220;Your mate is your mirror.&#8221; That is, those closest to us often give us feedback that no one else is willing to give. People have difficulty cooperating because each of us has a unique way of seeing the world. To succeed while living and working with others, then, we must be able to tolerate differences of ideas and ways of doing things until we find a way to harmonize them. Then, cooperation is possible. Therefore, for the sake of cooperation, it&#8217;s best to avoid ultimatums. The mind tends to say, &#8220;If I can&#8217;t have it my way, I quit.&#8221; But to consider others&#8217; preferences alongside one&#8217;s own is an enlightened state that yields progress.</p>
+</div>
+
+<h4 style="color:#2a3580;margin:28px 0 12px;">The Classroom of Sacrifice</h4>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>In the classroom of sacrifice students learn that they are dependent on higher forces to survive, let alone fulfill their desires. To think that one deserves something for nothing is delusional. We pay a price for everything, and nothing good comes without sacrifice. Krishna confirms this in the <em>Gita</em> (4.31): &#8220;Without sacrifice one can never live happily in this life or on this planet: what then of the next?&#8221; To make progress one must learn to sacrifice.</p>
+<p>The word sacrifice derives from the Latin sacrificium, which means &#8220;the act of giving up one thing for another.&#8221; Sacrifice also means &#8220;to make sacred.&#8221; The lesson we learn in the classroom of sacrifice is that by giving, we grow. And when we give to the Supreme, our lives become sacred.</p>
+</div>
+
+<h4 style="color:#2a3580;margin:28px 0 12px;">The Classroom of Service</h4>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>Toddlers are by nature self-centered and think only of their own needs. But as they grow and develop, they learn the value of sharing. In &#8220;The Way Children Are,&#8221; the Center for Parenting Education describes how children develop empathy gradually, over time:</p>
+<p>While it may be frustrating to have children who appear to be self-centered, unrelenting, and impulsive, it can be comforting to learn that these traits are typical of the development of all children. It is only over time that children gradually learn:</p>
+<ul>
+<li>that they are not the center of the universe and that other people exist who have feelings and needs that are not necessarily the same as their own;</li>
+<li>that they can and sometimes have to wait before getting or doing what they want;</li>
+<li>that they can gain improved judgment as a result of life experiences.*</li>
+</ul>
+<p>&#8220;Oh look&#8212;she shared a toy!&#8221; a parent might react, seeing their child maturing. &#8220;She&#8217;s growing up!&#8221; Adolescents often volunteer for a cause they believe in&#8212;another sign that they are thinking of the needs of others. First they share with family, then with people of their town, then with others around the world, then they may consider, &#8220;What is the best thing I can do for people everywhere?&#8221; And finally, they may realize how by serving the Supreme, all living entities within the universe are served.</p>
+<p>*<a href="https://centerforparentingeducation.org/library-of-articles/child-development/way-children/" target="_blank">https://centerforparentingeducation.org/library-of-articles/child-development/way-children/</a></p>
+</div>
+
+<h4 style="color:#2a3580;margin:28px 0 12px;">The Classroom of Tolerance</h4>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>A moment of intolerance can ruin one&#8217;s life; a moment of tolerance can change our perspective on life. My friend Vraj, who does conflict resolution for a living, taught me that there is an inverse relationship between emotion and rational thought. When you&#8217;re angry, you don&#8217;t think clearly. The angrier, sadder, or more attached you are, the more your power of discretion decreases.</p>
+<p>When my wife and I first moved to the Bay Area, there was an incident of road rage near our home. A man on a motorcycle got into a dispute with a man driving a pickup truck, and as they were driving, calling each other names, the pickup driver jerked the steering wheel of his truck in the direction of the motorcyclist. The motorcyclist tumbled off his bike and died. The otherwise law-abiding pickup driver, a family man with two kids and a good job, ruined his life as well as the lives of both his and the motorcyclist&#8217;s families. He also affected the lives of the highway patrol, medics, insurance agents, and witnesses. Had he tolerated a minor insult, his life would have been very different, and the motorcyclist would have still been alive. When we practice tolerance, we gain the insight of seeing what might have happened but didn&#8217;t. The more such insight expands in us the wiser and more tolerant we become.</p>
+</div>
+
+<h3>Just Because Things Are Out of Our Control Doesn&#8217;t Mean They&#8217;re Out of Control</h3>
+
+<p>Lack of control is often mistaken for chaos. Many events unfold that are beyond our influence: bodies age, plans unravel, and other people make choices we would not have made. But lack of personal control does not necessarily imply a lack of universal order.</p>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>In life we often get the opposite of what we expect or plan for. When something goes quickly against our plans or expectations, we call it a &#8220;disaster.&#8221; But just because things are out of our control doesn&#8217;t mean they are out of control. According to <em>Sri Isopanishad</em>, the universe and everything in it is <em>purnam</em>, perfectly aligned. The way to align oneself with this universal order&#8212;despite all of life&#8217;s apparent reversals&#8212;is to keep asking, &#8220;What is the lesson?&#8221;</p>
+<p>The questions &#8220;Why me?&#8221; &#8220;Why do I deserve this?&#8221; and &#8220;Why not somebody else?&#8221; compete with &#8220;What is the lesson?&#8221; These competing questions lead us into thinking we are victims. In this way, we blame others as the cause of our woes and miss the lessons we are meant to learn. In the <em>Bhagavad Gita</em> Krishna says that the material realm is a place of miseries. He points out that in the material world difficulties come to everyone, and that we must therefore learn to tolerate them without being disturbed.</p>
+<p>As the saying goes, &#8220;Pain is inevitable; suffering is optional.&#8221; The word suffer comes from the root to carry. In other words, it is our choice whether or not to be carried away by the results of what happens to us in this material world, whether it be happiness or distress.</p>
+</div>
+
+<p>When we understand that we are not in control of everything but that everything can still teach us something, we begin to see life as a process of learning.</p>
+
+<h3>Avoiding the Pitfall of a Victim Mindset</h3>
+
+<p>Real pain, especially from mistreatment or abuse, should never be minimized or ignored. Looking for the lesson in an experience can go hand in hand with acknowledging the hurt and naming harmful behavior for what it is. We can take care of ourselves and protect others while still reflecting on what a situation has to teach us.</p>
+
+<p>At the same time, remaining in a victim mindset tends to keep our attention fixed on what others did wrong and what we cannot control, which makes growth and forgiveness more difficult. Wrongdoing remains wrong, and the shift from &#8220;Why me?&#8221; to &#8220;What is the lesson?&#8221; restores a sense of responsibility for our own growth and direction. We can then process our emotions in healthy ways and move forward without getting stuck in self-pity.</p>
+
+<div class="reflection-box">
+<strong>Reflection</strong>
+<p>Where in your life are you expending emotional energy trying to control outcomes you do not actually govern?</p>
+<p>What might change if you focused only on your response rather than the result?</p>
+</div>
+
+<div class="knowledge-box">
+<strong>Knowledge Check</strong>
+<p>Maya&#8217;s close friend has canceled their plans at the last minute three times this month, most recently on Maya&#8217;s birthday. Maya is hurt and wonders how to apply the question &#8220;What is the lesson?&#8221; Which approach best reflects Module 7?</p>
+<div style="margin-top:12px;">
+<label style="display:block;margin:10px 0;cursor:pointer;"><input type="radio" name="q1" value="A" style="margin-right:10px;">A. &#8220;Remind herself that the material world is full of misery, so there&#8217;s no point in feeling hurt about it.&#8221;</label>
+<label style="display:block;margin:10px 0;cursor:pointer;"><input type="radio" name="q1" value="B" style="margin-right:10px;">B. &#8220;Trust that the cancellations were divinely arranged, so there&#8217;s nothing she needs to say to her friend.&#8221;</label>
+<label style="display:block;margin:10px 0;cursor:pointer;"><input type="radio" name="q1" value="C" style="margin-right:10px;">C. &#8220;Acknowledge that she was hurt, talk honestly with her friend, and reflect on what the experience can teach her.&#8221;</label>
+<label style="display:block;margin:10px 0;cursor:pointer;"><input type="radio" name="q1" value="D" style="margin-right:10px;">D. &#8220;Stay focused on how unfair her friend has been, since her hurt is real and deserves to be taken seriously.&#8221;</label>
+<button type="button" onclick="checkQ1()">Check Answer</button>
+<p id="q1-result" style="margin-top:12px;font-weight:bold;display:none;"></p>
+</div>
+</div>
+
+<button onclick="show(2)">Continue &#8594; Module 8</button>
+</div>
+
+<!-- ============================================================
+     MODULE 8 &#8212; THE UTILITY OF PAIN
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 8 &#8212; The Utility of Pain</h2>
+
+<h3>Be a Learner</h3>
+
+<p>The idea that events may have meaning beyond what we immediately understand is illustrated in the following story from Eastern folklore about a king named Akbar and his advisor Birbal.</p>
+
+<p>Once, there was a king named Akbar who was always accompanied by his expert and trusted chief of staff, Birbal. The king relied on Birbal&#8217;s advice and depended on him to manage his affairs. One day, when Akbar was practicing martial arts with his sword, he accidentally cut off the tip of the little finger of his left hand. In pain, he inquired from Birbal, &#8220;Why has this happened to me?&#8221; Birbal replied, &#8220;It is divine arrangement.&#8221; When the king heard Birbal&#8217;s reply, he became angry and demanded that Birbal recant his statement. &#8220;I am the king!&#8221; he stormed. &#8220;How can such pain and suffering be &#8216;divinely arranged&#8217;?&#8221; But Birbal held to his position, and the king, feeling insulted, ordered him put under house arrest so that he might reconsider his opinion. Birbal did not protest, and said, &#8220;This too is a divine arrangement.&#8221;</p>
+
+<p>A month later, the king went on an excursion into the wilderness, but because Birbal was under arrest, he could not accompany him, as he usually did on such outings. When Akbar was deep in the forest, he was captured by a tribe of tantrics&#8212;ill-advised, demented people who perform human sacrifice, thinking that the act will bring them wealth and power. As the tantrics prepared the king for sacrifice, they noticed that he was missing the tip of his little finger. Since they needed a &#8220;complete human&#8221; for a fruitful sacrifice, they released him. Having narrowly escaped death, the king rode his horse toward his palace, but all the while, he thought about Birbal, how Birbal had deemed the king&#8217;s accidental cutting of his finger to be divine, and now he could see that Birbal was correct.</p>
+
+<p>When he reached his kingdom, Akbar called for Birbal to be released and brought to him. When Birbal arrived, the king embraced him and told him the story of his capture and subsequent release. &#8220;Now I can understand how it was by divine arrangement that I cut my finger,&#8221; he admitted. But one thought lingered in his mind. &#8220;When I put you under house arrest,&#8221; he said to Birbal, &#8220;you didn&#8217;t complain, and you claimed that your arrest was also by divine arrangement. I can now understand how my situation was divinely arranged, but what about yours? You&#8217;ve been languishing in captivity because of my hot-headed decision.&#8221;</p>
+
+<p>&#8220;Please consider, Sire,&#8221; Birbal replied. &#8220;If I had accompanied you on your latest excursion as I usually did, the tantrics would have sacrificed me, since my body is complete. Therefore, now we can both see that your arresting me was also divinely arranged!&#8221;</p>
+
+<p>Stories like this are meant to remind us that we do not see the whole picture. Events that seem unfortunate at the time may later prove beneficial, and events that seem beneficial may later create difficulty. Because our perspective is limited, the wisdom traditions advise us not to become overly disturbed by reversals or overly proud of success, but to continue our duties and try to learn from whatever happens.</p>
+
+<h3>Frustration: The Doorway to Insight</h3>
+
+<img class="hero"
+     src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/insight.jpg"
+     alt="Ornate green arched doorway in a painted palace wall, opening onto a starry night sky"
+     loading="lazy"
+     decoding="async">
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>Frustration often signals a mismatch between expectation and reality.</p>
+<p>Although we don&#8217;t always think of it in this way, frustration&#8212;the feeling of being upset or annoyed, especially when we can&#8217;t change or achieve something&#8212;is a powerful energy that can help us to introspect. The prime cause of frustration is the feeling of losing control. When we have thoughts of how things should be when they don&#8217;t go our way, we might feel anger or a lack of self-esteem. However, if we know how to utilize our frustration, it can not only help us achieve more but through introspection can also serve as a doorway to personal growth.</p>
+<p>When we become aware that we are frustrated, we can note why: matter and spirit are not just at odds with one another; they are polar opposites. When we become aware of this fact, we can manage our expectations. &#8220;Material happiness&#8221; is an oxymoron. As the idiom goes, &#8220;You can&#8217;t get blood from a stone.&#8221; Neither can we get happiness from matter.</p>
+<p>Such awareness helps us apply a principle taught by Stephen Covey about our circle of influence and our circle of concern. Our circle of influence consists of those things in our lives that we can influence or change. Then there is the circle of concern, which is much larger. Trying to adjust matters beyond our circle of influence requires a lot of energy, clutters the mind, and closes the door to insight.</p>
+<p>Frustration is like an unsolved puzzle. When we address it by proceeding methodically but dispassionately, staying within our circle of influence, the pieces will begin to fall into place.</p>
+</div>
+
+<h3>Failure Is the Pillar of Success</h3>
+
+<p>Frustration is often the emotional response to difficulty, but difficulty itself is not the enemy. In fact, many of our greatest improvements come through repeated failure and persistence.</p>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>Best-selling author Kyle Maynard, an ESPY-award-winning mixed-martial-arts athlete known as the first quadruple amputee to reach the summits of Mount Kilimanjaro and Mount Aconcagua without the aid of prosthetics, reflected on his failures:</p>
+<p>It&#8217;s almost more difficult to think of a time when an apparent failure didn&#8217;t set me up for later success. Failure is inextricably connected to any major success I&#8217;ve ever had. My favorite failure was my earliest. My Grandma Betty had this dark green jar she used to ask me to get sugar out of, except the catch was, as an amputee, I used both arms to grip things, and I could only fit one arm inside the jar. I&#8217;d sit there for hours, repeatedly failing to balance the scoop on my one arm. I&#8217;d get it right to the edge then lose it. After 50 more tries, I&#8217;d get it back near the top before I&#8217;d lose it again. Eventually, and sometimes to my surprise, I&#8217;d succeed. It not only helped with my dexterity and focus, but it also helped build my will. The best way I can describe the feeling is a Finnish word, sisu&#8212;the mental strength to continue to try even after you feel you&#8217;ve reached the limits of your abilities. I don&#8217;t think failure is sometimes part of the process&#8212;it always is. When you feel you can&#8217;t go on, know that you&#8217;re just getting started.</p>
+<p>There&#8217;s a seed of success in failure. To water that seed is to ask, &#8220;What is the lesson?&#8221;</p>
+</div>
+
+<div class="takeaways-box">
+<strong>Key Takeaways</strong>
+<ul>
+<li>The universe is a cosmic schoolhouse.</li>
+<li>Just because things are out of my control doesn&#8217;t mean they&#8217;re out of control.</li>
+<li>Be a learner, not a victim.</li>
+<li>Problems are our friends.</li>
+<li>Failure is the pillar of success.</li>
+</ul>
+</div>
+
+<div class="reflection-box">
+<strong>Application</strong>
+<p>Think about a challenging time in your life. It could be something with which you&#8217;ve been struggling, or something from your past. Jot down what happened and how it affected you emotionally. If you believe that you acted in an improper way, write that down too. Getting these things out of your mind and onto paper will give you some objective clarity.</p>
+<p>Now ask yourself our third question: &#8220;What is the lesson?&#8221; Come up with as many different lessons as possible.</p>
+</div>
+
+<button onclick="show(3)">Continue &#8594; Module 9</button>
+</div>
+
+<!-- ============================================================
+     MODULE 9 &#8212; WHERE AM I INVESTING MY ATTENTION RIGHT NOW?
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 9 &#8212; Where Am I Investing My Attention Right Now?</h2>
+
+<h3>Attention Determines Destination</h3>
+
+<p>The fourth question, &#8220;Where am I investing my attention right now?&#8221; brings the focus into the present moment. The other questions help us think about purpose, service, and how to interpret our experiences, but this question asks what we are actually focusing on right now in any given moment. The idea is our life is shaped less by what we intend to do and more by what we repeatedly give our attention to.</p>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>If we keep asking, &#8220;What is the best investment of my attention right now?&#8221; we re-align with the only point at which we have power&#8212;the present moment.</p>
+<p>This question, &#8220;Where am I investing my attention right now?&#8221; contains two particularly important words: The verb investing evokes an awareness of the fact that my attention is valuable, and the noun attention contains the root ten, meaning to stretch. In attending to something, you stretch toward that object, creating a connection, like a tendon connects muscles to bones in the body. So, attention is the active direction of the mind upon some object or topic.</p>
+<p>Giving something attention is making an investment in it, putting energy into it, and as we all know, different investments bring about different outcomes.</p>
+</div>
+
+<h3>&#8220;Where Attention Goes, Energy Flows&#8221;</h3>
+
+<img class="hero"
+     src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/cell.jpg"
+     alt="Close-up of tattooed hands holding a smartphone"
+     loading="lazy"
+     decoding="async">
+
+<p style="font-size:14px;color:#8892b8;margin-top:-14px;">Photo by <a href="https://unsplash.com/@oyeritesh?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" style="color:#8892b8;">Ritesh Raj</a> on <a href="https://unsplash.com/photos/person-holding-silver-iphone-6-oeJfOEJ44ok?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" style="color:#8892b8;">Unsplash</a></p>
+
+<p>The yoga teachings repeatedly explain that we are conscious beings, not just physical bodies. This is worth repeating because many of the practices and ideas in spiritual life only make sense if this point is understood. The teachings describe us as small sparks of a greater conscious source, just as sparks come from a fire and share the same nature as the fire. Because we are conscious beings, one of our most important freedoms is the ability to decide where we place our attention.</p>
+
+<p>From moment to moment, we are always directing our attention toward <em>something</em>&#8212;our consciousness doesn&#8217;t ever really &#8220;turn off.&#8221; This means that, in a very real sense, we are always directing our own development through what we pay attention to. Many people do not think much about this and instead allow habit, social norms, entertainment, anxiety, or routine to decide where their attention goes.</p>
+
+<p>When attention is left on autopilot, we may end up with a consciousness that isn&#8217;t really compatible with our true desires. For example, I may end up addicted to doomscrolling or some silly cell phone game or whatever. I may wish I didn&#8217;t invest so much of my time in these things but really struggle to break the habit. In other words, we might not realize how consequential this actually is: where am I placing my attention right now?</p>
+
+<p>Part of the problem is it&#8217;s often easier to follow habit than to think carefully about what we are doing and why we are doing it. We tend to surround ourselves with people, media, and environments that reinforce our existing habits, whether those habits help us grow or keep us stuck. But we are not powerless. We may not control everything that happens in life, but we do have significant influence over what we repeatedly think about, focus on, and give our attention to. Increased awareness of these facts is a great first step toward making sustainable changes in our lives.</p>
+
+<p>The yoga teachings explain that attention is not neutral. Whatever we repeatedly think about and focus on becomes stronger in our mind and character. If we repeatedly dwell on resentment, resentment grows. If we repeatedly dwell on fear, fear grows. If we repeatedly focus on gratitude, gratitude grows. If we regularly focus on spiritual sound, wisdom, and service, those qualities grow within us. In this way, where attention goes, energy follows.</p>
+
+<h3>Our Power Is Always in the Present Moment</h3>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>We can only act in the present moment, even though our minds constantly project into the future. Imagining what might happen does not give us control over it; real power lies in what we choose to do right now. Living in &#8220;preparation mode&#8221; means focusing fully on the step in front of you, trusting that careful attention to the present naturally shapes a better future. Just as cooking requires completing one essential step at a time, every meaningful outcome in life unfolds through a process. When you invest your attention in what is most important in this moment, you reduce anxiety about what&#8217;s ahead and gain confidence that you are doing what you can. Your power is always in the present&#8212;the only place where growth, progress, and clarity are actually possible.</p>
+</div>
+
+<h3>From Mindlessness to Mindfulness</h3>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>We often perform activities without being consciously aware of what we&#8217;re doing. Have you ever met someone and just seconds later forgotten their name? The yoga texts tell us that by practice, we can learn to fix our attention. The flood of distractions in the modern age, however, makes fixing our attention difficult.</p>
+<p>Mantra meditation can rescue us from the river of bothersome distractions and allow us to taste the happiness of a higher perspective. When we keep asking ourselves where we are investing our attention, we come to see that we are more powerful than we might have thought. A daily practice of mantra meditation can help us not only to build our attention muscle but also to feel pleasure within.</p>
+</div>
+
+<h3>Setting Our Purpose</h3>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>The wisdom literatures recommend that we set a <em>sankalpa</em>, a purpose or intention, before starting anything important. The word <em>sankalpa</em> means to solemnly formulate one&#8217;s intention, especially verbally or in writing. A <em>sankalpa</em> can also be called an affirmation&#8212;a positive, self-directed statement that affirms our goal. <em>Sadhus</em> typically verbalize their <em>sankalpas</em> first thing in the morning upon awakening. One such <em>sankalpa</em> is a verse that says, &#8220;I am not my body or mind; I am a spiritual being, a servant of the servant of the Supreme.&#8221;</p>
+</div>
+
+<div class="reflection-box">
+<strong>Application</strong>
+<p>If someone looked at your bank account, your screen-time log, and your calendar, they could get a fairly accurate picture of where you are in life and where you are heading. These three things reveal what you invest your money in, what you invest your time in, and what you invest your attention in. Together, they quietly shape the direction of your life.</p>
+<p>One practical way to take control of this direction is to develop the habit of asking the Fourth Question at natural transition points during the day&#8212;before opening your phone, before beginning a task, before responding in conversation, or before starting your spiritual practices. These small pauses create space between impulse and action and help you place your attention intentionally rather than automatically. Over time, this habit changes not only how you spend your moments, but the direction in which your life is moving.</p>
+</div>
+
+<button onclick="show(4)">Continue &#8594; Module 10</button>
+</div>
+
+<!-- ============================================================
+     MODULE 10 &#8212; TRAINING AND DIRECTING ATTENTION
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 10 &#8212; Training and Directing Attention</h2>
+
+<h3>Full Attention &#8212; The Secret to Quality Relationships</h3>
+
+<img class="hero"
+     src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/bench.jpg"
+     alt="Two people sitting side by side on a park bench among autumn trees"
+     loading="lazy"
+     decoding="async">
+
+<p style="font-size:14px;color:#8892b8;margin-top:-14px;">Photo by <a href="https://unsplash.com/@my_perspective?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" style="color:#8892b8;">Stephanie Barbour</a> on <a href="https://unsplash.com/photos/a-couple-sitting-on-a-bench-T3WIvhGcXHc?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" style="color:#8892b8;">Unsplash</a></p>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>How we utilize our attention also affects our relationships. Improving the quality of our relationships can be as simple as giving full attention to other persons. In any relationship, our attention is our most valuable asset. How do you feel when you are trying to tell a friend something important and they only half-listen because they are busily scrolling on their phone? Not very good, right? Even a tiny diversion of attention can have a big impact. If you look at your watch when you&#8217;re talking with someone, they will notice and might even take it as a sign that you don&#8217;t care about what they have to say. Conversely, if we make it a point to give our friends, family, or anyone else our full attention, they&#8217;ll notice that too.</p>
+<p>Once, when I was at a conference, I was sitting by myself during a break collecting my thoughts and enjoying a little peace when a colleague approached me, enthusiastic to share his realizations from the meetings. I was tired and wasn&#8217;t in the mood to talk, but then I remembered the power of attention and its consequences. So instead of giving him only half my attention, I turned my chair to face him and deliberately gave him my full attention. He was happy and expressed his gratitude, and we became friends and remain so to this day&#8212;simply because I decided to give him my full attention that one time.</p>
+<p>The quality of attention we give to people&#8212;to all living beings&#8212;determines the quality of our relationships with them. And purposeful, undivided attention conveys the message &#8220;I care.&#8221;</p>
+</div>
+
+<h3>Your Attention Portfolio</h3>
+
+<img class="hero"
+     src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/precious.jpg"
+     alt="Neon sign on the side of a building reading &#8220;Time is precious.&#8221;"
+     loading="lazy"
+     decoding="async">
+
+<p style="font-size:14px;color:#8892b8;margin-top:-14px;">Photo by <a href="https://unsplash.com/@bfabula?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" style="color:#8892b8;">Jose Fabula</a> on <a href="https://unsplash.com/photos/a-neon-sign-that-reads-time-is-precious-5SpGSYPSqDI?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText" target="_blank" style="color:#8892b8;">Unsplash</a></p>
+
+<h4 style="color:#2a3580;margin:28px 0 12px;">Return on Attention (ROA)</h4>
+
+<p>Economic theory calls money &#8220;dollar votes,&#8221; but our most consequential vote is cast through attention. This is how we &#8220;pay attention.&#8221; Whatever we focus on compounds, and there is always an opportunity cost: there&#8217;s a million and one other things we could have been doing with our time.</p>
+
+<p>Return on Attention (ROA) functions like Return on Investment (ROI). Some investments yield more than others. Attention given regularly to a worthy aim produces extraordinary results; compounding interest is the eighth wonder of the world! But when we invest primarily in impermanent things, we receive diminishing returns. They are here today and gone tomorrow. Even a small daily investment in spiritual practice, however, compounds exponentially. It produces enduring inner wealth. As the <em>Gita</em> (2.40) states: &#8220;In this endeavor there is no loss or diminution, and a little advancement on this path can protect one from the most dangerous type of fear.&#8221; Unlike material gain, these returns never depreciate.</p>
+
+<p>This principle became vivid in an encounter with a dying man in Washington, DC. He had not been serious about spiritual life, but when he became terminally ill, he felt urgency to use his remaining days wisely. He asked for guidance. He began mantra meditation and prayer. From his bed, he decided to donate money to a spiritual community. Yet as he wrote the check, he paused and admitted with visible pain that he had spent his entire life absorbed in earning and accumulating wealth for himself. Giving, even a small portion, felt unnatural. He was not used to it.</p>
+
+<p>That moment illustrated a sobering truth. The <em>Bhagavad Gita</em> emphasizes leaving this world in the right state of consciousness. As Krishna explains (8.6), our final state reflects how we have invested our energy throughout life. A selfless, spiritually oriented heart does not appear at the last minute. It is developed gradually through repeated investment in transcendental practice.</p>
+
+<h4 style="color:#2a3580;margin:28px 0 12px;">Direct Your Attention Wisely</h4>
+
+<p>When attention is absorbed in lower stimuli, the mind becomes attached and pays the price in anxiety, frustration, and anger. Attachment breeds craving; unfulfilled craving leads to agitation and confusion. As Krishna explains (BG 2.62), dwelling on sense objects creates attachment (<em>sanga</em>)&#8212;we &#8220;stick&#8221; to whatever we mentally invest in, whether possessions, cultural identities, sports teams, or ideas. Ownership isn&#8217;t required: sustained contemplation is enough to bind our consciousness.</p>
+
+<p>By contrast, directing attention toward disciplined spiritual practice like mantra meditation, hearing wisdom literature, and regulating the senses produces clarity, peace, and wisdom. Attention determines our attachments, and our attachments determine our experience. Remember, where attention goes, energy flows.</p>
+
+<h4 style="color:#2a3580;margin:28px 0 12px;">The Main Thing Is to Keep the Main Thing the Main Thing</h4>
+
+<p>To keep the main thing central, we must understand what we are. The wisdom texts describe reality as composed of two energies: inert matter and conscious spirit. Krishna explains in the <em>Gita</em> (7.4&#8211;5) that matter includes both gross elements&#8212;earth, water, fire, air, ether&#8212;and subtle elements&#8212;mind, intelligence, and false ego. Above all of these is the conscious self, the <em>atma</em>, which animates and activates the body. We are not the body or mind; we are the superior conscious principle that illumines them.</p>
+
+<p>Patanjali, the author of the <em>Yoga Sutras</em>, echoes this distinction, describing the conscious being as the seer, separate from the body and mind. Without the conscious self, the body and mind are inert; with it, they appear alive.</p>
+
+<p>Stephen Covey writes, &#8220;The main thing is to keep the main thing the main thing.&#8221; In spiritual life, the main thing is self-realization, recognizing that we are distinct from matter, and meditation on the Supreme. The texts explain that Krishna pervades creation and resides within the heart as the Superself. The individual self and the Superself are compared to two birds in the same tree. By fixing attention on the Superself one attains the highest realization and the greatest return on attention.</p>
+
+<h4 style="color:#2a3580;margin:28px 0 12px;">Your Level of Contentment Depends on Your Content</h4>
+
+<p><em>Bhagavad Gita</em> teaches that the subtle body consists of mind (<em>manas</em>), intelligence (<em>buddhi</em>), and false ego (<em>ahankara</em>). Together, they function like a storage cloud, holding impressions (<em>samskaras</em>) gathered through the senses. These impressions are formed in this life and previous ones, and they shape our tendencies, talents, and predispositions. The subtle body carries them forward even as the gross body changes.</p>
+
+<p>Every sensory input leaves a trace, influencing what we think, say, and do. This chain of action and consequence is karma: impressions create patterns, and patterns produce outcomes over time.</p>
+
+<p>Recognizing this, ancient yogis guarded their senses carefully. They understood the mind to be as sensitive as the eye, easily disturbed by even slight impurities. Because whatever enters consciousness remains and exerts influence, they were deliberate about preventing degrading impressions from taking root and disciplined about keeping the mind clear.</p>
+
+<p>The content we consume reliably dictates the contents of our consciousness, and the contents of our consciousness reliably determine our degree of contentment. This fourth question encourages us to regularly monitor, &#8220;What the heck am I putting in here anyway?&#8221;</p>
+
+<h4 style="color:#2a3580;margin:28px 0 12px;">Fortify Yourself &#8212; Cultivate Inner Happiness</h4>
+
+<p>We cannot withdraw from the world or avoid all negativity, so we must fortify ourselves internally. Spiritual strength does not arise just from resisting lower inputs. Those who cultivate daily spiritual practice develop inner fulfillment and clarity. Without that higher taste, the mind becomes shaped by whatever it consumes.</p>
+
+<p>Fortification means:</p>
+
+<ul>
+<li>Regular, attentive study of wisdom literature</li>
+<li>Intentional chanting of the maha-mantra</li>
+<li>Uplifting association with fellow practitioners</li>
+<li>Service engagements that help share spiritual knowledge</li>
+</ul>
+
+<p>Inner happiness is cultivated through consistent attention investment in transcendence.</p>
+
+<h3>Ricky &amp; His Mice</h3>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>As the saying goes, &#8220;We are what we eat.&#8221; Similarly, the mind transforms according to what we feed it. For his fifth-grade science-fair project, another of my childhood friends, Ricky Masanno, wanted to test the importance of what we eat. He fed one mouse junk food and another mouse the same amount of nutritious food. After three months, the mouse who ate the junk food looked like a skinny runt, the well-fed one like an Olympic athlete.</p>
+<p>That&#8217;s how the mind is. If we feed our mind with low vibrations&#8212;negative thoughts and petty desires&#8212;it becomes malnourished, but if we fortify it by adopting a healthy spiritual diet, regularly feeding it spiritual sound in the form of mantra and wisdom, the mind becomes strong.</p>
+</div>
+
+<div class="reflection-box">
+<strong>Reflection</strong>
+<p>Consider the activities that receive most of your attention each week. What do you get back from them? Which activities produce clarity, steadiness, and growth, and which produce agitation, distraction, or dullness? This helps reveal your current return on attention.</p>
+</div>
+
+<button onclick="show(5)">Continue &#8594; Module 11</button>
+</div>
+
+<!-- ============================================================
+     MODULE 11 &#8212; CONDITIONING &amp; TRANSCENDENCE
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 11 &#8212; Conditioning &amp; Transcendence</h2>
+
+<h3>The Three Modes of Material Nature</h3>
+
+<p>The wisdom texts explain that material nature operates through three fundamental qualities, called <em>gunas</em>. Think of them like primary colors. Just as red, blue, and yellow combine to produce countless shades, these three modes blend in varying proportions to shape every material experience&#8212;our moods, motivations, habits, and perceptions.</p>
+
+<p>These modes are always in motion. At any given moment, the mind is influenced predominantly by one of them, depending on what we repeatedly expose ourselves to. As the <em>Gita</em> (13.22) explains, our involvement in uplifting or degrading situations arises from our association with material nature. What we feed the mind matters. In bhakti, we understand that the mind can become either our best friend or our worst enemy. Refining the mind begins with recognizing which mode is influencing us.</p>
+
+<h4 style="color:#2a3580;margin:28px 0 12px;"><em>Sattva</em> &#8212; Goodness</h4>
+
+<p><em>Sattva</em> is clarity, steadiness, and wisdom. In this mode, a person acts from duty rather than greed, remains balanced in success and failure, sees the unity of living beings, and finds quiet satisfaction in selfless service. The mind is calm, thoughtful, and receptive to spiritual insight.</p>
+
+<h4 style="color:#2a3580;margin:28px 0 12px;"><em>Rajas</em> &#8212; Passion</h4>
+
+<p><em>Rajas</em> is restless activity and desire. It drives ambition, comparison, and attachment to results. In <em>rajas</em>, happiness rises and falls with achievement and recognition. The mind is busy, competitive, and easily agitated.</p>
+
+<h4 style="color:#2a3580;margin:28px 0 12px;"><em>Tamas</em> &#8212; Ignorance</h4>
+
+<p><em>Tamas</em> is inertia and confusion. It appears as procrastination, fatalism, laziness, fear, or cynicism. Taken to extremes, the mode of ignorance results in hatred, senseless violence, and the like.</p>
+
+<p>These modes mix constantly, and there is always competition between them. In any given moment, our attention is absorbed in something predominated by one of these modes. They function like a continuum. For example, I might be doing something good but for passionate reasons, which averages out somewhere in the middle.</p>
+
+<p>My consciousness as a whole falls somewhere in this continuum, too: if I were to account for where my attention went in every moment of a given day, it would average out somewhere on this scale. One day I may be off my game and fall somewhere in the lower modes, and another day I may be spiritually fit and situated squarely in the mode of goodness. We can apply this same principle to longer periods of time as well: a month, a season, a year, a decade, or even a lifetime.</p>
+
+<img class="hero"
+     src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/images/color.jpg"
+     alt="Vintage color-instruction chart: a triangle in which red, yellow and blue blend into secondary and tertiary colors"
+     loading="lazy"
+     decoding="async">
+
+<p style="font-size:14px;color:#8892b8;margin-top:-14px;"><a href="https://commons.wikimedia.org/wiki/File:Priced_catalogue_of_artists%27_materials_-_supplies_for_oil_painting,_water_color_painting,_china_painting_and_drawing_materials_for_architects_and_engineers,_manual_training_schools_and_colleges._(14774366734).jpg" target="_blank" style="color:#8892b8;">Internet Archive Book Images</a>, No restrictions, via Wikimedia Commons</p>
+
+<h3>Know Your Modes</h3>
+
+<p>I can usually tell which mode has the upper hand by how I&#8217;m acting. In ignorance (<em>tamas</em>), I put things off and nothing seems worth the effort. In passion (<em>rajas</em>), I&#8217;m restless and always after the next thing. In goodness (<em>sattva</em>), I&#8217;m steady and do what needs doing.</p>
+
+<p>We naturally seek pleasure in the mode that predominates our current state of conditioning. The mind tends to crave what it is used to consuming. That is why attention matters so much. Repeated exposure deepens this conditioning.</p>
+
+<p>Actually the goal of bhakti is to transcend even goodness itself. As Krishna explains in the <em>Gita</em> (14.26), steady devotional service lifts one beyond the modes of material nature altogether. And absorbing ourselves in transcendental activity quickly lifts us out of the lower modes. In other words, regular investment in devotional service allows us to replace bad habits relatively easily.</p>
+
+<p>Modern addiction research confirms how repetition wires the brain. Bhakti acknowledges the same principle: attachment is natural to conscious beings. The solution is not detachment alone, but reattachment to higher engagements. When we experience a deeper, steadier happiness through spiritual practice, lower tastes begin to lose their grip. The mind, once reactive and restless, gradually becomes an ally.</p>
+
+<p>And that shift can begin with something simple: choosing what we allow into our consciousness in any given moment. Look for the small wins: little drops of water wear away the stone.</p>
+
+<h3>Ascend, Then Transcend</h3>
+
+<p>As awareness of consequences grows, we refine our priorities and improve our investment of attention&#8212;especially through deliberation, good association, and the practice of <em>bhakti yoga</em>.</p>
+
+<p>Our true nature is to experience transcendental happiness. The key is recognizing where lasting pleasure resides and consciously directing attention there. It begins with a simple question: Where am I investing my attention right now?</p>
+
+<p>One who transcends the modes becomes steadily joyful, grounded in pure consciousness. Such a person relates to possessions and relationships with gratitude, seeing them as gifts from the Divine rather than sources of identity or control. Conscious investment of attention determines whether we remain conditioned or become free.</p>
+
+<h3>Fix Our Attention by Making a Vow</h3>
+
+<div class="quote-box">
+<strong>Quote</strong>
+<p>Since the quality of our determination comes from the material modes we have acquired, those who want to remain steady in their determination should cultivate the mode of goodness. When our food, association, music&#8212;all our choices&#8212;are in goodness, we naturally feel determined.</p>
+<p>One way to be fixed in goodness is to make a vow. The mind is constantly running off in all directions, and a vow can help us fix and properly invest our attention. For instance, we can make a vow to chant a certain number of mantras every day. This is called <em>sankhya-purvaka</em>, which means &#8220;numerical strength.&#8221; If you set a goal for the number of mantras you recite every day and stick to it, the effect will be more substantial, similar to how a doctor might prescribe a medicine and say, &#8220;Here&#8217;s ten days&#8217; worth. Take two a day, and make sure you take them all even if you start to feel better.&#8221;</p>
+<p>Setting a numerical vow for our practices helps tame the mind, because once we make a vow, the regularity of our practice becomes fixed and not dependent on the mind&#8217;s whims. Some days, when we are in tune, we&#8217;ll think, &#8220;This vow was a great idea,&#8221; and we&#8217;ll be happy and inspired to complete the practice. Other days, our mind may think, &#8220;I&#8217;m not really into this,&#8221; but because of our vow, we&#8217;ll be able to stick to our practice. When the mind is defiant, the intelligence kicks in and says, &#8220;We made this vow for a reason, and we&#8217;re going to stick to it.&#8221; By keeping a vow, we develop spiritual strength, which enables us to resist the mind&#8217;s various whimsies and temptations.</p>
+</div>
+
+<div class="takeaways-box">
+<strong>Key Takeaways</strong>
+<ul>
+<li>Where attention goes, energy flows.</li>
+<li>By deliberating, you become more deliberate in your actions.</li>
+<li>Invest your attention wisely to maximize your return on attention (ROA).</li>
+<li>Your level of contentment depends on your content.</li>
+<li>Practice mantra meditation to transcend the material modes and feel inner happiness.</li>
+</ul>
+</div>
+
+<button onclick="show(6)">Continue &#8594; Module 12</button>
+</div>
+
+<!-- ============================================================
+     MODULE 12 &#8212; LIVING THE FOUR QUESTIONS
+     ============================================================ -->
+
+<div class="section">
+<h2>Module 12 &#8212; Living the Four Questions</h2>
+
+<p>Throughout this course, we have explored four questions that together form a framework for living thoughtfully and intentionally. These questions are not meant to be answered once and then set aside. They are meant to be asked repeatedly, in different situations, relationships, and stages of life. Over time, they begin to shape how we make decisions, how we interpret experiences, how we relate to others, and how we direct our attention.</p>
+
+<p>Each question addresses a different aspect of life. The question of purpose gives direction. The question of service gives action. The question of lessons gives perspective. The question of attention gives control. When these four questions are asked regularly, life becomes less reactive and more intentional. Instead of drifting according to habit, pressure, or circumstance, we begin to live with awareness, responsibility, and direction.</p>
+
+<h3>Summary of the Four Questions</h3>
+
+<ul>
+<li><strong>What is my purpose?</strong>
+<ul>
+<li>This question gives direction to life. It reminds us that life is not just about survival, comfort, or achievement, but about aligning our life with a higher purpose and living intentionally rather than accidentally.</li>
+</ul></li>
+<li><strong>How can I be of service?</strong>
+<ul>
+<li>This question translates purpose into action. It shifts our focus from what we can get from the world to what we can contribute, and it transforms work, relationships, and responsibilities into meaningful service.</li>
+</ul></li>
+<li><strong>What is the lesson?</strong>
+<ul>
+<li>This question gives perspective. It helps us interpret both success and difficulty as opportunities for growth, learning, and refinement rather than as random events or personal injustices.</li>
+</ul></li>
+<li><strong>Where am I investing my attention right now?</strong>
+<ul>
+<li>This question gives control. It reminds us that our attention shapes our habits, our character, and ultimately the direction of our life. Where attention goes, life follows.</li>
+</ul></li>
+</ul>
+
+<p>These questions do not remove difficulty from life, but they change how we move through difficulty. They do not eliminate responsibility, but they give responsibility meaning. They do not stop the mind from wandering, but they give us a way to bring it back. They do not answer every question in life, but they help us ask better ones and live better answers.</p>
+
+<button onclick="show(7)">Continue &#8594;</button>
+</div>
+
+<!-- ============================================================
+     DISCUSSION
+     ============================================================ -->
+
+<div class="section">
+<h2>Discussion</h2>
+
+<div class="discussion-box">
+<strong>Discussion</strong>
+<p>Please reflect on one or two key insights from the course&#8212;something that challenged or clarified your understanding&#8212;and briefly explain why it stood out. Post your response in the discussion box below, then read a few peers&#8217; reflections and respond thoughtfully to at least one.</p>
+</div>
+
+<script src="https://giscus.app/client.js"
+        data-repo="Nimai-Delaware/Living-Yoga-Wisdom-School"
+        data-repo-id="R_kgDOSJ4pig"
+        data-category="General"
+        data-category-id="DIC_kwDOSJ4pis4C99qn"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        crossorigin="anonymous"
+        async>
+</script>
+
+<button onclick="show(8)">Continue &#8594;</button>
+</div>
+
+<!-- ============================================================
+     UP NEXT
+     ============================================================ -->
+
+<div class="section">
+<h2>Up Next</h2>
+
+<div class="upnext-box">
+<strong>In <em>Going Deeper into the Practice I: From Inspiration to Transformation</em></strong>
+<p>The Four Questions focused on developing a helpful mindset for spiritual life. The next block will move from mindset into practice, exploring the daily activities and disciplines that help stabilize attention, deepen understanding, and gradually transform one&#8217;s consciousness.</p>
+</div>
+
+<div id="lyws-feedback" data-course="Course 7: The Four Questions Part 2"></div>
+
+<div style="background:#f4f4f6;border-left:4px solid #aaaabb;padding:20px 24px;margin:24px 0;border-radius:10px;font-size:19px;">
+<strong style="display:block;margin-bottom:8px;font-size:12.5px;letter-spacing:0.1em;text-transform:uppercase;font-family:Arial,sans-serif;color:#666680;">Works Cited</strong>
+<p>Vai&#347;e&#7779;ika D&#257;sa. <em>The Four Questions: A Pathway to Inner Peace</em>. Alachua, FL: Bhaktivedanta Book Trust, 2024.</p>
+</div>
+
+<a class="lms-btn-large" href="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/courses.html" target="_blank">&#8592; Back to Courses</a>
+</div>
+
+
+</div>
+</main>
+</div>
 
 <script>
-async function submitZoomForm() {
-  const nameEl = document.getElementById('zoom-name');
-  const nameErr = document.getElementById('zoom-name-err');
 
-  if (!nameEl.value.trim()) {
-    nameErr.style.display = 'block'; return;
-  } else { nameErr.style.display = 'none'; }
+/* ============================================================
+   MATCHING ACTIVITY DATA
+   To populate a matching activity, edit the object below.
+   - descriptions: array of description strings (left column)
+   - options: array of answer strings shown in the bank (right column)
+   - correct: array of accepted answer strings for each description
+              (can be multiple per description)
+   - generalFeedback: shown after Check Answers
+   - detailedFeedback: array of {desc, accepted, explanation} for each row
+   ============================================================ */
+const MATCHING_DATA = {};
 
-  const btn = document.getElementById('zoom-submit');
+/* ============================================================
+   MATCHING ENGINE — do not edit below this line
+   ============================================================ */
+const matchingState = {};
+
+function initMatching(id) {
+  const data = MATCHING_DATA[id];
+  if (!data) return;
+  matchingState[id] = { answers: new Array(data.descriptions.length).fill(null), dragValue: null, selectedRow: null };
+
+  const rowsEl = document.getElementById(id + '-rows');
+  if (!rowsEl) return;
+  const bankEl = rowsEl.closest('.matching-workspace').querySelector('.matching-bank');
+
+  // Clear any previously injected content (for reset)
+  rowsEl.innerHTML = '';
+  // Remove chips but keep label
+  Array.from(bankEl.children).forEach(c => { if (!c.classList.contains('matching-bank-label')) c.remove(); });
+
+  // Build description rows
+  data.descriptions.forEach((desc, i) => {
+    const row = document.createElement('div');
+    row.className = 'matching-row';
+
+    const descEl = document.createElement('div');
+    descEl.className = 'matching-description';
+    descEl.textContent = desc;
+
+    const drop = document.createElement('div');
+    drop.className = 'matching-drop-zone';
+    drop.dataset.index = i;
+    drop.textContent = 'Drop here';
+    drop.setAttribute('aria-label', 'Drop zone for: ' + desc);
+
+    // Drag-and-drop events
+    drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('drag-over'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('drag-over'));
+    drop.addEventListener('drop', e => {
+      e.preventDefault();
+      drop.classList.remove('drag-over');
+      const val = matchingState[id].dragValue;
+      if (val) setAnswer(id, i, val);
+    });
+
+    // Click-to-select flow
+    drop.addEventListener('click', () => {
+      const sel = matchingState[id].selectedRow;
+      if (sel !== null && sel !== i) {
+        // clicking a different drop zone while one is selected: deselect
+        clearRowSelection(id);
+      } else if (matchingState[id].answers[i]) {
+        clearAnswer(id, i);
+      }
+    });
+
+    row.appendChild(descEl);
+    row.appendChild(drop);
+    rowsEl.appendChild(row);
+  });
+
+  // Build answer chips
+  data.options.forEach(opt => {
+    const chip = document.createElement('div');
+    chip.className = 'match-chip';
+    chip.textContent = opt;
+    chip.draggable = true;
+    chip.addEventListener('dragstart', () => { matchingState[id].dragValue = opt; });
+    chip.addEventListener('dragend', () => { matchingState[id].dragValue = null; });
+    chip.addEventListener('click', () => {
+      const sel = matchingState[id].selectedRow;
+      if (sel !== null) {
+        setAnswer(id, sel, opt);
+        clearRowSelection(id);
+      } else {
+        // Select this chip and highlight rows
+        clearChipSelection(id);
+        chip.style.outline = '2px solid #3a5ee8';
+        matchingState[id].selectedChip = opt;
+      }
+    });
+    bankEl.appendChild(chip);
+  });
+
+  // Click on description selects the row
+  rowsEl.querySelectorAll('.matching-description').forEach((el, i) => {
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', () => {
+      const chipSel = matchingState[id].selectedChip;
+      if (chipSel) {
+        setAnswer(id, i, chipSel);
+        clearChipSelection(id);
+      } else {
+        clearRowSelection(id);
+        matchingState[id].selectedRow = i;
+        el.style.outline = '2px solid #3a5ee8';
+      }
+    });
+  });
+}
+
+function clearRowSelection(id) {
+  matchingState[id].selectedRow = null;
+  const rowsEl = document.getElementById(id + '-rows');
+  rowsEl.querySelectorAll('.matching-description').forEach(el => el.style.outline = '');
+}
+
+function clearChipSelection(id) {
+  matchingState[id].selectedChip = null;
+  const bankEl = document.getElementById(id + '-rows').closest('.matching-workspace').querySelector('.matching-bank');
+  bankEl.querySelectorAll('.match-chip').forEach(c => c.style.outline = '');
+}
+
+function setAnswer(id, index, value) {
+  matchingState[id].answers[index] = value;
+  renderDropZone(id, index);
+  // Clear any checked state
+  resetCheckedState(id);
+}
+
+function clearAnswer(id, index) {
+  matchingState[id].answers[index] = null;
+  renderDropZone(id, index);
+  resetCheckedState(id);
+}
+
+function renderDropZone(id, index) {
+  const rowsEl = document.getElementById(id + '-rows');
+  const drop = rowsEl.querySelectorAll('.matching-drop-zone')[index];
+  const val = matchingState[id].answers[index];
+
+  drop.classList.remove('filled', 'correct', 'incorrect', 'drag-over');
+  drop.innerHTML = '';
+
+  if (val) {
+    drop.classList.add('filled');
+    drop.textContent = val;
+    const removeBtn = document.createElement('button');
+    removeBtn.className = 'remove-match';
+    removeBtn.textContent = '✕';
+    removeBtn.setAttribute('aria-label', 'Remove match');
+    removeBtn.addEventListener('click', e => { e.stopPropagation(); clearAnswer(id, index); });
+    drop.appendChild(removeBtn);
+  } else {
+    drop.textContent = 'Drop here';
+  }
+}
+
+function resetCheckedState(id) {
+  const rowsEl = document.getElementById(id + '-rows');
+  rowsEl.querySelectorAll('.matching-drop-zone').forEach(d => d.classList.remove('correct', 'incorrect'));
+  document.getElementById(id + '-general-feedback').style.display = 'none';
+  document.getElementById(id + '-detailed-feedback').style.display = 'none';
+  const afterGeneral = document.getElementById(id + '-after-general');
+  if (afterGeneral) afterGeneral.style.display = 'none';
+  const afterDetailed = document.getElementById(id + '-after-detailed');
+  if (afterDetailed) afterDetailed.style.display = 'none';
+}
+
+function checkMatching(id) {
+  const data = MATCHING_DATA[id];
+  const state = matchingState[id];
+  const rowsEl = document.getElementById(id + '-rows');
+  const drops = rowsEl.querySelectorAll('.matching-drop-zone');
+
+  let anyAnswered = false;
+  drops.forEach((drop, i) => {
+    const answer = state.answers[i];
+    drop.classList.remove('correct', 'incorrect');
+    if (answer) {
+      anyAnswered = true;
+      const accepted = data.correct[i];
+      if (accepted.includes(answer)) {
+        drop.classList.add('correct');
+      } else {
+        drop.classList.add('incorrect');
+      }
+    }
+  });
+
+  if (!anyAnswered) {
+    const fb = document.getElementById(id + '-general-feedback');
+    fb.style.display = 'block';
+    fb.innerHTML = '<strong>Nothing to check</strong>Drag at least one answer before checking.';
+    return;
+  }
+
+  const fb = document.getElementById(id + '-general-feedback');
+  fb.style.display = 'block';
+  fb.innerHTML = '<strong>Feedback</strong>' + data.generalFeedback;
+
+  const afterGeneral = document.getElementById(id + '-after-general');
+  if (afterGeneral) afterGeneral.style.display = 'flex';
+}
+
+function showDetailedFeedback(id) {
+  const data = MATCHING_DATA[id];
+  const fb = document.getElementById(id + '-detailed-feedback');
+  fb.style.display = 'block';
+  fb.innerHTML = '<strong>Detailed Feedback</strong>' +
+    data.detailedFeedback.map(item =>
+      `<div class="feedback-item">
+        <div class="feedback-item-desc">${item.desc}</div>
+        <div class="feedback-item-answer">✓ ${item.accepted}</div>
+        <div>${item.explanation}</div>
+      </div>`
+    ).join('');
+
+  const afterDetailed = document.getElementById(id + '-after-detailed');
+  if (afterDetailed) afterDetailed.style.display = 'block';
+}
+
+function resetMatching(id) {
+  matchingState[id] = { answers: new Array(MATCHING_DATA[id].descriptions.length).fill(null), dragValue: null, selectedRow: null, selectedChip: null };
+  initMatching(id);
+  document.getElementById(id + '-general-feedback').style.display = 'none';
+  document.getElementById(id + '-detailed-feedback').style.display = 'none';
+  const afterGeneral = document.getElementById(id + '-after-general');
+  if (afterGeneral) afterGeneral.style.display = 'none';
+  const afterDetailed = document.getElementById(id + '-after-detailed');
+  if (afterDetailed) afterDetailed.style.display = 'none';
+}
+
+/* ============================================================
+   NAV & SECTION CONTROL
+   ============================================================ */
+function show(i) {
+  document.querySelectorAll('.section').forEach((s,idx) => s.classList.toggle('active', idx===i));
+
+  document.querySelectorAll('.module-list button').forEach((n,idx) => {
+    n.classList.toggle('active', idx===i);
+    n.setAttribute('aria-current', idx===i ? 'page' : 'false');
+  });
+
+  document.querySelectorAll('#mobile-nav button').forEach((n,idx) => {
+    n.classList.toggle('active', idx===i);
+    n.setAttribute('aria-current', idx===i ? 'page' : 'false');
+  });
+
+  // Reveal topo map on final screen
+  document.getElementById('topo-bg').classList.toggle('revealed', i === 8);
+
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  const mobileNav = document.getElementById('mobile-nav');
+  mobileNav.classList.remove('open');
+  mobileNav.setAttribute('aria-hidden', 'true');
+  document.querySelector('.mobile-menu-btn').setAttribute('aria-label', 'Open menu');
+  document.querySelector('.mobile-menu-btn').setAttribute('aria-expanded', 'false');
+
+  const activeSection = document.querySelectorAll('.section')[i];
+  const heading = activeSection.querySelector('h1, h2');
+  if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus(); }
+}
+
+function toggleNav() {
+  const nav = document.getElementById('mobile-nav');
+  const btn = document.querySelector('.mobile-menu-btn');
+  const isOpen = nav.classList.toggle('open');
+  nav.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  btn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+}
+
+document.addEventListener('click', function(e) {
+  const nav = document.getElementById('mobile-nav');
+  const btn = document.querySelector('.mobile-menu-btn');
+  if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) {
+    nav.classList.remove('open');
+    nav.setAttribute('aria-hidden', 'true');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Open menu');
+  }
+});
+
+/* ============================================================
+   RADIO KNOWLEDGE CHECK
+   Duplicate this function for each quiz.
+   Change: radio name, result element id, correct letter, feedback text.
+   ============================================================ */
+function checkQ1() {
+  const sel = document.querySelector('input[name="q1"]:checked');
+  const result = document.getElementById('q1-result');
+  if (!sel) { result.style.display='block'; result.style.color='#777'; result.textContent='Please select an answer.'; return; }
+  if (sel.value === 'C') {
+    result.style.color = '#1a7a40';
+    result.textContent = '\u2713 Correct!';
+  } else {
+    result.style.color = '#b03030';
+    result.textContent = '\u2717 Not quite! Module 7 explains that looking for the lesson goes hand in hand with acknowledging real hurt and naming harmful behavior. Maya can take care of herself and still ask what the situation has to teach her.';
+  }
+  result.style.display = 'block';
+}
+
+
+/* ============================================================
+   INIT — runs on page load
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', function() {
+  // No matching activity in this course
+});
+
+</script>
+
+<!-- ============================================================
+     ASK THE TEACHER — floating button + modal
+     Drop this block verbatim into any course page.
+     ============================================================ -->
+<button class="ask-teacher-btn" onclick="openAskTeacher()" aria-label="Ask the Teacher">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+  Ask the Teacher
+</button>
+
+<div class="ask-backdrop" id="ask-backdrop" onclick="closeAskTeacher()"></div>
+
+<div class="ask-modal" id="ask-modal" role="dialog" aria-modal="true" aria-labelledby="ask-modal-title">
+  <button class="ask-modal-close" onclick="closeAskTeacher()" aria-label="Close">&#215;</button>
+
+  <div id="ask-form-wrap">
+    <h3 id="ask-modal-title">Ask the Teacher</h3>
+    <p class="ask-subtitle">Submit your question below and you&#8217;ll receive a response within 48 hours.</p>
+
+    <div class="ask-field">
+      <label for="ask-email">Email Address</label>
+      <input type="email" id="ask-email" placeholder="your@email.com" autocomplete="email">
+      <div class="ask-field-error" id="ask-email-err">Please enter a valid email address.</div>
+    </div>
+
+    <div class="ask-field">
+      <label for="ask-question">Your Question</label>
+      <textarea id="ask-question" rows="5" placeholder="What would you like to ask?"></textarea>
+      <div class="ask-field-error" id="ask-question-err">Please enter your question.</div>
+    </div>
+
+    <button type="button" id="ask-submit-btn" onclick="submitAskTeacher()">Send Question</button>
+  </div>
+
+  <div class="ask-success-wrap" id="ask-success" style="display:none;">
+    <div class="ask-success-circle">&#10003;</div>
+    <h4>Question sent!</h4>
+    <p>Thank you for reaching out. You&#8217;ll receive a response within 48 hours.</p>
+    <button onclick="closeAskTeacher()">Close</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ASK THE TEACHER
+   ============================================================ */
+function openAskTeacher() {
+  document.getElementById('ask-form-wrap').style.display = 'block';
+  document.getElementById('ask-success').style.display = 'none';
+  document.getElementById('ask-email-err').style.display = 'none';
+  document.getElementById('ask-question-err').style.display = 'none';
+  const btn = document.getElementById('ask-submit-btn');
+  btn.textContent = 'Send Question';
+  btn.disabled = false;
+  document.getElementById('ask-backdrop').classList.add('open');
+  document.getElementById('ask-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => document.getElementById('ask-email').focus(), 60);
+}
+
+function closeAskTeacher() {
+  document.getElementById('ask-backdrop').classList.remove('open');
+  document.getElementById('ask-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeAskTeacher();
+});
+
+async function submitAskTeacher() {
+  const emailEl     = document.getElementById('ask-email');
+  const questionEl  = document.getElementById('ask-question');
+  const emailErr    = document.getElementById('ask-email-err');
+  const questionErr = document.getElementById('ask-question-err');
+
+  let valid = true;
+  if (!emailEl.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value)) {
+    emailErr.style.display = 'block'; valid = false;
+  } else { emailErr.style.display = 'none'; }
+  if (!questionEl.value.trim()) {
+    questionErr.style.display = 'block'; valid = false;
+  } else { questionErr.style.display = 'none'; }
+  if (!valid) return;
+
+  const courseTitle   = (document.querySelector('h1') || {}).textContent || document.title;
+  const activeEl      = document.querySelector('.section.active');
+  const moduleTitleEl = activeEl && (activeEl.querySelector('h2') || activeEl.querySelector('h1'));
+  const moduleTitle   = moduleTitleEl ? moduleTitleEl.textContent.trim() : 'Welcome';
+
+  const btn = document.getElementById('ask-submit-btn');
   btn.textContent = 'Sending\u2026';
   btn.disabled = true;
 
@@ -1170,71 +1938,32 @@ async function submitZoomForm() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         access_key: '805ebac6-72bd-4370-aad3-947fdfc91c42',
-        subject:    'Weekly Bhagavad-g\u012bt\u0101 Study Request',
+        subject:    'Ask the Teacher \u2014 ' + courseTitle.trim() + ': ' + moduleTitle,
         from_name:  'Living Yoga Wisdom School',
-        message:    nameEl.value.trim() + ' requested the Zoom link.'
+        reply_to:   emailEl.value,
+        message:    questionEl.value.trim(),
+        course:     courseTitle.trim(),
+        module:     moduleTitle,
+        page_url:   window.location.href
       })
     });
     const data = await res.json();
     if (data.success) {
-      document.getElementById('zoom-form-inner').style.display = 'none';
-      document.getElementById('zoom-success').style.display = 'block';
+      document.getElementById('ask-form-wrap').style.display = 'none';
+      document.getElementById('ask-success').style.display   = 'block';
     } else {
-      btn.textContent = 'Link please!';
+      btn.textContent = 'Send Question';
       btn.disabled = false;
       alert('Something went wrong. Please try again.');
     }
   } catch(err) {
-    btn.textContent = 'Link please!';
+    btn.textContent = 'Send Question';
     btn.disabled = false;
     alert('Something went wrong. Please check your connection and try again.');
   }
 }
-
-let toastTimer;
-function showComingSoon() {
-  const toast = document.getElementById('social-toast');
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
-}
-
-const nav = document.getElementById('main-nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 60);
-});
-
-const hamburger = document.getElementById('hamburger');
-const mobileMenu = document.getElementById('mobile-menu');
-const mobileClose = document.getElementById('mobile-menu-close');
-
-function closeMobileMenu() {
-  mobileMenu.classList.remove('open');
-  hamburger.classList.remove('open');
-  hamburger.setAttribute('aria-expanded', 'false');
-  hamburger.setAttribute('aria-label', 'Open menu');
-  document.body.style.overflow = '';
-}
-
-hamburger.addEventListener('click', () => {
-  const isOpen = mobileMenu.classList.toggle('open');
-  hamburger.classList.toggle('open', isOpen);
-  hamburger.setAttribute('aria-expanded', isOpen);
-  hamburger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-  document.body.style.overflow = isOpen ? 'hidden' : '';
-});
-
-mobileClose.addEventListener('click', closeMobileMenu);
-
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') closeMobileMenu();
-});
-
-mobileMenu.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', closeMobileMenu);
-});
-
 </script>
 
+<script src="https://nimai-delaware.github.io/Living-Yoga-Wisdom-School/js/feedback.js" defer></script>
 </body>
 </html>
