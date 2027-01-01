@@ -520,6 +520,22 @@ body {
   opacity: 0.3;
 }
 
+.video-embed {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #0d1130;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(26,32,96,0.2);
+}
+
+.video-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
 /* ===================== CTA ===================== */
 .cta {
   background: linear-gradient(160deg, var(--indigo-deep) 0%, #0f1440 100%);
@@ -1069,12 +1085,8 @@ footer p {
   <div class="video-inner">
     <p class="section-eyebrow" aria-hidden="true">From the Teacher</p>
     <h2 id="video-heading">Welcome to Living Yoga Wisdom School!</h2>
-    <div class="video-placeholder" role="img" aria-label="Video coming soon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-        <circle cx="12" cy="12" r="10"/>
-        <polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/>
-      </svg>
-      <span>Video coming soon</span>
+    <div class="video-embed">
+      <iframe src="https://www.youtube.com/embed/yPdxTEgoA-k?rel=0" title="Welcome to Living Yoga Wisdom School!" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
   </div>
 </section>
