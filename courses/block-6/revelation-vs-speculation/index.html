@@ -54,7 +54,7 @@ a:focus-visible, button:focus-visible {
   backdrop-filter: blur(12px);
   box-shadow: 0 2px 24px rgba(0,0,0,0.2);
 }
-.nav-logo { width: 48px; height: 48px; border-radius: 50%; background: white; padding: 4px; display: block; }
+.nav-logo { height: 48px; width: 48px; object-fit: contain; object-position: center; background: white; border-radius: 50%; padding: 2px; display: block; }
 .nav-links { list-style: none; margin: 0; padding: 0; display: flex; gap: 36px; }
 .nav-links a {
   font-family: 'Cinzel', serif;
@@ -253,6 +253,9 @@ footer p {
   .footer-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
 }
 
+/* Header logo: same size and position as the home page */
+@media (max-width: 900px) { #main-nav { padding: 16px 24px; } }
+@media (max-width: 600px) { #main-nav { padding: 14px 20px; } .nav-logo { height: 40px; width: 40px; } }
 </style>
 </head>
 <body>
